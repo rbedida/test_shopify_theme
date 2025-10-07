@@ -1,0 +1,100 @@
+{% if section.blocks.size > 0 %}
+{% assign set = 1 %}
+{% for block in section.blocks %}
+{% if block.settings.enable_shop_by_tags %}
+{% if block.settings.shop_by_tags_title != blank %}
+<aside class="sidebar-tag filter tags bottom-to-top tvleft-title-dropdown-wrapper">
+    {% assign tags = block.settings.shop_by_tags_list | split: ',' %}
+    <div class="tv-category-title-wrapper">
+        {% if block.settings.shop_by_tags_title != blank %}<h4>{{ block.settings.shop_by_tags_title }}</h4>{% endif %}
+        <div class="collapse-icons collapsed" data-toggle="collapse" data-target="#{{ set }}">
+            <i class="fa fa-sort-desc" aria-hidden="true"></i>
+        </div>
+    </div>
+    <div class="tvleft-product-content-info" id="{{ set }}">
+        <ul>
+            {% assign counter = 0 %}
+            {% for t in tags %}
+            {% assign tag = t | strip %}
+            {% assign tag_value = tag | handleize %}
+            {% if current_tags contains tag %}
+            <li class="tvfilter-checkbox">
+                <input id="{{ tag_value }}" type="checkbox" value="{{ tag_value }}" class="jsfilter" />
+                <label for="{{ tag_value }}">{{ tag }}</label>
+            </li>
+            {% else %}
+            <li class="tvfilter-checkbox">
+                <input id="{{ tag_value }}" type="checkbox" value="{{ tag_value }}" class="jsfilter" />
+                <label for="{{ tag_value }}">{{ tag }}</label>
+            </li>
+            {% assign counter = counter | plus:1 %}
+            {% endif %}
+            {% endfor %}
+            {% if counter == 0 %}<script>
+            $('.sidebar-tag.{{forloop.index}}').hide();
+            </script>{% endif %}
+        </ul>
+    </div>
+</aside>
+{% endif %}
+{% endif %}
+{% assign set = set | plus: 1 %}
+{% endfor %}
+{% endif %}
+{% schema %}
+  {
+    "name": {
+      "en": "Tags",
+      "ar": "الكلمات"
+    },
+    "max_blocks": 20,
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_sidebar_multiple_choice",
+        "label": {
+          "en": "Multiple choices",
+          "ar": "خيارات متعددة"
+        },
+        "default": true,
+        "info": "User can select multiple colors (size, brand...) or only one color (size, brand...)?"
+      }     
+    ],
+    "blocks": [   
+      {
+        "type": "text",
+        "name": "Tags",
+        "settings": [
+            {     
+              "type": "checkbox",
+              "id": "enable_shop_by_tags",
+              "label": {
+                "en": "Enable",
+                "ar": "مكن"
+              },
+              "default": true
+            },
+            {
+              "type": "text",
+              "id": "shop_by_tags_title",
+              "label": {
+                "en": "Shop by tags",
+                "ar": "تسوق حسب العلامات"
+              },
+              "default": "Shop By Size",
+              "info": "i.e \"Shop by Size\"."
+            },
+            {
+              "type": "textarea",
+              "id": "shop_by_tags_list",
+              "label": {
+                "en": "Tags list",
+                "ar": "قائمة العلامات"
+              },
+              "info": "Separate by a comma, i.e \"XS, S, M, L, XL\"."
+            }
+        ]
+      }
+    ]
+  }
+{% endschema %}

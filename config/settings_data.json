@@ -1,0 +1,863 @@
+{
+  "current": {
+    "colors_accent_1": "#333333",
+    "colors_text": "#333333",
+    "colors_outline_button_labels": "#333333",
+    "colors_background_2": "#f5f5f5",
+    "tcmscustomsetting_theme_option": "theme_1",
+    "tcmscustomsetting_theme_color_1": "#fdfdfd",
+    "tcmscustomsetting_main_menu_sticky": "1",
+    "type_header_font": "poppins_n4",
+    "heading_scale": 100,
+    "type_body_font": "poppins_n4",
+    "body_scale": 100,
+    "page_width": 1630,
+    "spacing_sections": 60,
+    "spacing_grid_horizontal": 30,
+    "spacing_grid_vertical": 30,
+    "sidebar_use": "left_sidebar",
+    "show_collection_image": false,
+    "variant_pills_border_opacity": 10,
+    "variant_pills_radius": 0,
+    "card_style": "card",
+    "card_image_padding": 0,
+    "card_text_alignment": "center",
+    "card_color_scheme": "background-1",
+    "card_border_thickness": 0,
+    "media_shadow_vertical_offset": -40,
+    "social_twitter_link": "#",
+    "social_facebook_link": "#",
+    "social_pinterest_link": "#",
+    "social_instagram_link": "#",
+    "social_tiktok_link": "",
+    "social_tumblr_link": "",
+    "social_snapchat_link": "",
+    "social_youtube_link": "#",
+    "social_vimeo_link": "",
+    "predictive_search_show_vendor": true,
+    "predictive_search_show_price": true,
+    "favicon": "shopify:\/\/shop_images\/Favicon.png",
+    "preloader_enable": true,
+    "preloader_image": "shopify:\/\/shop_images\/freshg.gif",
+    "display_popup_newsletter": true,
+    "pop_up_newsletter_img_show": true,
+    "popup_newsletter_img": "shopify:\/\/shop_images\/demo_img_1.jpg",
+    "popup_newsletter_bg": "#4b0d0d",
+    "popup_newsletter_title": "Get to know the latest offers",
+    "popup_newsletter_message": "Subscribe and get notified at first on the latest update and offers!",
+    "popup_newsletter_text": "#ffffff",
+    "form_note": "We do not spam",
+    "newsletter_form_action": "",
+    "count_down_enable": true,
+    "home_productdeal_time": "7759701541122@2023-03-21_00:00:00\n7759701442818@2026-08-21_00:00:00\n7365069242555@2022-10-21_00:00:00",
+    "currency_code_enabled": true,
+    "checkout_logo_image": "shopify:\/\/shop_images\/logo_2fb216f4-3cf0-4692-8624-47e57fab2c75.png",
+    "checkout_logo_position": "center",
+    "sidebar_toggle": "slider_sidebar",
+    "sections": {
+      "announcement-bar": {
+        "type": "announcement-bar",
+        "blocks": {
+          "63ea62bd-2bff-4af7-9ca0-e3682721269f": {
+            "type": "announcement",
+            "settings": {
+              "text": "Free Shipping On All U.S Orders $50+ | Don't Miss Discount",
+              "hide_icon": false,
+              "color_scheme": "accent-1",
+              "link": "shopify:\/\/collections\/all",
+              "hide": true
+            }
+          }
+        },
+        "block_order": [
+          "63ea62bd-2bff-4af7-9ca0-e3682721269f"
+        ],
+        "settings": {}
+      },
+      "header": {
+        "type": "header",
+        "settings": {
+          "color_scheme": "background-1",
+          "logo": "shopify:\/\/shop_images\/logo.png",
+          "logo_width": 250,
+          "logo_position": "middle-left",
+          "menu": "main-menu",
+          "show_line_separator": true,
+          "enable_sticky_header": true,
+          "margin_bottom": 0
+        }
+      },
+      "footer": {
+        "type": "footer",
+        "blocks": {
+          "e0faa3df-a1db-4e68-a25d-8491677a99a9": {
+            "type": "link_list",
+            "settings": {
+              "heading": "Quick links",
+              "menu": "products"
+            }
+          },
+          "7de0a199-5819-43cc-9b1e-87f5c83c17c4": {
+            "type": "link_list",
+            "settings": {
+              "heading": "Your Account",
+              "menu": "features"
+            }
+          },
+          "d90dfa4c-b871-4759-9f45-4145bd8a03e3": {
+            "type": "image",
+            "settings": {
+              "image": "shopify:\/\/shop_images\/Logo_04d90903-5a2e-4e25-8187-8e2098a7de30.png",
+              "logo_text": "Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet Lorem ipsum dolor sit ametLorem ipsum dolor sit amet",
+              "image_width": 250,
+              "alignment": ""
+            }
+          },
+          "6b91f0ec-43d5-4af4-a13d-d83f3e8e1213": {
+            "type": "link_list",
+            "settings": {
+              "heading": "Collections",
+              "menu": "theme-collection"
+            }
+          },
+          "footer-0": {
+            "type": "link_list",
+            "settings": {
+              "heading": "Pages",
+              "menu": "footer"
+            }
+          }
+        },
+        "block_order": [
+          "e0faa3df-a1db-4e68-a25d-8491677a99a9",
+          "7de0a199-5819-43cc-9b1e-87f5c83c17c4",
+          "d90dfa4c-b871-4759-9f45-4145bd8a03e3",
+          "6b91f0ec-43d5-4af4-a13d-d83f3e8e1213",
+          "footer-0"
+        ],
+        "settings": {
+          "color_scheme": "background-1",
+          "newsletter_enable": true,
+          "newsletter_heading": "NEWSLETTER",
+          "newsletter_sub_heading": "You may unsubscribe at any moment. For that purpose, please find our contact info in the legal notice.",
+          "show_social": false,
+          "enable_country_selector": true,
+          "enable_language_selector": false,
+          "payment_enable": true,
+          "margin_top": 0,
+          "padding_top": 80,
+          "padding_bottom": 80
+        }
+      },
+      "main-password-header": {
+        "type": "main-password-header",
+        "settings": {}
+      },
+      "main-password-footer": {
+        "type": "main-password-footer",
+        "settings": {}
+      },
+      "sidebar-category": {
+        "type": "sidebar-category",
+        "settings": {
+          "enable_sidecategory": true,
+          "linkedlist": "theme-collection",
+          "linkedlist_title": "Category"
+        }
+      },
+      "sidebar-tag-filters": {
+        "type": "sidebar-tag-filters",
+        "blocks": {
+          "2511d3c5-13e2-4f30-be27-c0127905843e": {
+            "type": "text",
+            "settings": {
+              "enable_shop_by_tags": true,
+              "shop_by_tags_title": "Shop By Collection",
+              "shop_by_tags_list": "best-seller-product,featured-product,latest-product,special-product"
+            }
+          }
+        },
+        "block_order": [
+          "2511d3c5-13e2-4f30-be27-c0127905843e"
+        ],
+        "settings": {
+          "enable_sidebar_multiple_choice": true
+        }
+      },
+      "sidebar-bestsellers": {
+        "type": "sidebar-bestsellers",
+        "settings": {
+          "show_best_products": true,
+          "title": "Best Seller Product",
+          "bestseller": "best-seller-collection",
+          "limit": "4"
+        }
+      },
+      "home-sidebar-featured-post": {
+        "type": "home-sidebar-featured-post",
+        "settings": {
+          "show_featured_post": true,
+          "title": "Featured posts",
+          "pick_featured_blog": "news",
+          "limit": "4",
+          "show_author": false,
+          "show_featured_date": true,
+          "blog_description": true
+        }
+      },
+      "tvheader": {
+        "type": "tvheader",
+        "blocks": {
+          "1e0043df-45c8-4f26-9680-cddefcc09dee": {
+            "type": "style_1",
+            "settings": {
+              "title": "Shop",
+              "megamenu_items_1": "Shop",
+              "main_linklist_1": "shop",
+              "banner_first_style_1": "shopify:\/\/shop_images\/category-6.jpg",
+              "link_banner_first_style_1": ""
+            }
+          },
+          "fb007c3a-2a4a-4eee-8b2a-1972346f7d90": {
+            "type": "style_4",
+            "settings": {
+              "title": "Theme Collection",
+              "megamenu_items_4": "Theme Collection",
+              "main_linklist_4": "theme-collection"
+            }
+          }
+        },
+        "block_order": [
+          "1e0043df-45c8-4f26-9680-cddefcc09dee",
+          "fb007c3a-2a4a-4eee-8b2a-1972346f7d90"
+        ],
+        "settings": {
+          "phone_no": "(555) 888 8888",
+          "offer_text": "World's Fastest Online Shopping Destination",
+          "top_bar_hide": false,
+          "enable_country_selector": true,
+          "display_megamenu": true,
+          "logo": "shopify:\/\/shop_images\/Logo.png",
+          "logo_max_width": 250,
+          "display_minicart": true,
+          "use_sticky_header": true
+        }
+      },
+      "tvnavigation": {
+        "type": "tvnavigation",
+        "blocks": {
+          "0e858cb5-605b-4507-bc25-c1b0358185c3": {
+            "type": "style_1",
+            "settings": {
+              "title": "Beauty",
+              "megamenu_items_1": "Beauty",
+              "main_linklist_1": "collection",
+              "banner_first_style_1": "shopify:\/\/shop_images\/black-and-white-portrait-mens-fashion.jpg",
+              "link_banner_first_style_1": ""
+            }
+          },
+          "ddfccd1e-826a-4980-b4d4-8285db945dec": {
+            "type": "style_3",
+            "settings": {
+              "title": "Menu - Style 3",
+              "megamenu_items_3": "Makeup",
+              "main_linklist_3": "lookbook",
+              "title_featured_product_3": "",
+              "featured_product_3": "",
+              "link_banner_first_style_3": ""
+            }
+          },
+          "de5e5463-2028-40ec-a072-6fc84f195f7d": {
+            "type": "style_2",
+            "settings": {
+              "title": "Menu - Style 2",
+              "megamenu_items_2": "Mascara",
+              "main_linklist_2": "mascara",
+              "banner_second_style_2": "shopify:\/\/shop_images\/man-looks-to-the-left-on-a-fall-day.jpg",
+              "link_banner_second_style_2": "",
+              "link_banner_third_style_2": "",
+              "link_banner_first_style_2": ""
+            }
+          },
+          "4e0e7bf6-3d9b-4f43-9703-564e71ac6b11": {
+            "type": "style_4",
+            "settings": {
+              "title": "Menu - Style 4",
+              "megamenu_items_4": "Bronzer",
+              "main_linklist_4": "theme-features"
+            }
+          },
+          "ecb55b07-4f4c-4d77-bc9c-258b620690fd": {
+            "type": "style_5",
+            "settings": {
+              "title": "Menu - Style 5",
+              "megamenu_items_5": "Shampoo",
+              "main_linklist_5": "shampoo",
+              "link_banner_first_style_5": "",
+              "link_banner_second_style_5": ""
+            }
+          }
+        },
+        "block_order": [
+          "0e858cb5-605b-4507-bc25-c1b0358185c3",
+          "ddfccd1e-826a-4980-b4d4-8285db945dec",
+          "de5e5463-2028-40ec-a072-6fc84f195f7d",
+          "4e0e7bf6-3d9b-4f43-9703-564e71ac6b11",
+          "ecb55b07-4f4c-4d77-bc9c-258b620690fd"
+        ],
+        "settings": {
+          "display_megamenu": true
+        }
+      },
+      "home-sidebar-testimonials": {
+        "type": "home-sidebar-testimonials",
+        "blocks": {
+          "b0bacf1c-fbda-42c6-96e7-694f1de51104": {
+            "type": "text",
+            "settings": {
+              "text_desc": "When potential customers are researching you online, they're getting to know you by way of the content of your website. Understandably, many of them might be skeptical or hesitant to trust you right away.",
+              "des_color": "#666666",
+              "author_name": "Darrel Austin",
+              "author_designation": "ThemeVolty",
+              "author_color": "#000000",
+              "avatar": "shopify:\/\/shop_images\/testimonial-1.jpg"
+            }
+          },
+          "5e93dca5-57e8-4e14-be44-813789285bcf": {
+            "type": "text",
+            "settings": {
+              "text_desc": "But effective testimonials go beyond a simple quote that proclaims your greatness. They need to resonate with your targeted audience, and the people who could also potentially benefit from the work you do in the future.",
+              "des_color": "#666666",
+              "author_name": "Darrel Austin",
+              "author_designation": "ThemeVolty",
+              "author_color": "#000000",
+              "avatar": "shopify:\/\/shop_images\/testimonial-3.jpg"
+            }
+          }
+        },
+        "block_order": [
+          "b0bacf1c-fbda-42c6-96e7-694f1de51104",
+          "5e93dca5-57e8-4e14-be44-813789285bcf"
+        ],
+        "settings": {
+          "background_color": "#000000",
+          "title": "Testimonial"
+        }
+      },
+      "home-sidebar-tags": {
+        "type": "home-sidebar-tags",
+        "settings": {
+          "sidebar_bg_color": "#000000",
+          "primary_btn_text": "#ffffff",
+          "primary_btn_bg": "#000000",
+          "primary_hover_btn": "#f96bcf",
+          "primary_hover_btn_txt": "#ffffff",
+          "title": "Brands",
+          "enable_sidebar_cloud": true,
+          "shop_by_tags_list": "Gluen\nJolidon\nManib"
+        }
+      },
+      "home-sidebar-instagram": {
+        "type": "home-sidebar-instagram",
+        "settings": {
+          "instagram_use": true,
+          "sidebar_bg_color": "#fff",
+          "accessToken": "3311466850.1677ed0.84b4d7bf4b6f49b4887a8fe93707d9b5",
+          "title": "Instagram Feed",
+          "title_1_clr": "#000",
+          "sort": "most-recent",
+          "overlay": "#000"
+        }
+      },
+      "sidebar-featured": {
+        "type": "sidebar-featured",
+        "settings": {
+          "show_best_products": true,
+          "title": "Featured Product",
+          "featured": "featured-collection",
+          "limit": "4"
+        }
+      },
+      "sidebar-latest": {
+        "type": "sidebar-latest",
+        "settings": {
+          "show_best_products": true,
+          "title": "Latest Product",
+          "latest": "latest-collection",
+          "limit": "4"
+        }
+      },
+      "sidebar-special": {
+        "type": "sidebar-special",
+        "settings": {
+          "show_best_products": true,
+          "title": "Special Product",
+          "special": "special-collection",
+          "limit": "4"
+        }
+      },
+      "sidebar-banner": {
+        "type": "sidebar-banner",
+        "blocks": {
+          "d9c3c0e5-a112-411a-b53d-8fb6f444c067": {
+            "type": "content",
+            "settings": {
+              "promo_img": "shopify:\/\/shop_images\/Left_Penal_Banner.jpg",
+              "promo_link": "shopify:\/\/collections\/parts-collection",
+              "promo_title": ""
+            }
+          }
+        },
+        "block_order": [
+          "d9c3c0e5-a112-411a-b53d-8fb6f444c067"
+        ],
+        "settings": {}
+      },
+      "sidebar-brand-category": {
+        "type": "sidebar-brand-category",
+        "settings": {
+          "enable_sidecategory": true,
+          "linkedlist": "brand",
+          "linkedlist_title": "Brands"
+        }
+      },
+      "sidebar-supplier-category": {
+        "type": "sidebar-supplier-category",
+        "settings": {
+          "enable_sidecategory": true,
+          "linkedlist": "suppliers",
+          "linkedlist_title": "Supplier"
+        }
+      },
+      "header-ver-nav": {
+        "type": "header-ver-nav",
+        "blocks": {
+          "484d1e60-b681-4c45-b97d-7165c99a3347": {
+            "type": "megamenu",
+            "settings": {
+              "mega_menu": "",
+              "mega_menu_col_1": "menu",
+              "mega_menu_title_col_1": "Air Compressor",
+              "mega_menu_ll_col_1": "",
+              "mega_menu_collection_col_1": "tools-collection",
+              "mega_menu_image_link_col_1": "",
+              "mega_menu_col_2": "menu",
+              "mega_menu_title_col_2": "Home & Appliances",
+              "mega_menu_ll_col_2": "",
+              "mega_menu_collection_col_2": "parts-collection",
+              "mega_menu_image_link_col_2": "",
+              "mega_menu_col_3": "image",
+              "mega_menu_title_col_3": "",
+              "mega_menu_ll_col_3": "",
+              "mega_menu_collection_col_3": "",
+              "mega_menu_image_link_col_3": "",
+              "mega_menu_col_4": "none",
+              "mega_menu_title_col_4": "",
+              "mega_menu_ll_col_4": "",
+              "mega_menu_collection_col_4": "",
+              "mega_menu_image_link_col_4": ""
+            }
+          }
+        },
+        "block_order": [
+          "484d1e60-b681-4c45-b97d-7165c99a3347"
+        ],
+        "settings": {
+          "header_menu_2": "vertical-menu"
+        }
+      },
+      "header-mob-nav": {
+        "type": "header-mob-nav",
+        "blocks": {
+          "53f59c98-8b2d-4d03-abec-16121d9a2863": {
+            "type": "megamenu",
+            "settings": {
+              "mega_menu": "",
+              "mega_menu_col_1": "menu",
+              "mega_menu_title_col_1": "Air Compressor",
+              "mega_menu_ll_col_1": "",
+              "mega_menu_collection_col_1": "tools-collection",
+              "mega_menu_image_link_col_1": "",
+              "mega_menu_col_2": "menu",
+              "mega_menu_title_col_2": "Home & Appliances",
+              "mega_menu_ll_col_2": "",
+              "mega_menu_collection_col_2": "parts-collection",
+              "mega_menu_image_link_col_2": "",
+              "mega_menu_col_3": "image",
+              "mega_menu_title_col_3": "",
+              "mega_menu_ll_col_3": "",
+              "mega_menu_collection_col_3": "",
+              "mega_menu_image_link_col_3": "",
+              "mega_menu_col_4": "none",
+              "mega_menu_title_col_4": "",
+              "mega_menu_ll_col_4": "",
+              "mega_menu_collection_col_4": "",
+              "mega_menu_image_link_col_4": ""
+            }
+          }
+        },
+        "block_order": [
+          "53f59c98-8b2d-4d03-abec-16121d9a2863"
+        ],
+        "settings": {
+          "header_menu_2": "vertical-menu"
+        }
+      },
+      "tvcustomer-service": {
+        "type": "tvcustomer-service",
+        "blocks": {
+          "5fdd6bf4-f1ec-4029-85ca-27bf0c910c3c": {
+            "type": "service",
+            "settings": {
+              "image": "shopify:\/\/shop_images\/service_icon_1_fef7fa50-258f-42ca-bcd7-c86c83159f70.png",
+              "count": "",
+              "title": "100% Secure Payments",
+              "text": "<p>Money Your Card Details To A Much More Sequred Place.<\/p>",
+              "link_label": "",
+              "link": ""
+            }
+          },
+          "d0bdbf9b-3572-4f3c-945b-fa1dc64d39ba": {
+            "type": "service",
+            "settings": {
+              "image": "shopify:\/\/shop_images\/service_icon_2.png",
+              "count": "",
+              "title": "Trustpay",
+              "text": "<p>100% Payment Protection And Easy Return Money Policy.<\/p>",
+              "link_label": "",
+              "link": ""
+            }
+          },
+          "e20ba1fa-eca0-4b87-be6c-d2d04c00292b": {
+            "type": "service",
+            "settings": {
+              "image": "shopify:\/\/shop_images\/service_icon_3.png",
+              "count": "",
+              "title": "Support 24\/7",
+              "text": "<p>Got a question? Look no further. Browse our FAQs or submit your query here.<\/p>",
+              "link_label": "",
+              "link": ""
+            }
+          },
+          "6ea49a90-6905-4c81-87fb-c3da152a39e7": {
+            "type": "service",
+            "settings": {
+              "image": "shopify:\/\/shop_images\/service_icon_4.png",
+              "count": "",
+              "title": "Shop On The Go",
+              "text": "<p>Download the app and get exciting apponly offers at your fingertips<\/p>",
+              "link_label": "",
+              "link": ""
+            }
+          }
+        },
+        "block_order": [
+          "5fdd6bf4-f1ec-4029-85ca-27bf0c910c3c",
+          "d0bdbf9b-3572-4f3c-945b-fa1dc64d39ba",
+          "e20ba1fa-eca0-4b87-be6c-d2d04c00292b",
+          "6ea49a90-6905-4c81-87fb-c3da152a39e7"
+        ],
+        "settings": {
+          "main_title": "",
+          "title_status": false,
+          "subtitle": "Our Product",
+          "subtitle_status": false,
+          "image_width_xl": "col-xl-3",
+          "image_width_lg": "col-lg-3",
+          "image_width_md": "col-md-3",
+          "image_width_sm": "col-sm-6",
+          "image_width_xs": "col-xs-12",
+          "column_alignment": "center",
+          "background_style": "none",
+          "button_label": "",
+          "button_link": "",
+          "swipe_on_mobile": false,
+          "color_scheme": "background-1",
+          "padding_top": 0,
+          "padding_bottom": 0,
+          "margin_top": 0,
+          "margin_bottom": 0
+        }
+      },
+      "tvbrandlist": {
+        "type": "tvbrandlist",
+        "blocks": {
+          "7d69b210-8aaa-4e5f-ac72-9070529ee58d": {
+            "type": "brand",
+            "settings": {
+              "image": "shopify:\/\/shop_images\/Brand-Logo-1.png",
+              "title": "",
+              "link": ""
+            }
+          },
+          "a76ec68e-6c78-4200-9cd3-7857af1f16fd": {
+            "type": "brand",
+            "settings": {
+              "image": "shopify:\/\/shop_images\/Brand-Logo-2.png",
+              "title": "",
+              "link": ""
+            }
+          },
+          "076c7284-f095-4b99-99ce-426e04134ce4": {
+            "type": "brand",
+            "settings": {
+              "image": "shopify:\/\/shop_images\/Brand-Logo-3.png",
+              "title": "",
+              "link": ""
+            }
+          },
+          "f5964fec-439d-4ce6-959e-36d477d6be04": {
+            "type": "brand",
+            "settings": {
+              "image": "shopify:\/\/shop_images\/Brand-Logo-4.png",
+              "title": "",
+              "link": ""
+            }
+          },
+          "7915a3bf-8851-4867-8a28-e7f4f0b94f24": {
+            "type": "brand",
+            "settings": {
+              "image": "shopify:\/\/shop_images\/Brand-Logo-5.png",
+              "title": "",
+              "link": ""
+            }
+          },
+          "08820bd5-faa7-46eb-825a-bd071d556a37": {
+            "type": "brand",
+            "settings": {
+              "image": "shopify:\/\/shop_images\/Brand-Logo-6.png",
+              "title": "",
+              "link": ""
+            }
+          },
+          "dce3d1f0-304b-432d-ba5a-fde40e68ac16": {
+            "type": "brand",
+            "settings": {
+              "image": "shopify:\/\/shop_images\/Brand-Logo-7.png",
+              "title": "",
+              "link": ""
+            }
+          },
+          "b2866f71-f52d-4014-83f2-0f3052d1127f": {
+            "type": "brand",
+            "settings": {
+              "image": "shopify:\/\/shop_images\/Brand-Logo-8.png",
+              "title": "",
+              "link": ""
+            }
+          },
+          "04d69a01-f524-42bc-b977-faef25f778e7": {
+            "type": "brand",
+            "settings": {
+              "image": "shopify:\/\/shop_images\/Brand-Logo-9.png",
+              "title": "",
+              "link": ""
+            }
+          },
+          "90fffbe6-c329-431e-8f3b-fadb4f51abca": {
+            "type": "brand",
+            "settings": {
+              "image": "shopify:\/\/shop_images\/Brand-Logo-10.png",
+              "title": "",
+              "link": ""
+            }
+          },
+          "81df8111-47f6-4567-b0f4-7378accba342": {
+            "type": "brand",
+            "settings": {
+              "image": "shopify:\/\/shop_images\/Brand-Logo-11.png",
+              "title": "",
+              "link": ""
+            }
+          },
+          "6f856a15-4040-489c-b6d0-1195ce595ef6": {
+            "type": "brand",
+            "settings": {
+              "image": "shopify:\/\/shop_images\/Brand-Logo-12.png",
+              "title": "",
+              "link": ""
+            }
+          }
+        },
+        "block_order": [
+          "7d69b210-8aaa-4e5f-ac72-9070529ee58d",
+          "a76ec68e-6c78-4200-9cd3-7857af1f16fd",
+          "076c7284-f095-4b99-99ce-426e04134ce4",
+          "f5964fec-439d-4ce6-959e-36d477d6be04",
+          "7915a3bf-8851-4867-8a28-e7f4f0b94f24",
+          "08820bd5-faa7-46eb-825a-bd071d556a37",
+          "dce3d1f0-304b-432d-ba5a-fde40e68ac16",
+          "b2866f71-f52d-4014-83f2-0f3052d1127f",
+          "04d69a01-f524-42bc-b977-faef25f778e7",
+          "90fffbe6-c329-431e-8f3b-fadb4f51abca",
+          "81df8111-47f6-4567-b0f4-7378accba342",
+          "6f856a15-4040-489c-b6d0-1195ce595ef6"
+        ],
+        "settings": {
+          "main_title": "Trending Items",
+          "title_status": false,
+          "subtitle": "Our Product",
+          "subtitle_status": false,
+          "slide": false,
+          "slide_nav": false,
+          "hide_content": true,
+          "image_width_xl": "col-xl-2",
+          "image_width_lg": "col-lg-2",
+          "image_width_md": "col-md-3",
+          "image_width_sm": "col-sm-6",
+          "image_width_xs": "col-xs-12",
+          "column_alignment": "left",
+          "background_style": "primary",
+          "button_label": "",
+          "button_link": "",
+          "swipe_on_mobile": false,
+          "color_scheme": "background-1",
+          "padding_top": 0,
+          "padding_bottom": 0,
+          "margin_top": 0,
+          "margin_bottom": 50
+        }
+      },
+      "slideshow": {
+        "type": "slideshow",
+        "blocks": {
+          "1954ab42-b5d0-434e-81ae-8ccc80f74b52": {
+            "type": "slide",
+            "settings": {
+              "image": "shopify:\/\/shop_images\/Slider-1.jpg",
+              "subheading": "",
+              "heading": "HAND TOOL",
+              "heading_size": "medium",
+              "slider_des": "Auto Repair Tools!",
+              "button_label": "Shop Now",
+              "tvslider_caption_status": false,
+              "link": "",
+              "button_style_secondary": false,
+              "box_align": "bottom-right",
+              "show_text_box": true,
+              "text_alignment": "center",
+              "image_overlay_opacity": 0,
+              "color_scheme": "background-1",
+              "text_alignment_mobile": "center"
+            }
+          },
+          "ef56541c-9508-499d-939b-b16512e20d3a": {
+            "type": "slide",
+            "settings": {
+              "image": "shopify:\/\/shop_images\/Slider-2.jpg",
+              "subheading": "Tell your brand's story through images",
+              "heading": "FREE",
+              "heading_size": "medium",
+              "slider_des": "Power Tool",
+              "button_label": "Shop Now",
+              "tvslider_caption_status": false,
+              "link": "",
+              "button_style_secondary": false,
+              "box_align": "middle-left",
+              "show_text_box": true,
+              "text_alignment": "center",
+              "image_overlay_opacity": 0,
+              "color_scheme": "background-1",
+              "text_alignment_mobile": "center"
+            }
+          }
+        },
+        "block_order": [
+          "1954ab42-b5d0-434e-81ae-8ccc80f74b52",
+          "ef56541c-9508-499d-939b-b16512e20d3a"
+        ],
+        "settings": {
+          "layout": "full_bleed",
+          "slide_height": "adapt_image",
+          "show_slider_banner": true,
+          "tv_banner_slider_caption_status": false,
+          "slide-subheading": "Slider subheading",
+          "slide-heading": "GET EXTRA",
+          "slide-des": "25% OFF",
+          "slide-subheading2": "Slider subheading",
+          "slide-heading2": "SPECIAL",
+          "slide-des2": "50% OFFER",
+          "hide_nav": true,
+          "auto_rotate": true,
+          "auto_loop": false,
+          "auto_hoverstop": false,
+          "change_slides_speed": 3000,
+          "show_text_below": true,
+          "accessibility_info": "Slideshow about our brand",
+          "padding_top": 0,
+          "padding_bottom": 0,
+          "margin_top": 0,
+          "margin_bottom": 0
+        }
+      }
+    },
+    "content_for_index": []
+  },
+  "presets": {
+    "Default": {
+      "sections": {
+        "announcement-bar": {
+          "type": "announcement-bar",
+          "blocks": {
+            "announcement-bar-0": {
+              "type": "announcement",
+              "settings": {
+                "color_scheme": "background-1"
+              }
+            }
+          },
+          "block_order": [
+            "announcement-bar-0"
+          ],
+          "settings": {}
+        },
+        "header": {
+          "type": "header",
+          "settings": {
+            "logo_width": 90
+          }
+        },
+        "footer": {
+          "type": "footer",
+          "blocks": {
+            "footer-0": {
+              "type": "link_list",
+              "settings": {}
+            },
+            "footer-1": {
+              "type": "link_list",
+              "settings": {
+                "heading": "Info"
+              }
+            },
+            "footer-2": {
+              "type": "text",
+              "settings": {
+                "heading": "Our mission"
+              }
+            }
+          },
+          "block_order": [
+            "footer-0",
+            "footer-1",
+            "footer-2"
+          ],
+          "settings": {
+            "show_social": true,
+            "enable_country_selector": false,
+            "enable_language_selector": false,
+            "margin_top": 48
+          }
+        },
+        "main-password-header": {
+          "type": "main-password-header",
+          "settings": {}
+        },
+        "main-password-footer": {
+          "type": "main-password-footer",
+          "settings": {}
+        }
+      }
+    }
+  }
+}

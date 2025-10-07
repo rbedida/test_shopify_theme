@@ -1,0 +1,242 @@
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+
+  .section-{{ section.id }}-margin {
+    margin-top: {{ section.settings.margin_top }}px;
+    margin-bottom: {{ section.settings.margin_bottom }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="tvofferbanner-wrapper container-fluid section-{{ section.id }}-padding section-{{ section.id }}-margin">
+  <div class="tvofferbanner{% unless section.settings.full_width %} container{% endunless %}">
+    <div class="tvbanner-wrapper{% if section.settings.text_alignment == 'center' %} center{% endif %}{% if section.settings.text_alignment == 'right' %} right{% endif %}">
+      <a href="{{ section.settings.tvofferbanner_link }}">
+        {% if section.settings.tvofferbanner_image_status == true %}
+          {% if  section.settings.tvofferbanner_image != blank %}
+            <img src="{{ section.settings.tvofferbanner_image | img_url: 'master' }}" title="{{ section.settings.tvofferbanner_caption }}" alt="Offer Banner" loading="lazy" />
+          {% else %}
+            <img src="https://via.placeholder.com/1380x400" title="{{ section.settings.tvofferbanner_caption }}" alt="Offer Banner" loading="lazy" />
+          {% endif %}
+        {% endif %}
+        {% if section.settings.tvofferbanner_caption_status == true %}
+          <div class="tvofferbanner-caption tvbanner_caption {{ section.settings.box_align }}">
+            <h4>{{ section.settings.tvofferbanner_caption_subtitle }}</h4>
+            <h1>{{ section.settings.tvofferbanner_caption_title }}</h1>
+            <p>{{ section.settings.tvofferbanner_caption_dec }}</p>
+            <button class="tvtheme-btn">
+              <span>{{ section.settings.tvofferbanner_caption_button }}</span>
+            </button>
+          </div>
+        {% endif %}
+      </a>
+    </div>
+  </div>
+</div>    
+{% schema %}
+    {
+      "name" : "Offer Banner",
+      "class": "section",
+      "tag": "section",
+      "settings": [
+          {
+            "type":"checkbox",
+            "id":"tvofferbanner_image_status",
+            "label": {
+                "en": "Display Image?",
+                "ar": "هذه الصورة ليست للعرض؟"
+                },
+            "default":true
+          },
+          {
+            "type":"image_picker",
+            "id":"tvofferbanner_image",
+            "label": {
+                "en": "Image",
+                "ar": "صورة"
+                }
+          },
+          {
+            "type":"checkbox",
+            "id":"tvofferbanner_caption_status",
+            "label": {
+                "en":"Display Image Caption?",
+                "ar": "عرض صورة توضيحية؟"
+                },
+            "default":true
+          },
+		  {
+            "type": "checkbox",
+            "id": "full_width",
+            "label": "Make Section Full Width",
+            "default": false
+          },
+          {
+            "type":"text",
+            "id":"tvofferbanner_caption_title",
+            "label": {
+                "en":"Caption Title",
+                "ar": "تعليق على الصورة"
+                },
+            "default": "Banner Heading"
+          },
+		  {
+            "type":"text",
+            "id":"tvofferbanner_caption_subtitle",
+            "label": {
+                "en":"Caption Subtitle"
+                },
+            "default": "Banner Heading"
+          },
+          {
+            "type":"textarea",
+            "id":"tvofferbanner_caption_dec",
+            "label": {
+                "en":"Caption Description",
+                "ar": "تعليق على الصورة"
+                },
+            "default": "Banner Heading"
+          },
+          {
+            "type":"text",
+            "id":"tvofferbanner_caption_button",
+            "label": {
+                "en":"Caption Button Label",
+                "ar": "تعليق على الصورة"
+                },
+            "default": "Banner Heading"
+          },
+          {
+            "type": "select",
+            "id": "box_align",
+            "options": [
+              {
+                "value": "top-left",
+                "label": "Top Left"
+              },
+              {
+                "value": "top-center",
+                "label": "Top Center"
+              },
+              {
+                "value": "top-right",
+                "label": "Top Right"
+              },
+              {
+                "value": "middle-left",
+                "label": "Middle Left"
+              },
+              {
+                "value": "middle-center",
+                "label": "Middle Center"
+              },
+              {
+                "value": "middle-right",
+                "label": "Middle Right"
+              },
+              {
+                "value": "bottom-left",
+                "label": "Bottom Left"
+              },
+              {
+                "value": "bottom-center",
+                "label": "Bottom Center"
+              },
+              {
+                "value": "bottom-right",
+                "label": "Bottom Right"
+              },
+              {
+                "value": "none",
+                "label": "None"
+              }
+            ],
+            "default": "middle-center",
+            "label": "Desktop content position",
+            "info": "Position is automatically optimized for mobile."
+          },
+  	 	  {
+            "type": "select",
+            "id": "text_alignment",
+            "options": [
+              {
+              "value": "left",
+              "label": "Left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ],
+            "default": "center",
+            "label": "Center"
+          },
+          {
+            "type": "url",
+            "id": "tvofferbanner_link",
+            "label": {
+              "en":"Link Url",
+              "ar": "Link Url"
+            }
+          },
+		  {
+            "type": "range",
+            "id": "padding_top",
+            "min": 0,
+            "max": 100,
+            "step": 4,
+            "unit": "px",
+            "label": "t:sections.all.padding.padding_top",
+            "default": 0
+          },
+          {
+            "type": "range",
+            "id": "padding_bottom",
+            "min": 0,
+            "max": 100,
+            "step": 4,
+            "unit": "px",
+            "label": "t:sections.all.padding.padding_bottom",
+            "default": 0
+          },
+          {
+            "type": "range",
+            "id": "margin_top",
+            "min": 0,
+            "max": 100,
+            "step": 2,
+            "unit": "px",
+            "label": "t:sections.all.margin.margin_top",
+            "default": 0
+          },
+          {
+            "type": "range",
+            "id": "margin_bottom",
+            "min": 0,
+            "max": 100,
+            "step": 2,
+            "unit": "px",
+            "label": "t:sections.all.margin.margin_bottom",
+            "default": 100
+          }
+      ],
+      "presets": [
+        {
+          "name": "Offer Banner"
+        }
+      ]
+    }
+{% endschema %}

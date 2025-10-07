@@ -1,0 +1,27 @@
+<div class="ajax-error-modal modal">
+    <div class="modal-inner">
+        <div class="jsajax-error-title">{{ 'general.search.error' | t }}</div>
+        <div class="jsajax-error-message"></div>
+    </div>
+</div>
+<div class="ajax-success-modal jsajax-success-modal modalll">
+    <div class="overlay"></div>
+    <div class="content">              
+        <div class="ajax-left">
+            <img class="jsajax-product-image" alt="modal window" src="" />
+        </div>
+        <div class="ajax-right">
+            <h3 class="jsajax-product-title ajax-product-title">{{ 'products.compare.product_name' | t }}</h3>
+            <span class="ajax_price jsajax_price"></span>                
+            <div class="success-message jsadded-to-wishlist added-to-wishlist">
+                <a href="/pages/wishlist" class="tvall-inner-btn">
+                    <i class="fa fa-heart"></i>
+                    {{ 'products.wishlist.view_wishlist' | t }}
+                </a>
+            </div>
+        </div>
+        <a href="javascript:void(0)" class="jsclose-modal close-modal">
+          <i class="fa fa-times" aria-hidden="true"></i>
+        </a>
+    </div>
+</div>

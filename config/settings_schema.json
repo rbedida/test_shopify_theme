@@ -1,0 +1,2017 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "freshg-themevolty",
+    "theme_version": "1.0.4",
+    "theme_author": "Themevolty",
+    "theme_documentation_url": "https:\/\/themevolty.com\/",
+    "theme_support_url": "https:\/\/themevolty.com\/"
+  },
+  {
+    "name": "t:settings_schema.colors.name",
+    "settings": [
+      {
+        "type": "header",
+        "content": "t:settings_schema.colors.settings.header__1.content"
+      },
+      {
+        "type": "color",
+        "id": "colors_solid_button_labels",
+        "default": "#FFFFFF",
+        "label": "t:settings_schema.colors.settings.colors_solid_button_labels.label",
+        "info": "t:settings_schema.colors.settings.colors_solid_button_labels.info"
+      },
+      {
+        "type": "color",
+        "id": "colors_accent_1",
+        "default": "#121212",
+        "label": "t:settings_schema.colors.settings.colors_accent_1.label",
+        "info": "t:settings_schema.colors.settings.colors_accent_1.info"
+      },
+      {
+        "id": "gradient_accent_1",
+        "type": "color_background",
+        "label": "t:settings_schema.colors.settings.gradient_accent_1.label"
+      },
+      {
+        "type": "color",
+        "id": "colors_accent_2",
+        "default": "#334FB4",
+        "label": "t:settings_schema.colors.settings.colors_accent_2.label"
+      },
+      {
+        "id": "gradient_accent_2",
+        "type": "color_background",
+        "label": "t:settings_schema.colors.settings.gradient_accent_2.label"
+      },
+      {
+        "type": "header",
+        "content": "t:settings_schema.colors.settings.header__2.content"
+      },
+      {
+        "type": "color",
+        "id": "colors_text",
+        "default": "#121212",
+        "label": "t:settings_schema.colors.settings.colors_text.label",
+        "info": "t:settings_schema.colors.settings.colors_text.info"
+      },
+      {
+        "type": "color",
+        "id": "colors_outline_button_labels",
+        "default": "#121212",
+        "label": "t:settings_schema.colors.settings.colors_outline_button_labels.label",
+        "info": "t:settings_schema.colors.settings.colors_outline_button_labels.info"
+      },
+      {
+        "type": "color",
+        "id": "colors_background_1",
+        "default": "#FFFFFF",
+        "label": "t:settings_schema.colors.settings.colors_background_1.label"
+      },
+      {
+        "id": "gradient_background_1",
+        "type": "color_background",
+        "label": "t:settings_schema.colors.settings.gradient_background_1.label"
+      },
+      {
+        "type": "color",
+        "id": "colors_background_2",
+        "default": "#F3F3F3",
+        "label": "t:settings_schema.colors.settings.colors_background_2.label"
+      },
+      {
+        "id": "gradient_background_2",
+        "type": "color_background",
+        "label": "t:settings_schema.colors.settings.gradient_background_2.label"
+      }
+    ]
+  },
+  {
+    "name": "Theme Option",
+    "settings": [
+      {
+        "type": "radio",
+        "id": "tcmscustomsetting_theme_option",
+        "options": [
+          {
+            "value": "theme_1",
+            "label": "Theme 1"
+          },
+          {
+            "value": "theme_custom",
+            "label": "Custom"
+          }
+        ],
+        "label": "Theme Options",
+        "info": "Choose Front Side Theme.",
+        "default": "theme_1"
+      },
+      {
+        "type": "color",
+        "id": "tcmscustomsetting_theme_color_1",
+        "label": {
+          "en": "Custom Theme Color",
+          "ar": "العناوين والروابط"
+        },
+        "default": "#3d4246"
+      },
+      {
+        "type": "radio",
+        "id": "tcmscustomsetting_main_menu_sticky",
+        "options": [
+          {
+            "value": "1",
+            "label": "Yes"
+          },
+          {
+            "value": "0",
+            "label": "No"
+          }
+        ],
+        "label": "Main Menu Sticky Status",
+        "info": "Display Main Menu as Sticky Of Front Side.",
+        "default": "1"
+      },
+      {
+        "type": "radio",
+        "id": "tcmscustomsetting_add_container",
+        "options": [
+          {
+            "value": "1",
+            "label": "Yes"
+          },
+          {
+            "value": "0",
+            "label": "No"
+          }
+        ],
+        "label": "Box Layout",
+        "info": "Box Layout Show in Front Side.",
+        "default": "0"
+      },
+      {
+        "type": "radio",
+        "id": "tcmscustomsetting_background_image_pattern_status",
+        "options": [
+          {
+            "value": "color",
+            "label": "Color"
+          },
+          {
+            "value": "pattern",
+            "label": "Pattern"
+          }
+        ],
+        "label": "Background Theme",
+        "info": "Types of Background Styles",
+        "default": "pattern"
+      },
+      {
+        "type": "select",
+        "id": "tcmscustomsetting_background_pattern",
+        "options": [
+          {
+            "value": "pattern1.png",
+            "label": "Pattern 1"
+          },
+          {
+            "value": "pattern2.png",
+            "label": "Pattern 2"
+          },
+          {
+            "value": "pattern3.png",
+            "label": "Pattern 3"
+          },
+          {
+            "value": "pattern4.png",
+            "label": "Pattern 4"
+          }
+        ],
+        "label": "BackGround Pattern",
+        "info": "Choose Your Pattern or Update Your Custom Pattern.",
+        "default": "pattern4.png"
+      },
+      {
+        "type": "color",
+        "id": "tcmscustomsetting_background_color",
+        "label": {
+          "en": "Background Theme Color",
+          "ar": "العناوين والروابط"
+        },
+        "default": "#3d4246"
+      },
+      {
+        "type": "select",
+        "id": "tcmscustomsetting_background_image_repeat",
+        "options": [
+          {
+            "value": "repeat",
+            "label": "Repeat"
+          },
+          {
+            "value": "no-repeat",
+            "label": "No Repeat"
+          }
+        ],
+        "label": "Background Image Css Repeat",
+        "info": "Select Your 'background-repeat' css Property. Its value 'repeat' and 'no-repeat'. This Option only work with 'background-image' not 'background-color'.",
+        "default": "repeat"
+      },
+      {
+        "type": "select",
+        "id": "tcmscustomsetting_background_image_attachment",
+        "options": [
+          {
+            "value": "fixed",
+            "label": "Fixed"
+          },
+          {
+            "value": "unset",
+            "label": "Unset"
+          }
+        ],
+        "label": "Background Image Css Attachment",
+        "info": "Select Your 'background-attachment' css Property. Its value 'fixed' and 'unset'. This Option only work with 'background-image' not 'background-color'.",
+        "default": "fixed"
+      },
+      {
+        "type": "checkbox",
+        "id": "tcmsfrontside_theme_setting_show",
+        "label": "Theme Option Status",
+        "default": true,
+        "info": "Theme Option Show in Front Side"
+      },
+      {
+        "type": "radio",
+        "id": "tcmscustomsetting_body_background_color_status",
+        "options": [
+          {
+            "value": "1",
+            "label": "Yes"
+          },
+          {
+            "value": "0",
+            "label": "No"
+          }
+        ],
+        "label": "Body Background Status",
+        "info": "Theme Body background Color Status.",
+        "default": "0"
+      },
+      {
+        "type": "radio",
+        "id": "tcmscustomsetting_body_background_image_pattern_status",
+        "options": [
+          {
+            "value": "color",
+            "label": "Color"
+          },
+          {
+            "value": "pattern",
+            "label": "Pattern"
+          }
+        ],
+        "label": "Body Background Theme",
+        "default": "pattern"
+      },
+      {
+        "type": "select",
+        "id": "tcmscustomsetting_body_background_pattern",
+        "options": [
+          {
+            "value": "pattern1.png",
+            "label": "Pattern 1"
+          },
+          {
+            "value": "pattern2.png",
+            "label": "Pattern 2"
+          },
+          {
+            "value": "pattern3.png",
+            "label": "Pattern 3"
+          },
+          {
+            "value": "pattern4.png",
+            "label": "Pattern 4"
+          }
+        ],
+        "label": "Body BackGround Pattern",
+        "info": "Choose Your Pattern or Update Your Custom Pattern.",
+        "default": "pattern3.png"
+      },
+      {
+        "type": "color",
+        "id": "tcmscustomsetting_body_background_color",
+        "label": {
+          "en": "Body Background Color",
+          "ar": "العناوين والروابط"
+        },
+        "default": "#3d4246"
+      },
+      {
+        "type": "select",
+        "id": "tcmscustomsetting_body_background_image_repeat",
+        "options": [
+          {
+            "value": "repeat",
+            "label": "Repeat"
+          },
+          {
+            "value": "no-repeat",
+            "label": "No Repeat"
+          }
+        ],
+        "label": "Background Image Css Repeat",
+        "info": "Select Your 'background-repeat' css Property. Its value 'repeat' and 'no-repeat'. This Option only work with 'background-image' not 'background-color'.",
+        "default": "repeat"
+      },
+      {
+        "type": "select",
+        "id": "tcmscustomsetting_body_background_image_attachment",
+        "options": [
+          {
+            "value": "fixed",
+            "label": "Fixed"
+          },
+          {
+            "value": "unset",
+            "label": "Unset"
+          }
+        ],
+        "label": "Background Image Css Attachment",
+        "info": "Select Your 'background-attachment' css Property. Its value 'fixed' and 'unset'. This Option only work with 'background-image' not 'background-color'",
+        "default": "fixed"
+      },
+      {
+        "type": "radio",
+        "id": "tcmscustomsetting_custom_font_title_color_status",
+        "options": [
+          {
+            "value": "1",
+            "label": "Yes"
+          },
+          {
+            "value": "0",
+            "label": "No"
+          }
+        ],
+        "label": "Custom Font And Color",
+        "info": "Display Custom Font and Title Color in front Side",
+        "default": "0"
+      },
+      {
+        "type": "select",
+        "id": "tcmscustomsetting_theme_font_type",
+        "options": [
+          {
+            "value": "Baloo+Bhaijaan",
+            "label": "Baloo Bhaijaan"
+          },
+          {
+            "value": "Coda:400,800",
+            "label": "Coda"
+          },
+          {
+            "value": "Corben:400,700",
+            "label": "Corben"
+          },
+          {
+            "value": "Concert+One",
+            "label": "Concert One"
+          },
+          {
+            "value": "Contrail+One",
+            "label": "Contrail One"
+          },
+          {
+            "value": "Fredericka+the+Great",
+            "label": "Fredericka The Great"
+          },
+          {
+            "value": "Gugi",
+            "label": "Gugi"
+          },
+          {
+            "value": "Galada",
+            "label": "Galada"
+          },
+          {
+            "value": "IBM+Plex+Sans:100,200,300,400,500,600,700",
+            "label": "IBM Plex Sans"
+          },
+          {
+            "value": "Lobster",
+            "label": "Lobster"
+          },
+          {
+            "value": "Lily+Script+One",
+            "label": "Lily Script One"
+          },
+          {
+            "value": "Merriweather:300,400,700,900",
+            "label": "Merriweather"
+          },
+          {
+            "value": "Montserrat:100,200,300,400,500,600,700,800,900",
+            "label": "Montserrat"
+          },
+          {
+            "value": "Merienda+One",
+            "label": "Merienda One"
+          },
+          {
+            "value": "Oleo+Script:400,700",
+            "label": "Oleo Script"
+          },
+          {
+            "value": "PT+Serif:400,700",
+            "label": "PT Serif"
+          },
+          {
+            "value": "Patua+One",
+            "label": "Patua One"
+          },
+          {
+            "value": "Playfair+Display:400,700,900",
+            "label": "Playfair Display"
+          },
+          {
+            "value": "Rye",
+            "label": "Rye"
+          },
+          {
+            "value": "Rubik:300,400,500,700,900",
+            "label": "Rubik"
+          },
+          {
+            "value": "Righteous",
+            "label": "Righteous"
+          },
+          {
+            "value": "Ribeye+Marrow",
+            "label": "Ribeye Marrow"
+          },
+          {
+            "value": "Sriracha",
+            "label": "Sriracha"
+          },
+          {
+            "value": "Yeseva+One",
+            "label": "Yeseva One"
+          },
+          {
+            "value": "ZCOOL+QingKe+HuangYou",
+            "label": "Zcool QingKe HuangYou"
+          }
+        ],
+        "label": "Title Font",
+        "info": "Select Font of front title.",
+        "default": "Baloo+Bhaijaan"
+      },
+      {
+        "type": "color",
+        "id": "tcmscustomsetting_theme_font_color",
+        "label": {
+          "en": "Title Color",
+          "ar": "العناوين والروابط"
+        },
+        "default": "#3d4246"
+      },
+      {
+        "type": "select",
+        "id": "tcmscustomsetting_theme_font_type_2",
+        "options": [
+          {
+            "value": "Baloo+Bhaijaan",
+            "label": "Baloo Bhaijaan"
+          },
+          {
+            "value": "Coda:400,800",
+            "label": "Coda"
+          },
+          {
+            "value": "Corben:400,700",
+            "label": "Corben"
+          },
+          {
+            "value": "Concert+One",
+            "label": "Concert One"
+          },
+          {
+            "value": "Contrail+One",
+            "label": "Contrail One"
+          },
+          {
+            "value": "Fredericka+the+Great",
+            "label": "Fredericka The Great"
+          },
+          {
+            "value": "Gugi",
+            "label": "Gugi"
+          },
+          {
+            "value": "Galada",
+            "label": "Galada"
+          },
+          {
+            "value": "IBM+Plex+Sans:100,200,300,400,500,600,700",
+            "label": "IBM Plex Sans"
+          },
+          {
+            "value": "Lobster",
+            "label": "Lobster"
+          },
+          {
+            "value": "Lily+Script+One",
+            "label": "Lily Script One"
+          },
+          {
+            "value": "Merriweather:300,400,700,900",
+            "label": "Merriweather"
+          },
+          {
+            "value": "Montserrat:100,200,300,400,500,600,700,800,900",
+            "label": "Montserrat"
+          },
+          {
+            "value": "Merienda+One",
+            "label": "Merienda One"
+          },
+          {
+            "value": "Oleo+Script:400,700",
+            "label": "Oleo Script"
+          },
+          {
+            "value": "PT+Serif:400,700",
+            "label": "PT Serif"
+          },
+          {
+            "value": "Patua+One",
+            "label": "Patua One"
+          },
+          {
+            "value": "Playfair+Display:400,700,900",
+            "label": "Playfair Display"
+          },
+          {
+            "value": "Rye",
+            "label": "Rye"
+          },
+          {
+            "value": "Rubik:300,400,500,700,900",
+            "label": "Rubik"
+          },
+          {
+            "value": "Righteous",
+            "label": "Righteous"
+          },
+          {
+            "value": "Ribeye+Marrow",
+            "label": "Ribeye Marrow"
+          },
+          {
+            "value": "Sriracha",
+            "label": "Sriracha"
+          },
+          {
+            "value": "Yeseva+One",
+            "label": "Yeseva One"
+          },
+          {
+            "value": "ZCOOL+QingKe+HuangYou",
+            "label": "Zcool QingKe HuangYou"
+          }
+        ],
+        "label": "Other Font",
+        "info": "Select other Font of Theme.",
+        "default": "Baloo+Bhaijaan"
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.typography.name",
+    "settings": [
+      {
+        "type": "header",
+        "content": "t:settings_schema.typography.settings.header__1.content"
+      },
+      {
+        "type": "font_picker",
+        "id": "type_header_font",
+        "default": "assistant_n4",
+        "label": "t:settings_schema.typography.settings.type_header_font.label",
+        "info": "t:settings_schema.typography.settings.type_header_font.info"
+      },
+      {
+        "type": "range",
+        "id": "heading_scale",
+        "min": 100,
+        "max": 150,
+        "step": 5,
+        "unit": "%",
+        "label": "t:settings_schema.typography.settings.heading_scale.label",
+        "default": 100
+      },
+      {
+        "type": "header",
+        "content": "t:settings_schema.typography.settings.header__2.content"
+      },
+      {
+        "type": "font_picker",
+        "id": "type_body_font",
+        "default": "assistant_n4",
+        "label": "t:settings_schema.typography.settings.type_body_font.label",
+        "info": "t:settings_schema.typography.settings.type_body_font.info"
+      },
+      {
+        "type": "range",
+        "id": "body_scale",
+        "min": 100,
+        "max": 130,
+        "step": 5,
+        "unit": "%",
+        "label": "t:settings_schema.typography.settings.body_scale.label",
+        "default": 100
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.layout.name",
+    "settings": [
+      {
+        "type": "range",
+        "id": "page_width",
+        "min": 1000,
+        "max": 1800,
+        "step": 10,
+        "default": 1200,
+        "unit": "px",
+        "label": "t:settings_schema.layout.settings.page_width.label"
+      },
+      {
+        "type": "range",
+        "id": "spacing_sections",
+        "min": 0,
+        "max": 100,
+        "step": 4,
+        "unit": "px",
+        "label": "t:settings_schema.layout.settings.spacing_sections.label",
+        "default": 0
+      },
+      {
+        "type": "header",
+        "content": "t:settings_schema.layout.settings.header__grid.content"
+      },
+      {
+        "type": "paragraph",
+        "content": "t:settings_schema.layout.settings.paragraph__grid.content"
+      },
+      {
+        "type": "range",
+        "id": "spacing_grid_horizontal",
+        "min": 4,
+        "max": 40,
+        "step": 2,
+        "default": 8,
+        "unit": "px",
+        "label": "t:settings_schema.layout.settings.spacing_grid_horizontal.label"
+      },
+      {
+        "type": "range",
+        "id": "spacing_grid_vertical",
+        "min": 4,
+        "max": 40,
+        "step": 2,
+        "default": 8,
+        "unit": "px",
+        "label": "t:settings_schema.layout.settings.spacing_grid_vertical.label"
+      },
+      {
+        "type": "select",
+        "id": "sidebar_use",
+        "label": "Sidebar",
+        "default": "left_sidebar",
+        "options": [
+          {
+            "value": "left_sidebar",
+            "label": "Left Sidebar"
+          },
+          {
+            "value": "right_sidebar",
+            "label": "Right Sidebar"
+          },
+          {
+            "value": "three_sidebar",
+            "label": "Three Sidebar"
+          },
+          {
+            "value": "full_width",
+            "label": "Full Width"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Collection page",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_collection_image",
+        "label": {
+          "en": "Show collection image",
+          "ar": "عرض صورة المجموعة"
+        },
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "collections_sort_enable",
+        "label": "Enable collection sorting",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "collections_view_enable",
+        "label": "Enable collection view",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "collection_results_per_page",
+        "label": "Products per page",
+        "default": "12",
+        "options": [
+          {
+            "value": "8",
+            "label": "8"
+          },
+          {
+            "value": "12",
+            "label": "12"
+          },
+          {
+            "value": "24",
+            "label": "24"
+          },
+          {
+            "value": "36",
+            "label": "36"
+          },
+          {
+            "value": "100",
+            "label": "100"
+          }
+        ]
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_filters",
+        "label": "Enable filter",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.buttons.name",
+    "settings": [
+      {
+        "type": "header",
+        "content": "t:settings_schema.global.settings.header__border.content"
+      },
+      {
+        "type": "range",
+        "id": "buttons_border_thickness",
+        "min": 0,
+        "max": 12,
+        "step": 1,
+        "unit": "px",
+        "label": "t:settings_schema.global.settings.thickness.label",
+        "default": 1
+      },
+      {
+        "type": "range",
+        "id": "buttons_border_opacity",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "unit": "%",
+        "label": "t:settings_schema.global.settings.opacity.label",
+        "default": 100
+      },
+      {
+        "type": "range",
+        "id": "buttons_radius",
+        "min": 0,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "label": "t:settings_schema.global.settings.corner_radius.label",
+        "default": 0
+      },
+      {
+        "type": "header",
+        "content": "t:settings_schema.global.settings.header__shadow.content"
+      },
+      {
+        "type": "range",
+        "id": "buttons_shadow_opacity",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "unit": "%",
+        "label": "t:settings_schema.global.settings.opacity.label",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "buttons_shadow_horizontal_offset",
+        "min": -12,
+        "max": 12,
+        "step": 2,
+        "unit": "px",
+        "label": "t:settings_schema.global.settings.horizontal_offset.label",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "buttons_shadow_vertical_offset",
+        "min": -12,
+        "max": 12,
+        "step": 2,
+        "unit": "px",
+        "label": "t:settings_schema.global.settings.vertical_offset.label",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "buttons_shadow_blur",
+        "min": 0,
+        "max": 20,
+        "step": 5,
+        "unit": "px",
+        "label": "t:settings_schema.global.settings.blur.label",
+        "default": 0
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.variant_pills.name",
+    "settings": [
+      {
+        "type": "header",
+        "content": "t:settings_schema.global.settings.header__border.content"
+      },
+      {
+        "type": "range",
+        "id": "variant_pills_border_thickness",
+        "min": 0,
+        "max": 12,
+        "step": 1,
+        "unit": "px",
+        "label": "t:settings_schema.global.settings.thickness.label",
+        "default": 1
+      },
+      {
+        "type": "range",
+        "id": "variant_pills_border_opacity",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "unit": "%",
+        "label": "t:settings_schema.global.settings.opacity.label",
+        "default": 55
+      },
+      {
+        "type": "range",
+        "id": "variant_pills_radius",
+        "min": 0,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "label": "t:settings_schema.global.settings.corner_radius.label",
+        "default": 40
+      },
+      {
+        "type": "header",
+        "content": "t:settings_schema.global.settings.header__shadow.content"
+      },
+      {
+        "type": "range",
+        "id": "variant_pills_shadow_opacity",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "unit": "%",
+        "label": "t:settings_schema.global.settings.opacity.label",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "variant_pills_shadow_horizontal_offset",
+        "min": -12,
+        "max": 12,
+        "step": 2,
+        "unit": "px",
+        "label": "t:settings_schema.global.settings.horizontal_offset.label",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "variant_pills_shadow_vertical_offset",
+        "min": -12,
+        "max": 12,
+        "step": 2,
+        "unit": "px",
+        "label": "t:settings_schema.global.settings.vertical_offset.label",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "variant_pills_shadow_blur",
+        "min": 0,
+        "max": 20,
+        "step": 5,
+        "unit": "px",
+        "label": "t:settings_schema.global.settings.blur.label",
+        "default": 0
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.inputs.name",
+    "settings": [
+      {
+        "type": "header",
+        "content": "t:settings_schema.global.settings.header__border.content"
+      },
+      {
+        "type": "range",
+        "id": "inputs_border_thickness",
+        "min": 0,
+        "max": 12,
+        "step": 1,
+        "unit": "px",
+        "label": "t:settings_schema.global.settings.thickness.label",
+        "default": 1
+      },
+      {
+        "type": "range",
+        "id": "inputs_border_opacity",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "unit": "%",
+        "label": "t:settings_schema.global.settings.opacity.label",
+        "default": 55
+      },
+      {
+        "type": "range",
+        "id": "inputs_radius",
+        "min": 0,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "label": "t:settings_schema.global.settings.corner_radius.label",
+        "default": 0
+      },
+      {
+        "type": "header",
+        "content": "t:settings_schema.global.settings.header__shadow.content"
+      },
+      {
+        "type": "range",
+        "id": "inputs_shadow_opacity",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "unit": "%",
+        "label": "t:settings_schema.global.settings.opacity.label",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "inputs_shadow_horizontal_offset",
+        "min": -12,
+        "max": 12,
+        "step": 2,
+        "unit": "px",
+        "label": "t:settings_schema.global.settings.horizontal_offset.label",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "inputs_shadow_vertical_offset",
+        "min": -12,
+        "max": 12,
+        "step": 2,
+        "unit": "px",
+        "label": "t:settings_schema.global.settings.vertical_offset.label",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "inputs_shadow_blur",
+        "min": 0,
+        "max": 20,
+        "step": 5,
+        "unit": "px",
+        "label": "t:settings_schema.global.settings.blur.label",
+        "default": 0
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.cards.name",
+    "settings": [
+      {
+        "type": "select",
+        "id": "card_style",
+        "options": [
+          {
+            "value": "standard",
+            "label": "t:settings_schema.cards.settings.style.options__1.label"
+          },
+          {
+            "value": "card",
+            "label": "t:settings_schema.cards.settings.style.options__2.label"
+          }
+        ],
+        "default": "standard",
+        "label": "t:settings_schema.cards.settings.style.label"
+      },
+      {
+        "type": "range",
+        "id": "card_image_padding",
+        "min": 0,
+        "max": 20,
+        "step": 2,
+        "unit": "px",
+        "label": "t:settings_schema.global.settings.image_padding.label",
+        "default": 0
+      },
+      {
+        "type": "select",
+        "id": "card_text_alignment",
+        "options": [
+          {
+            "value": "left",
+            "label": "t:settings_schema.global.settings.text_alignment.options__1.label"
+          },
+          {
+            "value": "center",
+            "label": "t:settings_schema.global.settings.text_alignment.options__2.label"
+          },
+          {
+            "value": "right",
+            "label": "t:settings_schema.global.settings.text_alignment.options__3.label"
+          }
+        ],
+        "default": "left",
+        "label": "t:settings_schema.global.settings.text_alignment.label"
+      },
+      {
+        "type": "select",
+        "id": "card_color_scheme",
+        "options": [
+          {
+            "value": "accent-1",
+            "label": "t:settings_schema.global.settings.color_scheme.options__1.label"
+          },
+          {
+            "value": "accent-2",
+            "label": "t:settings_schema.global.settings.color_scheme.options__2.label"
+          },
+          {
+            "value": "background-1",
+            "label": "t:settings_schema.global.settings.color_scheme.options__3.label"
+          },
+          {
+            "value": "background-2",
+            "label": "t:settings_schema.global.settings.color_scheme.options__4.label"
+          },
+          {
+            "value": "inverse",
+            "label": "t:settings_schema.global.settings.color_scheme.options__5.label"
+          }
+        ],
+        "default": "background-2",
+        "label": "t:settings_schema.global.settings.color_scheme.label"
+      },
+      {
+        "type": "header",
+        "content": "t:settings_schema.global.settings.header__border.content"
+      },
+      {
+        "type": "range",
+        "id": "card_border_thickness",
+        "min": 0,
+        "max": 24,
+        "step": 1,
+        "unit": "px",
+        "label": "t:settings_schema.global.settings.thickness.label",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "card_border_opacity",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "unit": "%",
+        "label": "t:settings_schema.global.settings.opacity.label",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "card_corner_radius",
+        "min": 0,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "label": "t:settings_schema.global.settings.corner_radius.label",
+        "default": 0
+      },
+      {
+        "type": "header",
+        "content": "t:settings_schema.global.settings.header__shadow.content"
+      },
+      {
+        "type": "range",
+        "id": "card_shadow_opacity",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "unit": "%",
+        "label": "t:settings_schema.global.settings.opacity.label",
+        "default": 10
+      },
+      {
+        "type": "range",
+        "id": "card_shadow_horizontal_offset",
+        "min": -40,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "label": "t:settings_schema.global.settings.horizontal_offset.label",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "card_shadow_vertical_offset",
+        "min": -40,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "label": "t:settings_schema.global.settings.vertical_offset.label",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "card_shadow_blur",
+        "min": 0,
+        "max": 40,
+        "step": 5,
+        "unit": "px",
+        "label": "t:settings_schema.global.settings.blur.label",
+        "default": 0
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.content_containers.name",
+    "settings": [
+      {
+        "type": "header",
+        "content": "t:settings_schema.global.settings.header__border.content"
+      },
+      {
+        "type": "range",
+        "id": "text_boxes_border_thickness",
+        "min": 0,
+        "max": 24,
+        "step": 1,
+        "unit": "px",
+        "label": "t:settings_schema.global.settings.thickness.label",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "text_boxes_border_opacity",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "unit": "%",
+        "label": "t:settings_schema.global.settings.opacity.label",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "text_boxes_radius",
+        "min": 0,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "label": "t:settings_schema.global.settings.corner_radius.label",
+        "default": 0
+      },
+      {
+        "type": "header",
+        "content": "t:settings_schema.global.settings.header__shadow.content"
+      },
+      {
+        "type": "range",
+        "id": "text_boxes_shadow_opacity",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "unit": "%",
+        "label": "t:settings_schema.global.settings.opacity.label",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "text_boxes_shadow_horizontal_offset",
+        "min": -40,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "label": "t:settings_schema.global.settings.horizontal_offset.label",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "text_boxes_shadow_vertical_offset",
+        "min": -40,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "label": "t:settings_schema.global.settings.vertical_offset.label",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "text_boxes_shadow_blur",
+        "min": 0,
+        "max": 40,
+        "step": 5,
+        "unit": "px",
+        "label": "t:settings_schema.global.settings.blur.label",
+        "default": 0
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.media.name",
+    "settings": [
+      {
+        "type": "header",
+        "content": "t:settings_schema.global.settings.header__border.content"
+      },
+      {
+        "type": "range",
+        "id": "media_border_thickness",
+        "min": 0,
+        "max": 24,
+        "step": 1,
+        "unit": "px",
+        "label": "t:settings_schema.global.settings.thickness.label",
+        "default": 1
+      },
+      {
+        "type": "range",
+        "id": "media_border_opacity",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "unit": "%",
+        "label": "t:settings_schema.global.settings.opacity.label",
+        "default": 5
+      },
+      {
+        "type": "range",
+        "id": "media_radius",
+        "min": 0,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "label": "t:settings_schema.global.settings.corner_radius.label",
+        "default": 0
+      },
+      {
+        "type": "header",
+        "content": "t:settings_schema.global.settings.header__shadow.content"
+      },
+      {
+        "type": "range",
+        "id": "media_shadow_opacity",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "unit": "%",
+        "label": "t:settings_schema.global.settings.opacity.label",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "media_shadow_horizontal_offset",
+        "min": -40,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "label": "t:settings_schema.global.settings.horizontal_offset.label",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "media_shadow_vertical_offset",
+        "min": -40,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "label": "t:settings_schema.global.settings.vertical_offset.label",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "media_shadow_blur",
+        "min": 0,
+        "max": 40,
+        "step": 5,
+        "unit": "px",
+        "label": "t:settings_schema.global.settings.blur.label",
+        "default": 0
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.popups.name",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "t:settings_schema.popups.paragraph"
+      },
+      {
+        "type": "header",
+        "content": "t:settings_schema.global.settings.header__border.content"
+      },
+      {
+        "type": "range",
+        "id": "popup_border_thickness",
+        "min": 0,
+        "max": 24,
+        "step": 1,
+        "unit": "px",
+        "label": "t:settings_schema.global.settings.thickness.label",
+        "default": 1
+      },
+      {
+        "type": "range",
+        "id": "popup_border_opacity",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "unit": "%",
+        "label": "t:settings_schema.global.settings.opacity.label",
+        "default": 10
+      },
+      {
+        "type": "range",
+        "id": "popup_corner_radius",
+        "min": 0,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "label": "t:settings_schema.global.settings.corner_radius.label",
+        "default": 0
+      },
+      {
+        "type": "header",
+        "content": "t:settings_schema.global.settings.header__shadow.content"
+      },
+      {
+        "type": "range",
+        "id": "popup_shadow_opacity",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "unit": "%",
+        "label": "t:settings_schema.global.settings.opacity.label",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "popup_shadow_horizontal_offset",
+        "min": -40,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "label": "t:settings_schema.global.settings.horizontal_offset.label",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "popup_shadow_vertical_offset",
+        "min": -40,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "label": "t:settings_schema.global.settings.vertical_offset.label",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "popup_shadow_blur",
+        "min": 0,
+        "max": 40,
+        "step": 5,
+        "unit": "px",
+        "label": "t:settings_schema.global.settings.blur.label",
+        "default": 0
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.drawers.name",
+    "settings": [
+      {
+        "type": "header",
+        "content": "t:settings_schema.global.settings.header__border.content"
+      },
+      {
+        "type": "range",
+        "id": "drawer_border_thickness",
+        "min": 0,
+        "max": 24,
+        "step": 1,
+        "unit": "px",
+        "label": "t:settings_schema.global.settings.thickness.label",
+        "default": 1
+      },
+      {
+        "type": "range",
+        "id": "drawer_border_opacity",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "unit": "%",
+        "label": "t:settings_schema.global.settings.opacity.label",
+        "default": 10
+      },
+      {
+        "type": "header",
+        "content": "t:settings_schema.global.settings.header__shadow.content"
+      },
+      {
+        "type": "range",
+        "id": "drawer_shadow_opacity",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "unit": "%",
+        "label": "t:settings_schema.global.settings.opacity.label",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "drawer_shadow_horizontal_offset",
+        "min": -40,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "label": "t:settings_schema.global.settings.horizontal_offset.label",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "drawer_shadow_vertical_offset",
+        "min": -40,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "label": "t:settings_schema.global.settings.vertical_offset.label",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "drawer_shadow_blur",
+        "min": 0,
+        "max": 40,
+        "step": 5,
+        "unit": "px",
+        "label": "t:settings_schema.global.settings.blur.label",
+        "default": 0
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.badges.name",
+    "settings": [
+      {
+        "type": "select",
+        "id": "badge_position",
+        "options": [
+          {
+            "value": "bottom left",
+            "label": "t:settings_schema.badges.settings.position.options__1.label"
+          },
+          {
+            "value": "bottom right",
+            "label": "t:settings_schema.badges.settings.position.options__2.label"
+          },
+          {
+            "value": "top left",
+            "label": "t:settings_schema.badges.settings.position.options__3.label"
+          },
+          {
+            "value": "top right",
+            "label": "t:settings_schema.badges.settings.position.options__4.label"
+          }
+        ],
+        "default": "bottom left",
+        "label": "t:settings_schema.badges.settings.position.label"
+      },
+      {
+        "type": "range",
+        "id": "badge_corner_radius",
+        "min": 0,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "label": "t:settings_schema.global.settings.corner_radius.label",
+        "default": 40
+      },
+      {
+        "type": "select",
+        "id": "sale_badge_color_scheme",
+        "options": [
+          {
+            "value": "accent-1",
+            "label": "t:settings_schema.global.settings.color_scheme.options__1.label"
+          },
+          {
+            "value": "accent-2",
+            "label": "t:settings_schema.global.settings.color_scheme.options__2.label"
+          },
+          {
+            "value": "background-2",
+            "label": "t:settings_schema.global.settings.color_scheme.options__4.label"
+          }
+        ],
+        "default": "accent-2",
+        "label": "t:settings_schema.badges.settings.sale_badge_color_scheme.label"
+      },
+      {
+        "type": "select",
+        "id": "sold_out_badge_color_scheme",
+        "options": [
+          {
+            "value": "background-1",
+            "label": "t:settings_schema.global.settings.color_scheme.options__3.label"
+          },
+          {
+            "value": "inverse",
+            "label": "t:settings_schema.global.settings.color_scheme.options__5.label"
+          }
+        ],
+        "default": "inverse",
+        "label": "t:settings_schema.badges.settings.sold_out_badge_color_scheme.label"
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.styles.name",
+    "settings": [
+      {
+        "type": "select",
+        "id": "accent_icons",
+        "options": [
+          {
+            "value": "accent-1",
+            "label": "t:settings_schema.styles.settings.accent_icons.options__1.label"
+          },
+          {
+            "value": "accent-2",
+            "label": "t:settings_schema.styles.settings.accent_icons.options__2.label"
+          },
+          {
+            "value": "outline-button",
+            "label": "t:settings_schema.styles.settings.accent_icons.options__3.label"
+          },
+          {
+            "value": "text",
+            "label": "t:settings_schema.styles.settings.accent_icons.options__4.label"
+          }
+        ],
+        "default": "text",
+        "label": "t:settings_schema.styles.settings.accent_icons.label"
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.social-media.name",
+    "settings": [
+      {
+        "type": "header",
+        "content": "t:settings_schema.social-media.settings.header.content"
+      },
+      {
+        "type": "text",
+        "id": "social_twitter_link",
+        "label": "t:settings_schema.social-media.settings.social_twitter_link.label",
+        "info": "t:settings_schema.social-media.settings.social_twitter_link.info"
+      },
+      {
+        "type": "text",
+        "id": "social_facebook_link",
+        "label": "t:settings_schema.social-media.settings.social_facebook_link.label",
+        "info": "t:settings_schema.social-media.settings.social_facebook_link.info"
+      },
+      {
+        "type": "text",
+        "id": "social_pinterest_link",
+        "label": "t:settings_schema.social-media.settings.social_pinterest_link.label",
+        "info": "t:settings_schema.social-media.settings.social_pinterest_link.info"
+      },
+      {
+        "type": "text",
+        "id": "social_instagram_link",
+        "label": "t:settings_schema.social-media.settings.social_instagram_link.label",
+        "info": "t:settings_schema.social-media.settings.social_instagram_link.info"
+      },
+      {
+        "type": "text",
+        "id": "social_tiktok_link",
+        "label": "t:settings_schema.social-media.settings.social_tiktok_link.label",
+        "info": "t:settings_schema.social-media.settings.social_tiktok_link.info"
+      },
+      {
+        "type": "text",
+        "id": "social_tumblr_link",
+        "label": "t:settings_schema.social-media.settings.social_tumblr_link.label",
+        "info": "t:settings_schema.social-media.settings.social_tumblr_link.info"
+      },
+      {
+        "type": "text",
+        "id": "social_snapchat_link",
+        "label": "t:settings_schema.social-media.settings.social_snapchat_link.label",
+        "info": "t:settings_schema.social-media.settings.social_snapchat_link.info"
+      },
+      {
+        "type": "text",
+        "id": "social_youtube_link",
+        "label": "t:settings_schema.social-media.settings.social_youtube_link.label",
+        "info": "t:settings_schema.social-media.settings.social_youtube_link.info"
+      },
+      {
+        "type": "text",
+        "id": "social_vimeo_link",
+        "label": "t:settings_schema.social-media.settings.social_vimeo_link.label",
+        "info": "t:settings_schema.social-media.settings.social_vimeo_link.info"
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.search_input.name",
+    "settings": [
+      {
+        "type": "header",
+        "content": "t:settings_schema.search_input.settings.header.content"
+      },
+      {
+        "type": "checkbox",
+        "id": "predictive_search_enabled",
+        "default": true,
+        "label": "t:settings_schema.search_input.settings.predictive_search_enabled.label"
+      },
+      {
+        "type": "checkbox",
+        "id": "predictive_search_show_vendor",
+        "default": false,
+        "label": "t:settings_schema.search_input.settings.predictive_search_show_vendor.label",
+        "info": "t:settings_schema.search_input.settings.predictive_search_show_vendor.info"
+      },
+      {
+        "type": "checkbox",
+        "id": "predictive_search_show_price",
+        "default": false,
+        "label": "t:settings_schema.search_input.settings.predictive_search_show_price.label",
+        "info": "t:settings_schema.search_input.settings.predictive_search_show_price.info"
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.favicon.name",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "t:settings_schema.favicon.settings.favicon.label",
+        "info": "t:settings_schema.favicon.settings.favicon.info"
+      }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "header",
+        "content": {
+          "en": "Text and buttons",
+          "ar": "النص والأزرار"
+        }
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": {
+          "en": "Headings and links",
+          "ar": "العناوين والروابط"
+        },
+        "default": "#3d4246"
+      },
+      {
+        "type": "color",
+        "id": "color_body_text",
+        "label": {
+          "en": "Body text",
+          "ar": "نص الجسم"
+        },
+        "default": "#69727b"
+      },
+      {
+        "type": "color",
+        "id": "color_sale_text",
+        "label": {
+          "en": "Sale text",
+          "ar": "بيع النص"
+        },
+        "default": "#557B97"
+      },
+      {
+        "type": "color",
+        "id": "color_borders",
+        "label": {
+          "en": "Borders and lines",
+          "ar": "الحدود والخطوط"
+        },
+        "default": "#e8e9eb"
+      },
+      {
+        "type": "color",
+        "id": "color_button",
+        "label": {
+          "en": "Buttons",
+          "ar": "وصفت"
+        },
+        "default": "#557B97"
+      },
+      {
+        "type": "color",
+        "id": "color_button_text",
+        "label": {
+          "en": "Button text",
+          "ar": "زر كتابة"
+        },
+        "default": "#fff"
+      },
+      {
+        "type": "color",
+        "id": "color_small_button",
+        "label": {
+          "en": "Small buttons",
+          "ar": "أزرار صغيرة"
+        },
+        "default": "#fff"
+      },
+      {
+        "type": "color",
+        "id": "color_small_button_text",
+        "label": {
+          "en": "Small button text",
+          "ar": "نص زر صغير"
+        },
+        "default": "#3d4246"
+      },
+      {
+        "type": "color",
+        "id": "color_text_field",
+        "label": {
+          "en": "Text fields",
+          "ar": "حقول النص"
+        },
+        "default": "#fff"
+      },
+      {
+        "type": "color",
+        "id": "color_text_field_text",
+        "label": {
+          "en": "Text field text",
+          "ar": "نص حقل النص"
+        },
+        "default": "#000"
+      },
+      {
+        "type": "header",
+        "content": {
+          "en": "Image overlays",
+          "ar": "تراكب الصور"
+        }
+      },
+      {
+        "type": "color",
+        "id": "color_image_overlay_text",
+        "label": {
+          "en": "Text",
+          "ar": "نص"
+        },
+        "default": "#fff"
+      },
+      {
+        "type": "color",
+        "id": "color_image_overlay",
+        "label": {
+          "en": "Background",
+          "ar": "خلفية"
+        },
+        "default": "#3d4246"
+      },
+      {
+        "type": "range",
+        "id": "image_overlay_opacity",
+        "label": {
+          "en": "Opacity",
+          "ar": "غموض"
+        },
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": {
+          "en": "%",
+          "ar": "%"
+        },
+        "default": 40
+      },
+      {
+        "type": "header",
+        "content": {
+          "en": "Background",
+          "ar": "خلفية"
+        }
+      },
+      {
+        "type": "color",
+        "id": "color_body_bg",
+        "label": {
+          "en": "Background",
+          "ar": "خلفية"
+        },
+        "default": "#fff"
+      }
+    ]
+  },
+  {
+    "name": "Preloader",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "preloader_enable",
+        "label": "Use Preloader",
+        "default": false
+      },
+      {
+        "type": "image_picker",
+        "id": "preloader_image",
+        "label": "Gif Image"
+      }
+    ]
+  },
+  {
+    "name": "Breadcrumb",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "use_breadcrumb",
+        "label": "Use Breadcrumb?",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Newsletter",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "display_popup_newsletter",
+        "label": "Display popup newsletter?",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "pop_up_newsletter_img_show",
+        "label": "Popup newsletter image ?",
+        "info": "Size: 800x825",
+        "default": true
+      },
+      {
+        "type": "image_picker",
+        "id": "popup_newsletter_img"
+      },
+      {
+        "type": "color",
+        "id": "popup_newsletter_bg",
+        "label": "Popup newsletter inner bg",
+        "default": "#fff"
+      },
+      {
+        "type": "text",
+        "id": "popup_newsletter_title",
+        "label": "Popup Newsletter Title",
+        "default": "Popup Newsletter Title"
+      },
+      {
+        "type": "text",
+        "id": "popup_newsletter_button",
+        "label": "Popup Newsletter Button",
+        "default": "Subscribe"
+      },
+      {
+        "type": "text",
+        "id": "popup_newsletter_not_show_again",
+        "label": "Do not show this popup again",
+        "default": "Do not show this popup again"
+      },
+      {
+        "type": "textarea",
+        "id": "popup_newsletter_message",
+        "label": "Popup Newsletter Message"
+      },
+      {
+        "type": "color",
+        "id": "popup_newsletter_text",
+        "label": "Popup newsletter Text",
+        "default": "#fff"
+      },
+      {
+        "type": "text",
+        "id": "form_note",
+        "label": "Popup Newsletter Note"
+      },
+      {
+        "type": "text",
+        "id": "newsletter_form_action",
+        "label": "MailChimp form action URL",
+        "info": "[Find your MailChimp form action URL](https:\/\/docs.shopify.com\/manual\/configuration\/store-customization\/communicating-with-customers\/accounts-and-newsletters\/get-a-mailchimp-form-action-url)."
+      }
+    ]
+  },
+  {
+    "name": "Product Count Down",
+    "settings": [
+      {
+        "type": "header",
+        "content": "General Setting"
+      },
+      {
+        "type": "checkbox",
+        "id": "count_down_enable",
+        "label": "Enable Product Count Down"
+      },
+      {
+        "type": "textarea",
+        "id": "home_productdeal_time",
+        "label": "Deal Time",
+        "info": "Product_ID@Time_end(Year-month-day_Hour:Minute:Second). Example: 421783601@2025-10-25_00:00:00 421783565@2022-11-23_00:00:00"
+      }
+    ]
+  },
+  {
+    "name": "Cart page",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "cart_notes_enable",
+        "label": "Enable order notes"
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.currency_format.name",
+    "settings": [
+      {
+        "type": "header",
+        "content": "t:settings_schema.currency_format.settings.content"
+      },
+      {
+        "type": "paragraph",
+        "content": "t:settings_schema.currency_format.settings.paragraph"
+      },
+      {
+        "type": "checkbox",
+        "id": "currency_code_enabled",
+        "label": "t:settings_schema.currency_format.settings.currency_code_enabled.label",
+        "default": true
+      }
+    ]
+  }
+]

@@ -1,0 +1,461 @@
+{% if settings.collection_results_per_page != blank %}
+{% assign product_per_page = settings.collection_results_per_page %}
+{% else %}
+{% assign product_per_page = 12 %}
+{% endif %}
+
+{% if settings.collection_sidebar_use == "left_sidebar" %}
+{% assign mid_width = "" %}
+{% elsif settings.collection_sidebar_use == "both_sidebar" %}
+{% assign mid_width = "" %}
+{% endif %}	
+	<header class="collection-header">
+      {% if settings.show_collection_image and collection.image %}        
+        <div class="collection-hero">
+          <div class="collection-hero__image ratio-container lazyload js" style="background-image: url({{ collection.image | img_url: '300x300' }});">
+        </div>
+        <div class="collection-hero__title-wrapper">
+          <h1 class="collection-hero__title">{{ collection.title }}</h1>
+        </div>
+      </div>
+      {% else %}
+      <div class="container">
+          <div class="tvall-page-top-title">
+              <h1>{{ collection.title }}</h1>
+              {% if collection.description != blank %}
+              <div class="rte">
+                  {{ collection.description }}
+              </div>
+              {% endif %}
+          </div>
+      </div>
+    {% endif %}
+   </header>
+	{% comment %} start second sidebar {% endcomment %}
+	<div class="second">
+	    <div class="container" id="Collection">
+	        <div id="products" class="grid">
+	            <div class="tvleft-penal-product-top clearfix">
+	                <div id="js-product-list-top" class="products-selection tvcenter-block-product-section tvall-block-box-shadows clearfix">
+	                    <div class="col-sm-6 col-md-4 col-lg-4 tv-left-search-totle-product">
+	                    	{% if settings.collection_sidebar_use == "left_sidebar" %}
+		                        <div class="tvcms-left-column-wrapper hidden-md-down">
+		                            <div class="tv-left-pannal-btn-wrapper" data-toggle="tvtooltip" data-placement="top" data-html="true" title="" data-original-title="{{ 'general.themelanguage.leftpanel' | t }}">
+		                              <i class="fa fa-th grid" aria-hidden="true"></i>
+                                      <svg version="1.1" id="Layer_1" x="0px" y="0px" width="22.5px" height="15px" viewBox="0 0 22.5 15" style="enable-background:new 0 0 22.5 15;" xml:space="preserve">
+                                          <g id="XMLID_6_">
+                                              <g id="XMLID_5_">
+                                                  <rect id="XMLID_1_" style="fill:#000000;" width="12" height="1"></rect>
+                                                  <rect id="XMLID_3_" y="7" style="fill:#000000;" width="12" height="1"></rect>
+                                                  <rect id="XMLID_4_" y="14" style="fill:#000000;" width="12" height="1"></rect>
+                                              </g>
+                                              <rect id="XMLID_2_" x="14.3" y="4" transform="matrix(0.7071 0.7071 -0.7071 0.7071 8.6859 -11.9697)" style="fill:#000000;" width="9" height="1"></rect>
+                                              <rect id="XMLID_7_" x="14.3" y="9.9" transform="matrix(-0.7071 0.7071 -0.7071 -0.7071 39.5898 4.4298)" style="fill:#000000;" width="9.2" height="1"></rect>
+                                          </g>
+                                      </svg>
+		                              <span class="">View Left Column</span>
+		                            </div>
+		                        </div>
+												{% endif %}
+	                        <div class="tv-total-product">
+	                            <p class="tv-total-product-number">There is {{ collection.all_products_count }} product.</p>
+	                        </div>
+	                    </div>
+	                    <div class="col-sm-6 col-md-4 col-lg-4 tv-grid-list-all-wrapper">
+	                        {% if settings.collections_view_enable %}
+	                          <div class="tvcmsproduct-grid-list tvcmsproduct-grid-list clearfix">
+	                              	<div class="tvproduct-view  tvproduct-grid" data-toggle="tvtooltip" data-placement="top" data-html="true" title="" data-original-title="{{ 'general.themelanguage.grid' | t }}">
+                                    	<i class="fa fa-th grid" aria-hidden="true"></i>
+                                        <svg class="tvgrid" version="1.1" id="Layer_1" x="0px" y="0px" width="26px" height="13px" viewBox="0 0 26 13" style="enable-background:new 0 0 26 13;" xml:space="preserve">
+                                          <g id="XMLID_1_">
+                                              <path id="XMLID_59_" style="fill:#222222;" d="M4,9v3H1V9H4 M5,8H0v5h5V8L5,8z"></path>
+                                          </g>
+                                          <g id="XMLID_3_">
+                                              <path id="XMLID_55_" style="fill:#222222;" d="M11,9v3H8V9H11 M12,8H7v5h5V8L12,8z"></path>
+                                          </g>
+                                          <g id="XMLID_8_">
+                                              <path id="XMLID_51_" style="fill:#222222;" d="M18,9v3h-3V9H18 M19,8h-5v5h5V8L19,8z"></path>
+                                          </g>
+                                          {* <g id="XMLID_17_">
+                                              <path id="XMLID_46_" style="fill:#222222;" d="M25,9v3h-3V9H25 M26,8h-5v5h5V8L26,8z"></path>
+                                          </g>
+                                          <g id="XMLID_32_">
+                                              <path id="XMLID_31_" style="fill:#222222;" d="M25,1v3h-3V1H25 M26,0h-5v5h5V0L26,0z"></path>
+                                          </g> *}
+                                          <g id="XMLID_37_">
+                                              <path id="XMLID_26_" style="fill:#222222;" d="M18,1v3h-3V1H18 M19,0h-5v5h5V0L19,0z"></path>
+                                          </g>
+                                          <g id="XMLID_42_">
+                                              <path id="XMLID_21_" style="fill:#222222;" d="M11,1v3H8V1H11 M12,0H7v5h5V0L12,0z"></path>
+                                          </g>
+                                          <g id="XMLID_47_">
+                                              <path id="XMLID_16_" style="fill:#222222;" d="M4,1v3H1V1H4 M5,0H0v5h5V0L5,0z"></path>
+                                          </g>
+                                      	</svg>
+	                                  	<span class="tvgrid-wrapper">Grid</span>
+                                	</div>
+	                              	<div class="tvproduct-view  tvproduct-grid-2" data-toggle="tvtooltip" data-placement="top" data-html="true" title="" data-original-title="{{ 'general.themelanguage.grid2' | t }}">
+                                      	<i class="fa fa-th grid-2" aria-hidden="true"></i>
+                                      	<svg class="tvgrid-2" version="1.1" id="Layer_1" x="0px" y="0px" width="26px" height="13px" viewBox="0 0 26 13" style="enable-background:new 0 0 26 13;" xml:space="preserve">
+                                          <g id="XMLID_1_">
+                                              <path id="XMLID_59_" style="fill:#222222;" d="M4,9v3H1V9H4 M5,8H0v5h5V8L5,8z"></path>
+                                          </g>
+                                          <g id="XMLID_3_">
+                                              <path id="XMLID_55_" style="fill:#222222;" d="M11,9v3H8V9H11 M12,8H7v5h5V8L12,8z"></path>
+                                          </g>
+                                          <g id="XMLID_8_">
+                                              <path id="XMLID_51_" style="fill:#222222;" d="M18,9v3h-3V9H18 M19,8h-5v5h5V8L19,8z"></path>
+                                          </g>
+                                          {% comment %}
+                                          <g id="XMLID_17_">
+                                              <path id="XMLID_46_" style="fill:#222222;" d="M25,9v3h-3V9H25 M26,8h-5v5h5V8L26,8z"></path>
+                                          </g>
+                                          <g id="XMLID_32_">
+                                              <path id="XMLID_31_" style="fill:#222222;" d="M25,1v3h-3V1H25 M26,0h-5v5h5V0L26,0z"></path>
+                                          </g> 
+                                          {% endcomment %}
+                                          <g id="XMLID_37_">
+                                              <path id="XMLID_26_" style="fill:#222222;" d="M18,1v3h-3V1H18 M19,0h-5v5h5V0L19,0z"></path>
+                                          </g>
+                                          <g id="XMLID_42_">
+                                              <path id="XMLID_21_" style="fill:#222222;" d="M11,1v3H8V1H11 M12,0H7v5h5V0L12,0z"></path>
+                                          </g>
+                                          <g id="XMLID_47_">
+                                              <path id="XMLID_16_" style="fill:#222222;" d="M4,1v3H1V1H4 M5,0H0v5h5V0L5,0z"></path>
+                                          </g>
+                                      	</svg>
+	                                	<span class="tvgrid-2-wrapper">Grid</span>
+                                	</div>
+	                              	<div class="tvproduct-view  tvproduct-list" data-toggle="tvtooltip" data-placement="top" data-html="true" title="" data-original-title="{{ 'general.themelanguage.list' | t }}">
+                                      	<i class="fa fa-list list" aria-hidden="true"></i>
+                                      	<svg class="tvlist" version="1.1" id="Layer_1" x="0px" y="0px" width="20px" height="13px" viewBox="0 0 20 13" style="enable-background:new 0 0 20 13;" xml:space="preserve">
+                                            <g id="XMLID_2_">
+                                                <g id="XMLID_1_">
+                                                    <path id="XMLID_14_" style="fill:#082222;" d="M4,9v3H1V9H4 M5,8H0v5h5V8L5,8z"></path>
+                                                </g>
+                                                <g id="XMLID_4_">
+                                                    <path id="XMLID_6_" style="fill:#082222;" d="M4,1v3H1V1H4 M5,0H0v5h5V0L5,0z"></path>
+                                                </g>
+                                                <g id="XMLID_3_">
+                                                    <path id="XMLID_19_" style="fill:#082222;" d="M19,9v3H8V9H19 M20,8H7v5h13V8L20,8z"></path>
+                                                </g>
+                                                <g id="XMLID_9_">
+                                                    <path id="XMLID_13_" style="fill:#082222;" d="M19,1v3H8V1H19 M20,0H7v5h13V0L20,0z"></path>
+                                                </g>
+                                            </g>
+                                        </svg>
+	                                	<span class="tvlist-wrapper">List</span>
+                                	</div>
+                                    <div class="tvproduct-view  tvproduct-list-2" data-toggle="tvtooltip" data-placement="top" data-html="true" title="" data-original-title="{{ 'general.themelanguage.list2' | t }}">
+                                      	<i class="fa fa-list list-2" aria-hidden="true"></i>
+                                      <svg class="tvlist-2" version="1.1" id="Layer_1" x="0px" y="0px" width="22px" height="13px" viewBox="0 0 22 13" style="enable-background:new 0 0 22 13;" xml:space="preserve">
+                                          <g id="XMLID_3_">
+                                              <g id="XMLID_2_">
+                                                  <g id="XMLID_1_">
+                                                      <path id="XMLID_14_" style="fill:#222222;" d="M2,1v1H1V1H2 M3,0H0v3h3V0L3,0z"></path>
+                                                  </g>
+                                                  <g id="XMLID_4_">
+                                                      <path id="XMLID_20_" style="fill:#222222;" d="M9,1v1H5V1H9 M10,0H4v3h6V0L10,0z"></path>
+                                                  </g>
+                                              </g>
+                                              <g id="XMLID_6_">
+                                                  <g id="XMLID_17_">
+                                                      <path id="XMLID_19_" style="fill:#222222;" d="M2,6v1H1V6H2 M3,5H0v3h3V5L3,5z"></path>
+                                                  </g>
+                                                  <g id="XMLID_7_">
+                                                      <path id="XMLID_9_" style="fill:#222222;" d="M9,6v1H5V6H9 M10,5H4v3h6V5L10,5z"></path>
+                                                  </g>
+                                              </g>
+                                              <g id="XMLID_25_">
+                                                  <g id="XMLID_31_">
+                                                      <path id="XMLID_33_" style="fill:#222222;" d="M2,11v1H1v-1H2 M3,10H0v3h3V10L3,10z"></path>
+                                                  </g>
+                                                  <g id="XMLID_26_">
+                                                      <path id="XMLID_28_" style="fill:#222222;" d="M9,11v1H5v-1H9 M10,10H4v3h6V10L10,10z"></path>
+                                                  </g>
+                                              </g>
+                                              <g id="XMLID_36_">
+                                                  <g id="XMLID_42_">
+                                                      <path id="XMLID_44_" style="fill:#222222;" d="M14,11v1h-1v-1H14 M15,10h-3v3h3V10L15,10z"></path>
+                                                  </g>
+                                                  <g id="XMLID_37_">
+                                                      <path id="XMLID_39_" style="fill:#222222;" d="M21,11v1h-4v-1H21 M22,10h-6v3h6V10L22,10z"></path>
+                                                  </g>
+                                              </g>
+                                              <g id="XMLID_47_">
+                                                  <g id="XMLID_53_">
+                                                      <path id="XMLID_55_" style="fill:#222222;" d="M14,6v1h-1V6H14 M15,5h-3v3h3V5L15,5z"></path>
+                                                  </g>
+                                                  <g id="XMLID_48_">
+                                                      <path id="XMLID_50_" style="fill:#222222;" d="M21,6v1h-4V6H21 M22,5h-6v3h6V5L22,5z"></path>
+                                                  </g>
+                                              </g>
+                                              <g id="XMLID_58_">
+                                                  <g id="XMLID_64_">
+                                                      <path id="XMLID_66_" style="fill:#222222;" d="M14,1v1h-1V1H14 M15,0h-3v3h3V0L15,0z"></path>
+                                                  </g>
+                                                  <g id="XMLID_59_">
+                                                      <path id="XMLID_61_" style="fill:#222222;" d="M21,1v1h-4V1H21 M22,0h-6v3h6V0L22,0z"></path>
+                                                  </g>
+                                              </g>
+                                          </g>
+                                      	</svg>
+                                        <span class="tvlist-wrapper">>List-2</span>
+                                	</div>
+                                    <div class="tvproduct-view  tvproduct-catalog" data-toggle="tvtooltip" data-placement="top" data-html="true" title="" data-original-title="{{ 'general.themelanguage.catalog' | t }}">
+                                      	<i class="fa fa-list catalog" aria-hidden="true"></i>
+                                      	<svg class="tvcatelog" version="1.1" id="Layer_1" x="0px" y="0px" width="21px" height="13px" viewBox="0 0 21 13" style="enable-background:new 0 0 21 13;" xml:space="preserve">
+                                            <g id="XMLID_4_">
+                                                <g id="XMLID_1_">
+                                                    <path id="XMLID_14_" style="fill:#222222;" d="M2,1v1H1V1H2 M3,0H0v3h3V0L3,0z"></path>
+                                                </g>
+                                                <g id="XMLID_2_">
+                                                    <polygon id="XMLID_17_" style="fill:#222222;" points="9,1 4,1 4,2 9,2 9,1       "></polygon>
+                                                </g>
+                                                <g id="XMLID_5_">
+                                                    <polygon id="XMLID_7_" style="fill:#222222;" points="15,1 10,1 10,2 15,2 15,1       "></polygon>
+                                                </g>
+                                                <g id="XMLID_8_">
+                                                    <polygon id="XMLID_11_" style="fill:#222222;" points="21,1 16,1 16,2 21,2 21,1      "></polygon>
+                                                </g>
+                                            </g>
+                                            <g id="XMLID_18_">
+                                                <g id="XMLID_28_">
+                                                    <path id="XMLID_30_" style="fill:#222222;" d="M2,6v1H1V6H2 M3,5H0v3h3V5L3,5z"></path>
+                                                </g>
+                                                <g id="XMLID_25_">
+                                                    <polygon id="XMLID_27_" style="fill:#222222;" points="9,6 4,6 4,7 9,7 9,6       "></polygon>
+                                                </g>
+                                                <g id="XMLID_22_">
+                                                    <polygon id="XMLID_24_" style="fill:#222222;" points="15,6 10,6 10,7 15,7 15,6      "></polygon>
+                                                </g>
+                                                <g id="XMLID_19_">
+                                                    <polygon id="XMLID_21_" style="fill:#222222;" points="21,6 16,6 16,7 21,7 21,6      "></polygon>
+                                                </g>
+                                            </g>
+                                            <g id="XMLID_33_">
+                                                <g id="XMLID_43_">
+                                                    <path id="XMLID_45_" style="fill:#222222;" d="M2,11v1H1v-1H2 M3,10H0v3h3V10L3,10z"></path>
+                                                </g>
+                                                <g id="XMLID_40_">
+                                                    <polygon id="XMLID_42_" style="fill:#222222;" points="9,11 4,11 4,12 9,12 9,11      "></polygon>
+                                                </g>
+                                                <g id="XMLID_37_">
+                                                    <polygon id="XMLID_39_" style="fill:#222222;" points="15,11 10,11 10,12 15,12 15,11         "></polygon>
+                                                </g>
+                                                <g id="XMLID_34_">
+                                                    <polygon id="XMLID_36_" style="fill:#222222;" points="21,11 16,11 16,12 21,12 21,11         "></polygon>
+                                                </g>
+                                            </g>
+                                        </svg>
+                                        <span class="tvlist-wrapper">catalog</span>
+                                    </div>
+	                          </div>
+	                        {% endif %}
+	                    </div>
+	                    
+	                    {% if settings.collections_sort_enable %}
+	                    <div class="col-sm-12 col-md-4 col-lg-4 tvall-page-shortby tv-sort-dropdown">
+	                        <div class="row sort-by-row">
+	                          {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+	                          <span class="col-sm-3 col-md-3 hidden-sm-down sort-by">{{ 'collections.sorting.title' | t }}</span>
+	                            <div class="col-sm-12 col-xs-12 col-md-9 products-sort-order">
+	                                <select name="SortByaa" id="SortByaa" class="select-title select">
+	                                    <option value="manual">{{ 'collections.sorting.featured' | t }}</option>
+                                      <option value="best-selling">{{ 'collections.sorting.best_selling' | t }}</option>
+                                      <option value="title-ascending">{{ 'collections.sorting.az' | t }}</option>
+                                      <option value="title-descending">{{ 'collections.sorting.za' | t }}</option>
+                                      <option value="price-ascending">{{ 'collections.sorting.price_ascending' | t }}</option>
+                                      <option value="price-descending">{{ 'collections.sorting.price_descending' | t }}</option>
+                                      <option value="created-descending">{{ 'collections.sorting.date_descending' | t }}</option>
+                                      <option value="created-ascending">{{ 'collections.sorting.date_ascending' | t }}</option>
+	                              	</select>
+	                              <!-- <button class="btn-unstyle select-title" rel="nofollow" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
+	                                <span id="selecttitlesortset">Default</span>
+	                                <i class="fa fa-caret-down float-xs-right" aria-hidden="true"></i>
+	                              </button>
+	                                <div class="dropdown-menu">
+	                                
+	                                    <a href="#" class="select-list current js-search-link">Name (A - Z)</a>
+	                                    <a href="#" class="select-list current js-search-link">Name (Z - A)</a>
+	                                    <a href="#" class="select-list current js-search-link">Price (Low &gt; High)</a>
+	                                    <a href="#" class="select-list current js-search-link">Price (High &gt; Low)</a>
+	                                    <a href="#" class="select-list current js-search-link">Rating (Highest)</a>
+	                                    <a href="#" class="select-list current js-search-link">Rating (Lowest)</a>
+	                                    <a href="#" class="select-list current js-search-link">Model (A - Z)</a>
+	                                    <a href="#" class="select-list current js-search-link">Model (Z - A)</a>
+	                                  </div> -->
+	                            </div>
+	                        </div>
+	                    </div>
+	                    {% endif %}
+	                </div>
+	            </div>
+	            <div class="">
+	                {% paginate collection.products by product_per_page %}
+	                <div id="js-product-list" class="tvall-block-box-shadows">
+	                    <div class="tvgrid-list-view-product">
+	                        <div class="products row">
+	                            {% for product in collection.products %}
+	                            <article class="item  product-miniature js-product-miniature col-xl-3 col-lg-3 col-md-4 col-sm-6 col-xs-12 tv-grid-list-wrapper-info-box tvall-product-wrapper-info-box">
+	                                <div class="thumbnail-container">
+	                                    {% include 'tvcmshelp_product_grid_view_design' with class_name: 'grid' } %}
+	                                    {% include 'tvcmshelp_product_list_view_design' %}
+	                                    {% include 'tvcmshelp_product_catalog_view_design' %}
+	                                </div>
+	                            </article>
+	                            {% endfor %}
+	                        </div>
+	                    </div>
+	                    {% if paginate.pages > 1 %}
+	                        {% include 'pagination' %}
+	                    {% endif %}
+	                </div>
+	                {% endpaginate %}
+	            </div>
+	        </div>
+	    </div>
+	</div>
+    {% comment %} end second sidebar {% endcomment %}
+    {% comment %}
+    {% comment %} start third sidebar {% endcomment %}
+    <div class="third">
+        {% section 'home-sidebar-featured-post' %}
+        {% section 'home-sidebar-testimonials' %} 
+        {% section 'brands' %}
+        {% section 'sidebar-tag-filters' %}                        
+        {% section 'home-sidebar-instagram' %}             
+    </div>    
+    {% comment %} end third sidebar {% endcomment %}
+    {% endcomment %}
+
+<script>
+  Shopify.queryParams = {};
+  if (location.search.length) {
+    for (var aKeyValue, i = 0, aCouples = location.search.substr(1).split('&'); i < aCouples.length; i++) {
+      aKeyValue = aCouples[i].split('=');
+      if (aKeyValue.length > 1) {
+        Shopify.queryParams[decodeURIComponent(aKeyValue[0])] = decodeURIComponent(aKeyValue[1]);
+      }
+    }
+  }
+
+  $(function() {
+    $('#SortByaa')
+      // select the current sort order
+      .val('{{ collection.sort_by | default: collection.default_sort_by | escape }}')
+      .bind('change', function() {
+        Shopify.queryParams.sort_by = jQuery(this).val();
+        location.search = jQuery.param(Shopify.queryParams).replace(/\+/g, '%20');
+      }
+    );
+  });
+</script>
+
+{% schema %}
+{
+  "name": "t:sections.main-collection-product-grid.name",
+  "class": "section",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "min": 8,
+      "max": 24,
+      "step": 4,
+      "default": 16,
+      "label": "t:sections.main-collection-product-grid.settings.products_per_page.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main-collection-product-grid.settings.header__3.content"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "t:sections.main-collection-product-grid.settings.image_ratio.options__1.label"
+        },
+        {
+          "value": "portrait",
+          "label": "t:sections.main-collection-product-grid.settings.image_ratio.options__2.label"
+        },
+        {
+          "value": "square",
+          "label": "t:sections.main-collection-product-grid.settings.image_ratio.options__3.label"
+        }
+      ],
+      "default": "adapt",
+      "label": "t:sections.main-collection-product-grid.settings.image_ratio.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_secondary_image",
+      "default": false,
+      "label": "t:sections.main-collection-product-grid.settings.show_secondary_image.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "default": false,
+      "label": "t:sections.main-collection-product-grid.settings.show_vendor.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "default": false,
+      "label": "t:sections.main-collection-product-grid.settings.show_rating.label",
+      "info": "t:sections.main-collection-product-grid.settings.show_rating.info"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main-collection-product-grid.settings.header__1.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "default": true,
+      "label": "t:sections.main-collection-product-grid.settings.enable_filtering.label",
+      "info": "t:sections.main-collection-product-grid.settings.enable_filtering.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sorting",
+      "default": true,
+      "label": "t:sections.main-collection-product-grid.settings.enable_sorting.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "collapse_on_larger_devices",
+      "default": false,
+      "label": "t:sections.main-collection-product-grid.settings.collapse_on_larger_devices.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ]
+}
+{% endschema %}

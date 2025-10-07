@@ -1,0 +1,186 @@
+<div data-section-id="{{ section.id }}" data-section-type="testimonial-type-16" class="home-sidebar-testimonial">  
+  {%- assign collection = collections[section.settings.collection] -%}   
+ 
+
+            <div class="banner_image widget tvleft-title-dropdown-wrapper">
+            <div class="testimonial-content">      
+             
+              <div class="tv-category-title-wrapper">
+                {% if section.settings.title != blank %}
+                <h4 class="section-header__title"><span>{{ section.settings.title }}</span></h4>
+                {% endif %} 
+                <div class="collapse-icons collapsed" data-toggle="collapse" data-target="#left_testimonial">
+                  <i class="fa fa-sort-desc" aria-hidden="true"></i>
+                </div>              
+              </div>
+              
+              <div class="tvleft-product-content-info" id="left_testimonial">
+              <div class="type-11__items-wrapper">                            
+                <ul id="testimonial-slide" class="type11__items tvtestimonial-sidebar-slider {{ section.id }}-loop owl-carousel owl-theme">                               
+                  {% if section.blocks.size > 0 %}  
+                  {% for block in section.blocks %}  
+                  <li class="item testimonial-detail">                    
+                    <div class="author-detail">
+                    
+                      <div class="test-img">
+                          {% if block.settings.avatar != blank %}
+                            <img src="{{ block.settings.avatar | img_url: '100x100' }}"  alt=""/>
+                          {% else %}
+                            <img src="https://via.placeholder.com/100x100" alt="">
+                          {% endif %}
+                      </div>
+                     
+                      {% if block.settings.author_name != blank %}
+                      <div class="tvtestimonial-left-card__info">
+                        <h6 class="author-name">{{ block.settings.author_name }} </h6>
+                      {% comment %} <h4 style="color:{{block.settings.author_descolor }}">{{ block.settings.author_designation }}</h4> {% endcomment %}
+                      </div>
+                      {% endif %}
+                    </div>
+                    <div class="tvtestimonial-dec">
+                      {% if block.settings.text_desc != blank %}
+                      <p style="color:{{block.settings.des_color }}">{{ block.settings.text_desc }}</p>
+                      {% endif %} 
+                    </div>
+                  </li>
+                  {% endfor %}         
+                  {% endif %}   
+                </ul>   
+
+                  <div class="tvtestimonial-pagination">
+                    <div class="tv-testimonial-next-pre-btn">
+                      <div class="tvtestimonial-prev tvcmsprev-btn">
+                        <i class='material-icons'>&#xe5c4;</i>
+                      </div>
+                      <div class="tvtestimonial-next tvcmsnext-btn">
+                        <i class='material-icons'>&#xe5c8;</i>
+                      </div>
+                    </div>
+                  </div>  
+              </div>
+              </div>
+             
+            </div>
+          </div>
+
+  </div>
+
+
+  {% schema %}
+  {
+    "name": {
+        "en": "Testimonial",
+        "ar": "شهادة"
+    },
+    "class": "index-section",
+    "settings": [
+      {
+        "type": "color",
+        "id": "background_color",
+        "label": {
+          "en": "Bckground Color",
+          "ar": "للون الخلفية"
+        },
+        "default": "#000"
+      },
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Heading",	
+        "default": "Testimonial"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "text",
+        "name": "Testimonial",
+        "settings": [
+            {
+              "type": "textarea",
+              "id": "text_desc",
+              "label": {
+                "en": "Description",
+                "ar": "وصف"
+              }
+            },
+            {
+              "type": "color",
+              "id": "des_color",
+              "label": {
+                "en": "Description Color",
+                "ar": "وصف اللون"
+              },
+              "default":"#000"
+            },
+            {
+              "type": "text",
+              "id": "author_name",
+              "label": {
+                "en": "Author Name",
+                "ar": "اسم المؤلف"
+              }
+            },
+            {
+              "type": "text",
+              "id": "author_designation",
+              "label": {
+                  "en": "Designation",
+                  "ar": "تعيين"
+              }
+            },
+            {
+              "type": "color",
+              "id": "author_color",
+              "label": {
+                  "en": "Author Color",
+                  "ar": "لون المؤلف"
+              },
+              "default":"#000"
+            },
+            {
+              "type": "image_picker",
+              "id": "avatar",
+              "label": {
+                "en": "Avatar",
+                "ar": "الصورة الرمزية"
+              },
+              "info": "Size: 75x75"
+            }
+          ]
+      }
+    ]
+  }
+  {% endschema %}
+
+ {% javascript %}
+   $(document).ready(function(){
+     $('.tvtestimonial-sidebar-slider').owlCarousel({
+      loop: true,
+      dots: false,
+      nav: false,
+      autoplay:false,
+      autoplayTimeout:1000,
+      autoplayHoverPause:true,
+      responsive: {
+        0: { items: 1 },
+        320: { items: 1, slideBy: 1 },
+        400: { items: 1, slideBy: 1 },
+        575: { items: 1, slideBy: 1 },
+        768: { items: 1, slideBy: 1 },
+        992: { items: 1, slideBy: 1 },
+        1200: { items: 1, slideBy: 1 },
+        1600: { items: 1, slideBy: 1 },
+        1800: { items: 1, slideBy: 1 }
+      },
+    });
+      $('.tvtestimonial-prev').click(function(e) {
+        e.preventDefault();
+        $('#testimonial-slide .owl-nav .owl-prev').trigger('click');
+      });
+
+      $('.tvtestimonial-next').click(function(e) {
+        e.preventDefault();
+        $('#testimonial-slide .owl-nav .owl-next').trigger('click');
+      });
+   });
+{% endjavascript %}

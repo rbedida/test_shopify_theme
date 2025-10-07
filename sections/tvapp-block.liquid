@@ -1,0 +1,280 @@
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+
+  .section-{{ section.id }}-margin {
+    margin-top: {{ section.settings.margin_top }}px;
+    margin-bottom: {{ section.settings.margin_bottom }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="tvapp-wrapper container-fluid section-{{ section.id }}-padding section-{{ section.id }}-margin">
+  <div class="tvapp{% unless section.settings.full_width %} container{% endunless %}">
+    <div class="tvapp-logo-content-box">
+        <div class="tvapp-logo-content-wrapper col-lg-8 col-md-8 col-sm-12 col-xs-12">
+          <div class="tvapp-logo-img-content-wrapper">
+            <div class="tvapp-logo-content-inner">
+                {% if section.settings.tvapp_caption_status == true %}
+                  <div class="tvapp-caption {{ section.settings.box_align }}">
+                    <h1>{{ section.settings.tvapp_caption_title }}</h1>
+                   	{% comment %} <h4>{{ section.settings.tvapp_caption_subtitle }}</h4> {% endcomment %}
+                    <p>{{ section.settings.tvapp_caption_dec }}</p>
+                    {% comment %}
+                    <button class="btn tvtheme-btn">
+                      <span>{{ section.settings.tvapp_caption_button }}</span>
+                    </button>
+                    {% endcomment %}
+                  </div>
+                {% endif %}
+            </div>
+            <div class="tvapp-logo-image">
+            	<img class="tvappblock__image" src="{{ section.settings.appback_image | img_url: '244x' }}"
+                    alt="{{ section.settings.appback_image.alt }}"
+                    height="{{ section.settings.appback_image.height }}"
+                    width="{{ section.settings.appback_image.width }}"
+                    loading="lazy"
+                  >
+            </div>
+          </div>
+        </div>  
+        <div class="tvcms-app-logo col-lg-4 col-md-4 col-sm-12 col-xs-12">
+          <div class="tvapp-logo-apple">
+			<img class="tvappblock__image" src="{{ section.settings.appstore_image | img_url: '150x' }}">
+          </div>
+          <div class="tvapp-logo-google">
+			<img class="tvappblock__image" src="{{ section.settings.playstore_image | img_url: '150x' }}">
+          </div>
+          <div class="tvapp-logo-microsoft">
+			<img class="tvappblock__image" src="{{ section.settings.windowsstore_image | img_url: '150x' }}">
+          </div>
+        </div>
+     </div>
+  </div>
+</div>    
+{% schema %}
+    {
+      "name" : "App Block",
+      "class": "section",
+      "tag": "section",
+      "settings": [
+          {
+            "type":"checkbox",
+            "id":"tvapp_image_status",
+            "label": {
+                "en": "Display Image?",
+                "ar": "هذه الصورة ليست للعرض؟"
+                },
+            "default":true
+          },
+          {
+            "type":"image_picker",
+            "id":"tvapp_image",
+            "label": {
+                "en": "Image",
+                "ar": "صورة"
+             }
+          },
+		  {
+            "type": "image_picker",
+            "id": "appback_image",
+            "label": "Select Background Image"
+          },
+          {
+            "type":"checkbox",
+            "id":"tvapp_caption_status",
+            "label": {
+                "en":"Display Image Caption?",
+                "ar": "عرض صورة توضيحية؟"
+                },
+            "default":true
+          },
+		  {
+            "type": "checkbox",
+            "id": "full_width",
+            "label": "Make Section Full Width",
+            "default": false
+          },
+          {
+            "type":"text",
+            "id":"tvapp_caption_title",
+            "label": {
+                "en":"Caption Title",
+                "ar": "تعليق على الصورة"
+                },
+            "default": "Banner Heading"
+          },
+		  {
+            "type":"text",
+            "id":"tvapp_caption_subtitle",
+            "label": {
+                "en":"Caption Subtitle"
+                },
+            "default": "Banner Heading"
+          },
+          {
+            "type":"textarea",
+            "id":"tvapp_caption_dec",
+            "label": {
+                "en":"Caption Description",
+                "ar": "تعليق على الصورة"
+                },
+            "default": "Banner Heading"
+          },
+          {
+            "type":"text",
+            "id":"tvapp_caption_button",
+            "label": {
+                "en":"Caption Button Label",
+                "ar": "تعليق على الصورة"
+                },
+            "default": "Banner Heading"
+          },
+          {
+            "type": "select",
+            "id": "box_align",
+            "options": [
+              {
+                "value": "top-left",
+                "label": "Top Left"
+              },
+              {
+                "value": "top-center",
+                "label": "Top Center"
+              },
+              {
+                "value": "top-right",
+                "label": "Top Right"
+              },
+              {
+                "value": "middle-left",
+                "label": "Middle Left"
+              },
+              {
+                "value": "middle-center",
+                "label": "Middle Center"
+              },
+              {
+                "value": "middle-right",
+                "label": "Middle Right"
+              },
+              {
+                "value": "bottom-left",
+                "label": "Bottom Left"
+              },
+              {
+                "value": "bottom-center",
+                "label": "Bottom Center"
+              },
+              {
+                "value": "bottom-right",
+                "label": "Bottom Right"
+              },
+              {
+                "value": "none",
+                "label": "None"
+              }
+            ],
+            "default": "middle-center",
+            "label": "Desktop content position",
+            "info": "Position is automatically optimized for mobile."
+          },
+  	 	  {
+            "type": "select",
+            "id": "text_alignment",
+            "options": [
+              {
+              "value": "left",
+              "label": "Left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ],
+            "default": "center",
+            "label": "Center"
+          },
+          {
+            "type": "url",
+            "id": "tvapp_link",
+            "label": {
+              "en":"Link Url",
+              "ar": "Link Url"
+            }
+          },
+		  {
+            "type": "image_picker",
+            "id": "appstore_image",
+            "label": "Select Apple Store Image"
+          },
+		  {
+            "type": "image_picker",
+            "id": "playstore_image",
+            "label": "Select Play Store Image"
+          },
+		  {
+            "type": "image_picker",
+            "id": "windowsstore_image",
+            "label": "Select Windows Store Image"
+          },
+		  {
+            "type": "range",
+            "id": "padding_top",
+            "min": 0,
+            "max": 100,
+            "step": 4,
+            "unit": "px",
+            "label": "t:sections.all.padding.padding_top",
+            "default": 0
+          },
+          {
+            "type": "range",
+            "id": "padding_bottom",
+            "min": 0,
+            "max": 100,
+            "step": 4,
+            "unit": "px",
+            "label": "t:sections.all.padding.padding_bottom",
+            "default": 0
+          },
+          {
+            "type": "range",
+            "id": "margin_top",
+            "min": 0,
+            "max": 100,
+            "step": 2,
+            "unit": "px",
+            "label": "t:sections.all.margin.margin_top",
+            "default": 0
+          },
+          {
+            "type": "range",
+            "id": "margin_bottom",
+            "min": 0,
+            "max": 100,
+            "step": 2,
+            "unit": "px",
+            "label": "t:sections.all.margin.margin_bottom",
+            "default": 100
+          }
+      ],
+      "presets": [
+        {
+          "name": "App Block"
+        }
+      ]
+    }
+{% endschema %}

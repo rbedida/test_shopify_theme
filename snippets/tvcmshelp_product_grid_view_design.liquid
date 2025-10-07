@@ -1,0 +1,135 @@
+{% assign on_sale = false %}
+{% if product.compare_at_price > product.price %}
+  {% assign on_sale = true %}
+{% endif %}
+
+{% assign sold_out = true %}
+{% if product.available  %}
+  {% assign sold_out = false %}
+{% endif %}
+<div class="tvproduct-wrapper {{ class_name }} item-row jsitem-row" id="product-{{ product.id }}">
+	<div class="tvproduct-image">
+		{% assign dealTime = settings.home_productdeal_time | split: ' ' | join: ' ' | split: ' ' %}
+		 {% if product.images.size > 1 %}
+			<a href="{{ product.url }}" class="product-thumbnail">
+				{% assign dealTime = settings.home_productdeal_time | split: ' ' | join: ' ' | split: ' ' %}
+				{% if product.images.size > 1 %}
+				<img src="{{ product.featured_image.src | img_url: 'master' }}" class="featured-image" alt="{{ product.featured_image.alt | escape }}" loading="lazy" />
+				<img src="{{ product.images.last | product_img_url: 'master' }}" class="tvproduct-hover-img" alt="{{ product.images.last.alt | escape }}" loading="lazy" />
+				{% else %}
+				<img src="{{ product.featured_image.src | img_url: 'master' }}" class="featured-image" alt="{{ product.featured_image.alt | escape }}" loading="lazy" />
+				{% endif %}
+			</a>
+	        {% else %}
+	            <img src="{{ product.featured_image.src | img_url: 'master' }}" class="tvproduct-defult-img featured-image" alt="{{ product.featured_image.alt | escape }}" loading="lazy" />
+          	{% endif %}
+      	  	{% if section.settings.show_vendor == true %}
+            	<div class="product-vendor">
+              		<p>{{ product.vendor }}</p>
+            	</div>
+           	{% endif %}
+		   	{% unless sold_out %}
+            {% if on_sale %}
+            <ul class="tvproduct-flags"> 
+              <li class="tvproduct-flag-lable">
+                <span>{{ 'general.themelanguage.sale' | t }}</span>
+              </li>                        
+            </ul>
+            {% endif %}
+            {% endunless %}
+            {% include 'new-label' %}
+            {% comment %}
+			<ul class="tvproduct-color">  
+				{% for option in product.options %}
+					{% if option == 'Color :' %}
+					{% assign index = forloop.index0 %}
+					{% assign colorlist = '' %}
+					{% assign color = '' %}
+					{% for variant in product.variants %}
+						{% capture color %}
+						{{ variant.options[index] }}
+						{% endcapture %}
+						{% unless colorlist contains color %}  
+						{% assign text = color | handleize %}
+						<li class="tvproduct-color-wrapper">
+						<div class="tvporoduct-color-box" style="background-color:{{ color | split:' '| last | handle }};">&nbsp;</div>
+						</li>
+						{% capture tempList %}
+							{{ colorlist | append: color | append: ' ' }}
+						{% endcapture %}
+						{% assign colorlist = tempList %}
+						{% endunless %}
+					{% endfor %}
+					{% endif %}
+				{% endfor %}
+			</ul>
+			{% endcomment %}
+			<div class="tvproduct-hover-btn-wrapper">
+              <div class="tvproduct-hover-btn">
+				
+				<div class="tvproduct-cart-btn" data-toggle="tvtooltip">
+                    <form action="/cart/add" method="post" class="variants clearfix" id="jscart-form-{{ product.id }}">
+                      <input type="hidden" name="id" value="{{ product.variants[0].id }}" />
+                      <a data-toggle="tvtooltip"  data-original-title="{{ 'products.product.add_to_cart' | t }}" class="jsadd-cart-btn add-cart-btn tvadd-to-cart">
+						{% comment %}<i class='material-icons add-cart'>&#xe854;</i> {% endcomment %}    {% include 'cart-svg' %} 
+                        <span class="tvproduct-add-to-cart-label">{{ 'products.product.add_to_cart' | t }}</span>
+                      </a>
+                    </form>
+            	</div>  
+                  <div class="tvproduct-quick-btn jsquick-view-text" id="{{ product.handle }}" title="" data-link-action="{{ 'products.product.quick_view' | t }}" data-toggle="tvtooltip" data-placement="top" data-html="true" data-original-title="{{ 'products.product.quick_view' | t }}">
+                    <div class="tvproduct-quick-icon">
+						{% include 'icon-quickview' %}
+                    </div>
+                    <div class="tvproduct-quick-lable">{{ 'products.product.quick_view' | t }}</div>
+                  </div>
+                          {% include 'wishlist-icon' %}
+                {% include 'btn-compare' %}
+              </div>
+            </div>
+			<div class="tvproduct-rating-timer-wrapper">
+				{% include 'deal-snippet' %}
+			</div>
+	</div>
+	<div class="tv-product-top-hover">
+		<div class="tvproduct-name-price-wrapper">
+          	{% include 'productreview' %}
+			{% if product.title %}
+			<div class="tvproduct-name">
+				<div class="product-title">
+					<a href="{{ product.url | within: collection }}" class="jsgrid-link__title">
+						<h6>{{ product.title }}</h6>
+					</a>
+				</div>
+			</div>
+			{% endif %}
+			<div class="tvproduct-price-var">
+                        <div class="jsproduct-price-and-shipping product-price-and-shipping">   
+                            {% capture price %}{{ product.price | money }}{% endcapture %}
+                          	{% if product.price_varies %}<span class="price">{{ price }}</span>{% else %}
+                           	<span class="price">{{ price }}</span>{% endif %}
+                          	{% unless sold_out %}
+                    			{% if on_sale %}
+                          			<li class="tvproduct-flag-lable tvproduct-offer-price">{% include 'offer-price' %}</li>
+                          		{% endif %}
+                          	{% endunless %}                    		
+                          	{% if on_sale %}<span class="regular-price">{{ product.compare_at_price | money }}</span>{% endif %}
+                        </div>                        
+                    </div>
+			<ul class="tvproduct-variant">
+			{% if section.settings.show_variant == true %}
+                      <ul class="tvproduct-variant">
+                      {% for variant in product.variants %}
+                      {% if variant.image %}
+                        <a href="{{ variant.url }}">
+                          <li class="tvproduct-variant-wrapper">
+                              <img src="{{ variant.image.src | img_url }}" loading="lazy" alt="Variant Image" />
+                          </li>
+                        </a>
+                      {% endif %}
+                      {% endfor %}
+                      </ul>
+                  	{% endif %}
+			</ul>
+		</div>
+	</div>
+</div>

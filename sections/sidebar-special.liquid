@@ -1,0 +1,95 @@
+{% if section.settings.show_best_products %}
+  <div class="tvleft-product-container tvleft-title-dropdown-wrapper clearfix">
+    <div class="tv-category-title-wrapper">
+      {% if section.settings.title != blank %}
+      <h4>{{ section.settings.title }}</h4>  
+      {% endif %}
+      <div class="collapse-icons collapsed" data-toggle="collapse" data-target="#idspecialproduct">
+        <i class="fa fa-sort-desc" aria-hidden="true"></i>
+      </div>
+    </div>
+
+    <div class="tvleft-product-content-info" id="idspecialproduct">
+      <ul class="tvleft-special-product top-products {{ section.id }}">
+        {% assign tmp = 1 %} 
+        {% for product in collections[section.settings.special].products limit: section.settings.limit %}
+        {% if tmp == 1 %}
+          <div class="">
+            {% endif %}
+              <li class="tvproduct-wrapper"> 
+                <div class="tvproduct-image col-xl-4 col-lg-3 col-md-3 col-sm-3 col-xs-3"> 
+                  {% if product.images.size > 1 %}
+                  <a class="product-thumbnail" href="{{ product.url | within: collection }}">  
+                    <img src="{{ product.featured_image.src | product_img_url: '100x110' }}" class="featured-image" alt="{{ product.featured_image.alt | escape }}">
+                    <img src="{{ product.images.last | product_img_url: '100x110' }}" class="tvproduct-hover-img" alt="{{ product.images.last.alt | escape }}" />
+                  </a>
+                  {% else %}
+                  <a class="product-thumbnail" href="{{ product.url | within: collection }}">  
+                    <img src="{{ product.featured_image.src | product_img_url: '100x110' }}" class="featured-image" alt="{{ product.featured_image.alt | escape }}">
+                   </a>
+                  {% endif %}
+                </div>
+                <div class="product-description col-xl-8 col-lg-9 col-md-9 col-sm-9 col-xs-9"> 
+                  {% include 'productreview' %}
+                  <div class="tvproduct-name">
+                    <div class="product-title">
+                      <a class="tvleft-product-price" href="{{ product.url | within: collection }}"> <h6>{{ product.title }} </h6></a> 
+                    </div>
+                  </div>
+                  <div class="product-price-and-shipping">
+                    <div class="product_price">
+                      <div class="grid-link__org_price">
+                        <span class="price">{{ product.price_min | money }}</span>
+                        {% if product.compare_at_price_max > product.price %}
+                          <span class="regular-price">{{ product.compare_at_price_max | money }}</span>
+                        {% endif %}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+            {% if tmp == 4 %}
+          </div>
+
+        {% assign tmp = 0 %} {% endif %} {% assign tmp = tmp | plus: 1 %} {% endfor %} {% if tmp != 1 %}        
+      </ul> 
+      {% endif %}         
+    </div>
+  </div>
+ {% endif %} 
+
+{% schema %}
+  {
+    "name": {
+      "en": "Products",
+      "ar": "منتجات"
+    },  
+    "settings": [	
+      {
+        "type": "checkbox",
+        "id": "show_best_products",
+        "label": "Enable Special Product",
+		    "default":true
+      },
+	    {
+        "type": "text",
+        "id": "title",
+        "label": "Heading"
+      },
+      {
+        "type": "collection",
+        "id": "special",
+        "label": "Collection"
+      },
+      {
+        "type": "text",
+        "id": "limit",
+        "label": "Product Limit",
+        "default": "4"
+      }
+	  ]
+  }
+{% endschema %}
+
+
+

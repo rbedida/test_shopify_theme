@@ -1,0 +1,584 @@
+{%- style -%}
+  .section-{{ section.id }}-margin {
+    margin-top: {{ section.settings.margin_top }}px;
+    margin-bottom: {{ section.settings.margin_bottom }}px;
+  }
+{%- endstyle -%}
+
+<div class="tvcmstab-title-product container-fluid bottom-to-top section-{{ section.id }}-margin">
+	<div class="tvtab-product-wrapper container">
+		<div class="tvtab-product-all-box">
+			<div class="tvtab-product-branner">
+				<div class="tvtab-product-all-pagination ">
+					<div class="tvall-block-box-shadows">
+						<div class="tvtab-product clearfix">
+							{% if section.settings.subtitle_status or section.settings.title_status == true %}
+							<div class="tvtab-main-title-wrapper">										
+								<div class="tvcmsmain-title-wrapper">
+									<div class="tvcms-main-title">							
+										<div class="tvmain-title">
+											{% if section.settings.subtitle_status %}
+												<div class="tvsub-title">{{ section.settings.subtitle }}</div>
+											{% endif %}
+											{% if section.settings.title_status and section.settings.title %}
+												<h2>{{ section.settings.title }}</h2>
+											{% endif %}
+                                          {% if section.settings.title_des_status %}
+                                              <div class="tvtitle-des">{{ section.settings.title_des }}</div>
+                                          {% endif %}
+										</div>
+									</div>
+								</div>
+							</div>
+							{% endif %}
+							<div class="tvtab-title-wrapper">
+								<div class="tvtab-title">
+									<ul class="tvtabs-products">
+                                      	{% assign tmp = 1 %}
+                                      	{% if section.settings.featureproduct_status and section.settings.featureproduct_tab_title %}
+                                      	<li class="tvtab-name tab-index {% if tmp == 1 %}active {% assign tmp = 0 %}{% endif %}" data-tab-data="tvcmstab-featured-product" data-tab-paging="tvtab-featured">
+											<span>{{ section.settings.featureproduct_tab_title }}</span>
+                                          	<span class="dots"></span>
+										</li>{% endif %}{% if section.settings.newproduct_status and section.settings.newproduct_tab_title %}<li class="tvtab-name tab-index {% if tmp == 1 %}active {% assign tmp = 0 %}{% endif %}" data-tab-data="tvcmstab-new-product" data-tab-paging="tvtab-new">
+											<span>{{ section.settings.newproduct_tab_title }}</span>
+                                      		<span class="dots"></span>
+										</li>{% endif %}{% if section.settings.bestproduct_status and section.settings.bestproduct_title %}<li class="tvtab-name tab-index {% if tmp == 1 %}active {% assign tmp = 0 %}{% endif %}" data-tab-data="tvcmstab-best-seller-product" data-tab-paging="tvtab-best-seller">
+											<span>{{ section.settings.bestproduct_title }}</span>
+                                      		<span class="dots"></span>
+										</li>{% endif %}{% if section.settings.specialproduct_status and section.settings.specialproduct_title %}<li class="tvtab-name tab-index {% if tmp == 1 %}active {% assign tmp = 0 %}{% endif %}" data-tab-data="tvcmstab-special-product" data-tab-paging="tvtab-special">
+											<span>{{ section.settings.specialproduct_title }}</span>
+                                      		<span class="dots"></span>
+										</li>
+                                      	{% endif %}
+                                  	</ul>
+								</div>
+							</div>
+						</div>
+						<div class="tvtab-product-list-wrapper">
+							{% assign tmp = 1 %}
+							{% if section.settings.featureproduct_status %}
+								<div id="tvcmstab-featured-product" class="fade tvcmstab-product tvtab-featured-product tvcmstab-product-detail {% if tmp == 1 %}active {% assign tmp = 0 %}{% endif %}">
+									<div class="products tvproduct-wrapper-content-box tvall-tab-product-block tvtab-featured-product owl-theme owl-carousel">
+										{%- assign featureproduct_collection = collections[section.settings.featureproduct_collection] -%}
+									  	{%- assign feature_product_limit = section.settings.featureproduct_limit -%}
+									  	{%- assign max_height = 345 -%}
+		  								{% for product in featureproduct_collection.products limit: feature_product_limit %}
+											{% assign tabdoublefirst = "tvtab-first-product" %}
+											<div class='item item-row jsitem-row' id="product-{{ product.id }}">
+												{% include 'product-card-grid', max_height: max_height,tabdoublefirst: tabdoublefirst %}
+											</div>
+										{% endfor %}
+										
+									</div>
+								</div>
+							{% endif %}
+							{% if section.settings.newproduct_status %}
+								<div id="tvcmstab-new-product" class="fade tvcmstab-product tvtab-new-product tvcmstab-product-detail {% if tmp == 1 %}active {% assign tmp = 0 %}{% endif %}">
+									<div class="products tvproduct-wrapper-content-box tvall-tab-product-block tvtab-new-product owl-theme owl-carousel">
+										{%- assign newproduct_collection = collections[section.settings.newproduct_collection] -%}
+									  	{%- assign newproduct_product_limit = section.settings.newproduct_limit -%}
+									  	{%- assign max_height = 345 -%}
+								 		{% for product in newproduct_collection.products limit: newproduct_product_limit %}
+											{% assign tabdoublefirst = "tvtab-first-product" %}
+											<div class='item item-row jsitem-row' id="product-{{ product.id }}">
+												{% include 'product-card-grid', max_height: max_height,tabdoublefirst: tabdoublefirst %}
+											</div>
+										{% endfor %}
+									</div>
+								</div>
+							{% endif %}
+							{% if section.settings.bestproduct_status %}
+								<div id="tvcmstab-best-seller-product" class="fade tvcmstab-product tvtab-best-seller-product tvcmstab-product-detail {% if tmp == 1 %}active {% assign tmp = 0 %}{% endif %}">
+									<div class="products tvproduct-wrapper-content-box tvall-tab-product-block tvtab-best-seller-product owl-theme owl-carousel">
+										{%- assign bestproduct_collection = collections[section.settings.bestproduct_collection] -%}
+									  	{%- assign bestproduct_product_limit = section.settings.bestproduct_limit -%}
+									  	{%- assign max_height = 345 -%}
+										{% for product in bestproduct_collection.products limit: bestproduct_product_limit %}
+											{% assign tabdoublefirst = "tvtab-first-product" %}
+											<div class='item item-row jsitem-row' id="product-{{ product.id }}">
+												{% include 'product-card-grid', max_height: max_height,tabdoublefirst: tabdoublefirst %}
+											</div>
+										{% endfor %}
+									</div>
+								</div>
+							{% endif %}
+							{% if section.settings.specialproduct_status %}
+								<div id="tvcmstab-special-product" class="fade tvcmstab-product tvtab-special-product tvcmstab-product-detail {% if tmp == 1 %}active {% assign tmp = 0 %}{% endif %}">
+									<div class="products tvproduct-wrapper-content-box tvall-tab-product-block tvtab-special-product owl-theme owl-carousel">
+										{%- assign newproduct_collection = collections[section.settings.newproduct_collection] -%}
+									  	{%- assign newproduct_product_limit = section.settings.newproduct_limit -%}
+									  	{%- assign max_height = 345 -%}
+										{% for product in newproduct_collection.products %}
+											{% assign tabdoublefirst = "tvtab-first-product" %}
+											<div class='item item-row jsitem-row' id="product-{{ product.id }}">
+												{% include 'product-card-grid', max_height: max_height,tabdoublefirst: tabdoublefirst %}
+											</div>
+										{% endfor %}
+										
+									</div>
+								</div>
+							{% endif %}
+						</div>
+						{% if section.settings.slide_nav == true %}
+						<div class="tvtab-all-pagination">
+							{% if section.settings.featureproduct_status %}
+							{% comment %} <div class="tvtab-pagination-wrapper tv-pagination-wrapper {% if tmp == 1 %}active {% assign tmp = 0 %}{% endif %}"> {% endcomment %}
+									<div class="tvtab-featured-pagination tvtab-pagination active" style="display: block;">
+										<div class="tvtab-featured-pagination-next-pre-btn tvcms-next-pre-btn">
+											<div class="tvtab-featured-product-prev tvcmsprev-btn" data-parent="tvcmstab-featured-product">
+												<i class='material-icons'>&#xe5c4;</i>
+                                           	</div>
+                                            <div class="tvtab-featured-product-next tvcmsnext-btn" data-parent="tvcmstab-featured-product">
+												<i class='material-icons'>&#xe5c8;</i>
+											</div>
+										</div>
+									</div>
+							{% comment %} </div> {% endcomment %}
+							{% endif %}
+							{% if section.settings.newproduct_status %}
+							{% comment %} <div class="tvtab-pagination-wrapper tv-pagination-wrapper {% if tmp == 1 %}active {% assign tmp = 0 %}{% endif %}"> {% endcomment %}
+									<div class="tvtab-new-pagination tvtab-pagination" style="display: none;">
+										<div class="tvtab-new-pagination-next-pre-btn tvcms-next-pre-btn">
+											<div class="tvtab-new-product-prev tvcmsprev-btn" data-parent="tvcmstab-new-product">
+												<i class='material-icons'>&#xe5c4;</i>
+                                            </div>
+                                            <div class="tvtab-new-product-next tvcmsnext-btn" data-parent="tvcmstab-new-product">
+												<i class='material-icons'>&#xe5c8;</i>
+											</div>
+										</div>
+									</div>
+							{% comment %} </div> {% endcomment %}
+							{% endif %}
+							{% if section.settings.bestproduct_status %}
+							{% comment %} <div class="tvtab-pagination-wrapper tv-pagination-wrapper {% if tmp == 1 %}active {% assign tmp = 0 %}{% endif %}"> {% endcomment %}
+									<div class="tvtab-best-seller-pagination tvtab-pagination" style="display: none;">
+										<div class="tvtab-best-seller-pagination-next-pre-btn tvcms-next-pre-btn">
+											<div class="tvtab-best-seller-product-prev tvcmsprev-btn" data-parent="tvcmstab-best-seller-product">
+												<i class='material-icons'>&#xe5c4;</i>
+                                            </div>
+                                          	<div class="tvtab-best-seller-product-next tvcmsnext-btn" data-parent="tvcmstab-best-seller-product">
+												<i class='material-icons'>&#xe5c8;</i>
+											</div>
+										</div>
+									</div>
+							{% comment %} </div> {% endcomment %}
+							{% endif %}
+							{% if section.settings.specialproduct_status %}
+							{% comment %} <div class="tvtab-pagination-wrapper tv-pagination-wrapper {% if tmp == 1 %}active {% assign tmp = 0 %}{% endif %}"> {% endcomment %}
+									<div class="tvtab-special-pagination tvtab-pagination" style="display: none;">
+										<div class="tvtab-special-pagination-next-pre-btn tvcms-next-pre-btn">
+											<div class="tvtab-special-product-prev tvcmsprev-btn" data-parent="tvcmstab-special-product">
+												<i class='material-icons'>&#xe5c4;</i>
+											</div>
+                                            <div class="tvtab-special-product-next tvcmsnext-btn" data-parent="tvcmstab-special-product">
+                                                <i class='material-icons'>&#xe5c8;</i>
+                                           </div>
+										</div>
+									</div>
+							{% comment %} </div> {% endcomment %}
+							{% endif %}
+						</div>
+						{% endif %}
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+{% schema %}
+	{
+		"name": "Tab Product",
+		"class": "section",
+    	"tag": "section",
+		"settings":[
+			{
+			  "type": "header",
+			  "content": "Setting"
+			},
+			{
+				"type":"text",
+				"id":"title",
+				"label": {
+		          "en": "Heading",
+		          "ar": "عنوان"
+		        },
+				"default":"Trending Items"
+			},
+			{
+				"type":"checkbox",
+				"id":"title_status",
+				"label": {
+		          "en": "Display Heading?",
+		          "ar": "عرض العنوان؟"
+		        },
+				"default":true
+			},
+			{
+				"type":"text",
+				"id":"subtitle",
+				"label": {
+		          "en": "Subtitle",
+		          "ar": "عنوان"
+		        },
+				"default":"Our Product"
+			},
+			{
+				"type":"checkbox",
+				"id":"subtitle_status",
+				"label": {
+		          "en": "Display Subtitle?",
+		          "ar": "عرض العنوان؟"
+		        },
+				"default":true
+			},	
+			{
+              "type":"text",
+              "id":"title_des",
+              "label": "Description",
+              "default":"Our Product"
+            },
+            {
+              "type":"checkbox",
+              "id":"title_des_status",
+              "label": "Display Description?",
+              "default":true
+             },
+			{
+				"type": "checkbox",
+				"id": "slide_nav",
+				"label": "Enable Slider Nav",
+				"default": true
+			},
+			{
+				"type": "checkbox",
+				"id": "show_vendor",
+				"default": false,
+				"label": "Show Vendor"
+			},
+			{
+				"type": "checkbox",
+				"id": "show_variant",
+				"default": false,
+				"label": "Show Variant"
+			},			
+			{
+				"type": "range",
+				"id": "margin_top",
+				"min": 0,
+				"max": 100,
+				"step": 2,
+				"unit": "px",
+				"label": "t:sections.all.margin.margin_top",
+				"default": 0
+			},
+			{
+				"type": "range",
+				"id": "margin_bottom",
+				"min": 0,
+				"max": 100,
+				"step": 2,
+				"unit": "px",
+				"label": "t:sections.all.margin.margin_bottom",
+				"default": 100
+			},
+			{
+			  "type": "header",
+			  "content": "Featured Product"
+			},
+			{
+				"type":"checkbox",
+				"id":"featureproduct_status",
+				"label": {
+		          "en": "Display in Tab Feature Product?",
+		          "ar": "عرض في علامة التبويب ميزة المنتج؟"
+		        },
+				"default":true
+			},
+			{
+				"type":"text",
+				"id":"featureproduct_tab_title",
+				"label": {
+		          "en": "Tab Title",
+		          "ar": "علامة التبويب العنوان"
+		        },
+				"default":"Featured"
+			},
+			{
+		        "type": "collection",
+		        "id":"featureproduct_collection",
+		        "label": {
+		          "en": "Select Collection",
+		          "ar": "اختر مجموعة"
+		        }
+		    },
+			{
+				"type":"text",
+				"id":"featureproduct_limit",
+				"label": {
+		          "en": "Display Number of Product",
+		          "ar": "عرض عدد من المنتج"
+		        },
+				"default":"12"
+			},
+			{
+			  "type": "header",
+			  "content": "New Product"
+			},
+			{
+				"type":"checkbox",
+				"id":"newproduct_status",
+				"label": {
+		          "en": "Display in Tab New Product?",
+		          "ar": "عرض في علامة تبويب منتج جديد؟"
+		        },
+				"default":true
+			},
+			{
+				"type":"text",
+				"id":"newproduct_tab_title",
+				"label": {
+		          "en": "Tab Title",
+		          "ar": "علامة التبويب العنوان"
+		        },
+				"default":"New"
+			},
+			
+			{
+		        "type": "collection",
+		        "id": "newproduct_collection",
+		        "label": {
+		          "en": "Select Collection",
+		          "ar": "اختر مجموعة"
+		        }
+		    },
+			{
+				"type":"text",
+				"id":"newproduct_limit",
+				"label": {
+		          "en": "Display Number of Product",
+		          "ar": "عرض عدد من المنتج"
+		        },
+				"default":"12"
+			},
+			{
+			  "type": "header",
+			  "content": "Best Product"
+			},
+			{
+				"type":"checkbox",
+				"id":"bestproduct_status",
+				"label": {
+		          "en": "Display in Tab Best Product?",
+		          "ar": "عرض في علامة التبويب أفضل منتج؟"
+		        },
+				"default":true
+			},
+			{
+				"type":"text",
+				"id":"bestproduct_title",
+				"label": {
+		          "en": "Tab Title",
+		          "ar": "علامة التبويب العنوان"
+		        },
+				"default":"Best"
+			},
+			{
+		        "type": "collection",
+		        "id": "bestproduct_collection",
+		        "label": {
+		          "en": "Select Collection",
+		          "ar": "اختر مجموعة"
+		        }
+		    },
+			{
+				"type":"text",
+				"id":"bestproduct_limit",
+				"label": {
+		          "en": "Display Number of Product",
+		          "ar": "عرض عدد من المنتج"
+		        },
+				"default":"12"
+			},
+			{
+			  "type": "header",
+			  "content": "Special Product"
+			},
+			{
+				"type":"checkbox",
+				"id":"specialproduct_status",
+				"label": {
+		          "en": "Display in Tab Special Product?",
+		          "ar": "عرض في علامة التبويب المنتج الخاص؟"
+		        },
+
+				"default":true
+			},
+			{
+				"type":"text",
+				"id":"specialproduct_title",
+				"label": {
+		          "en": "Tab Title",
+		          "ar": "علامة التبويب العنوان"
+		        },
+				"default":"Special"
+			},
+            {
+		        "type": "collection",
+		        "id": "specialproduct_collection",
+		        "label": {
+		          "en": "Select Collection",
+		          "ar": "اختر مجموعة"
+		        }
+		    },
+			{
+				"type":"text",
+				"id":"specialproduct_limit",
+				"label": {
+		          "en": "Display Number of Product",
+		          "ar": "عرض عدد من المنتج"
+		        },
+				"default":"12"
+			}
+		]
+	}
+{% endschema %}
+
+{% javascript %}
+        var mobileViewSize = 991;
+        $(document).ready(function() {
+            /********************** Start Tab js **********************/
+                
+                $('.tab-index').click(function(e) {
+                    $id = $(this).attr('data-tab-data');
+                    $paging = $(this).attr('data-tab-paging');
+                    $('.tab-index').removeClass('active in');
+
+                    $('.tvcmstab-product').removeClass('active in');
+                    $('.tvtab-pagination').removeClass('active in');
+
+                    //$('.tvcmstab-product').hide();
+                    $('.tvtab-pagination').hide();
+
+                    $(this).addClass('active in');
+                    $('#' + $id).addClass('active in');
+                    $('.' + $paging + '-pagination').addClass('active').show();
+                });
+                $('.tvtab-pagination.active').fadeIn();
+               	$('.tvcmstab-title-product .tvtab-all-pagination').insertAfter('.tvcmstab-title-product .tvtab-title-wrapper');
+            /********************** End Tab js *****************************/
+            /****************** Start Tab Product Slider Js *******************************************/
+                var owlClass = [
+                    //['slider className','navigation nextClass','navigation prevClass']
+                    ['.tvtab-featured-product .tvproduct-wrapper-content-box', '.tvtab-featured-product-next', '.tvtab-featured-product-prev'],
+                    ['.tvtab-new-product .tvproduct-wrapper-content-box', '.tvtab-new-product-next', '.tvtab-new-product-prev'],
+                    ['.tvtab-special-product .tvproduct-wrapper-content-box', '.tvtab-special-product-next', '.tvtab-special-product-prev'],
+                    ['.tvtab-best-seller-product .tvproduct-wrapper-content-box', '.tvtab-best-seller-product-next', '.tvtab-best-seller-product-prev'],
+                ];
+                for (var i = 0; i < owlClass.length; i++) {
+                    var owl = $(owlClass[i][0]).owlCarousel({
+                        loop: false,
+                        dots: false,
+                        nav: false,
+                        autoplay:false,
+                        autoplayTimeout:1000,
+                        autoplayHoverPause:true,
+                        responsive: {
+                            0: { items: 1 },
+                            320: { items: 1, slideBy: 1 },
+                            330: { items: 2, slideBy: 1 },
+                            400: { items: 2, slideBy: 1 },
+                            480: { items: 2, slideBy: 1 },
+                            650: { items: 3, slideBy: 1 },
+                            767: { items: 3, slideBy: 1 },
+                            768: { items: 3, slideBy: 1 },
+                            992: { items: 4, slideBy: 1 },
+                            1023: { items: 4, slideBy: 1 },
+                            1024: { items: 4, slideBy: 1 },
+                            1200: { items: 4, slideBy: 1 },
+                            1350: { items: 4, slideBy: 1 },
+                            1660: { items: 5, slideBy: 1 },
+                            1800: { items: 5, slideBy: 1 }
+                        }
+                    });
+                    $(owlClass[i][1]).on('click', function(e) {
+                        e.preventDefault();
+                        $('#' + $(this).attr('data-parent') + ' .owl-nav .owl-next').trigger('click');
+                    });
+                    $(owlClass[i][2]).on('click', function(e) {
+                        e.preventDefault();
+                        $('#' + $(this).attr('data-parent') + ' .owl-nav .owl-prev').trigger('click');
+                    });
+                    // $('#featuredid').insertAfter('#tvcmstab-featured-product .tvtab-featured-product');
+                    // $('#newid').insertAfter('#tvcmstab-new-product .tvtab-new-product');
+                    // $('#bestid').insertAfter('#tvcmstab-best-seller-product .tvtab-best-seller-product');
+                    // $('#specialid').insertAfter('#tvcmstab-special-product .tvtab-special-product');
+                }
+            /****************** End Tab Product Slider Js *******************************************/
+            /****************** Start Single Products Slider Js *******************************************/
+            var swiperClass = [
+                //['slider className','navigation nextClass','navigation prevClass','paging className']
+                ['.tvcmsfeatured-product .tvfeatured-product-wrapper', '.tvcmsfeatured-next', '.tvcmsfeatured-prev', '.tvcmsfeatured-product'],
+                ['.tvcmsnew-product .tvnew-product-wrapper', '.tvcmsnew-next', '.tvcmsnew-prev', '.tvcmsnew-product'],
+                ['.tvcmsspecial-product .tvspecial-product-wrapper', '.tvcmsspecial-next', '.tvcmsspecial-prev', '.tvcmsspecial-product'],
+                ['.tvcmsbest-seller-product .tvbest-seller-product-wrapper', '.tvcmsbest-seller-next', '.tvcmsbest-seller-prev', '.tvcmsbest-seller-product'],
+            ];
+            for (var i = 0; i < swiperClass.length; i++) {
+                $(swiperClass[i][0]).owlCarousel({
+                    loop: false,
+                    dots: false,
+                    nav: false,
+                    responsive: {
+                        0: { items: 1 },
+                        320: { items: 1, slideBy: 1 },
+						330: { items: 2, slideBy: 1 },
+                        576: { items: 2, slideBy: 1 },
+                        768: { items: 2, slideBy: 1 },
+                        992: { items: 3, slideBy: 1 },
+                        1200: { items: 4, slideBy: 1 },
+                        1600: { items: 4, slideBy: 1 },
+                        1800: { items: 4, slideBy: 1 }
+                    },
+                });
+
+                $(swiperClass[i][1]).on('click', function(e) {
+                    e.preventDefault();
+                    $('.' + $(this).attr('data-parent') + ' .owl-nav .owl-next').trigger('click');
+                });
+                $(swiperClass[i][2]).on('click', function(e) {
+                    e.preventDefault();
+                    $('.' + $(this).attr('data-parent') + ' .owl-nav .owl-prev').trigger('click');
+                });
+                // $(swiperClass[i][3]+' .tv-pagination-wrapper').insertAfter(swiperClass[i][3]+' .tvtab-title-wrapper');
+            }
+            /****************** End Single Product Sliders Js *******************************************/
+        });
+        function ScrollExecute() {
+            var scrollNode = $('#AjaxinatePagination').last();    
+            var scrollURL = $('#AjaxinatePagination a.paging-link').last().attr("href");
+            $.ajax({
+            type: 'GET',
+            url: scrollURL,
+            beforeSend: function() {
+                $('#AjaxinatePaginationLoading').show();
+            },
+            success: function(data) {
+                    $("#AjaxinatePagination").show();
+                    $('#AjaxinatePaginationLoading').hide();
+                    var filteredData = $(data).find(".AjaxinateLoop");
+                    var filteredPagingData = $(data).find("#AjaxinatePagination");
+                    $(".AjaxinateLoop").append(filteredData);
+                    $("#AjaxinatePagination").html(filteredPagingData[0].innerHTML);
+            },
+            dataType: "html"
+            });
+        }
+        $(document).ready(function () {
+            $(document).on('click','.paging-link', function(e){
+                e.preventDefault();
+                $("#AjaxinatePagination").hide();
+                ScrollExecute();
+            });
+        });
+{% endjavascript %}
+

@@ -1,0 +1,38 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 0,
+        "padding_bottom": 40
+      }
+    },
+    "1657260890aa1a0585": {
+      "type": "featured-blog",
+      "settings": {
+        "main_title": "Trending Articles",
+        "title_status": true,
+        "subtitle": "Our Product",
+        "subtitle_status": false,
+        "title_des": "Our Product",
+        "title_des_status": false,
+        "blog": "news",
+        "post_limit": 3,
+        "color_scheme": "background-1",
+        "show_image": true,
+        "show_date": true,
+        "show_author": false,
+        "show_des": true,
+        "show_view_all": true,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "margin_top": 0,
+        "margin_bottom": 50
+      }
+    }
+  },
+  "order": [
+    "main",
+    "1657260890aa1a0585"
+  ]
+}

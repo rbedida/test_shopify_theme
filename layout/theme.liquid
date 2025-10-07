@@ -1,0 +1,760 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="">
+    <meta name="description" content="Electron Electronics Store">
+    <link rel="canonical" href="{{ canonical_url }}">
+    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | img_url: '32x32' }}">
+    {%- endif -%}
+
+    {%- unless settings.type_header_font.system? and settings.type_body_font.system? -%}
+      <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+    {%- endunless -%}
+
+    <title>
+      {{ page_title }}
+      {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+
+    {% if page_description %}
+      <meta name="description" content="{{ page_description | escape }}">
+    {% endif %}
+	
+    {% render 'meta-tags' %}
+    <link rel="stylesheet" href="{{ 'component-list-menu.css' | asset_url }}" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="{{ 'component-search.css' | asset_url }}" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="{{ 'component-menu-drawer.css' | asset_url }}" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="{{ 'component-cart-notification.css' | asset_url }}" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="{{ 'component-cart-items.css' | asset_url }}" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="{{ 'tvmcsfont-awesome.min.css' | asset_url }}" media="print" onload="this.media='all'">
+    {%- if settings.predictive_search_enabled -%}
+      <link rel="stylesheet" href="{{ 'component-price.css' | asset_url }}" media="print" onload="this.media='all'">
+      <link rel="stylesheet" href="{{ 'component-loading-overlay.css' | asset_url }}" media="print" onload="this.media='all'">
+    {%- endif -%}
+
+    <noscript>{{ 'component-list-menu.css' | asset_url | stylesheet_tag }}</noscript>
+    <noscript>{{ 'component-search.css' | asset_url | stylesheet_tag }}</noscript>
+    <noscript>{{ 'component-menu-drawer.css' | asset_url | stylesheet_tag }}</noscript>
+    <noscript>{{ 'component-cart-notification.css' | asset_url | stylesheet_tag }}</noscript>
+    <noscript>{{ 'component-cart-items.css' | asset_url | stylesheet_tag }}</noscript>
+    <!-- font ================================================= -->
+    <link rel="stylesheet" href="{{ 'material-icons.css' | asset_url }}" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="{{ 'roboto.css' | asset_url }}" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="{{ 'poppins.css' | asset_url }}" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="{{ 'titillium.css' | asset_url }}" media="print" onload="this.media='all'">
+    <!-- font ================================================= -->
+    <!-- CSS ================================================== -->
+    <link rel="stylesheet" href="{{ 'bootstrap.min.css' | asset_url }}" >
+    {{ 'theme.css' | asset_url | stylesheet_tag }} 
+    <link rel="stylesheet" href="{{ 'owl.carousel.min.css' | asset_url }}" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="{{ 'tvcmsjquery.fancybox.css' | asset_url }}" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="{{ 'tvcmsnivo.css' | asset_url }}" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="{{ 'tvcmsbootstrap-toggle.min.css' | asset_url }}" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="{{ 'tvcmsanimate.css' | asset_url }}" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="{{ 'tvtitle.css' | asset_url }}" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="{{ 'tvcategoryslider.css' | asset_url }}" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="{{ 'component-single-block.css' | asset_url }}" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="{{ 'tvapp-block.css' | asset_url }}" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="{{ 'tvbanner.css' | asset_url }}" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="{{ 'tvimage-gallery.css' | asset_url }}" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="{{ 'tvcustomer-service.css' | asset_url }}" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="{{ 'tvtestimonial.css' | asset_url }}" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="{{ 'tvbrandlist.css' | asset_url }}" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="{{ 'tvslider.css' | asset_url }}" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="{{ 'tvvermegamenu.css' | asset_url }}" media="print" onload="this.media='all'">
+    {% comment %}{{ 'tvproduct.css' | asset_url | stylesheet_tag }}{{ 'tvtheme-rtl.css' | asset_url | stylesheet_tag }}{% endcomment %}
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+    {{ 'tvcmscustom.css' | asset_url | stylesheet_tag }}    
+    <link rel="stylesheet" href="{{ 'theme-custom.css' | asset_url }}" media="print" onload="this.media='all'">
+    
+    <!-- CSS ================================================= -->    
+
+    {%- liquid
+      assign body_font_bold = settings.type_body_font | font_modify: 'weight', 'bold'
+      assign body_font_italic = settings.type_body_font | font_modify: 'style', 'italic'
+      assign body_font_bold_italic = body_font_bold | font_modify: 'style', 'italic'
+    %}
+    <script>
+      window.many_in_stock = "{{ 'products.product.many_in_stock' | t  }}";
+      window.out_of_stock = "{{ 'products.product.out_of_stock' | t  }}";
+      window.in_stock = "{{ 'products.product.in_stock' | t  }}";
+      window.unavailable = "{{ 'products.product.unavailable' | t  }}";
+      window.file_url = "{{''|file_url }}";
+      window.asset_url = "{{''|asset_url }}";
+      window.shop_currency = "{{ shop.currency }}";
+      window.money_format = "{{shop.money_with_currency_format}}";
+
+      var theme = {
+          strings: {
+              addToCart: {{ 'products.product.add_to_cart' | t | json }},
+              soldOut: {{ 'products.product.sold_out' | t | json }},
+              unavailable: {{ 'products.product.unavailable' | t | json }},
+              regularPrice: {{ 'products.product.regular_price' | t | json }},
+              sale: {{ 'products.product.sale' | t | json }},
+              showMore: {{ 'general.filters.show_more' | t | json }},
+              showLess: {{ 'general.filters.show_less' | t | json }},
+              addressError: {{ 'sections.map.address_error' | t | json }},
+              addressNoResults: {{ 'sections.map.address_no_results' | t | json }},
+              addressQueryLimit: {{ 'sections.map.address_query_limit_html' | t | json }},
+              authError: {{ 'sections.map.auth_error_html' | t | json }},
+              newWindow: {{ 'general.accessibility.link_messages.new_window' | t | json }},
+              external: {{ 'general.accessibility.link_messages.external' | t | json }},
+              newWindowExternal: {{ 'general.accessibility.link_messages.new_window_and_external' | t | json }}
+          },
+          moneyFormat: {{ shop.money_format | json }}
+      }
+      document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+  </script>
+  {%- if template.directory == 'customers' -%}
+  <!--[if (gt IE 9)|!(IE)]><!-->
+  <script src="{{ 'shopify_common.js' | shopify_asset_url }}" defer="defer"></script>
+  <!--<![endif]-->
+  <!--[if lte IE 9]><script src="{{ 'shopify_common.js' | shopify_asset_url }}"></script><![endif]-->
+  {%- endif -%}
+  <!--[if (gt IE 9)|!(IE)]><!-->
+  <script src="{{ 'lazysizes.js' | asset_url }}" async="async"></script>
+  <!--<![endif]-->
+  <!--[if lte IE 9]><script src="{{ 'lazysizes.min.js' | asset_url }}"></script><![endif]-->
+  <!--[if (gt IE 9)|!(IE)]><!-->
+  <script src="{{ 'vendor.js' | asset_url }}" defer="defer"></script>
+  <!--<![endif]-->
+  <!--[if lte IE 9]><script src="{{ 'vendor.js' | asset_url }}"></script><![endif]-->
+  <!--[if (gt IE 9)|!(IE)]><!-->
+  <script src="{{ 'theme.js' | asset_url }}" defer="defer"></script>
+  <!--<![endif]--> 
+  
+  <script src="{{ 'owl.carousel.min.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'tvcmsisview.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'tvcmsnivo.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'bootstrap.min.js' | asset_url }}"></script>
+  <script src="{{ 'tvcmsbootstrap-toggle.min.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'tvcmsjquery.fancybox.js' | asset_url }}" defer="defer"></script>
+  
+  <script src="{{ 'details-disclosure.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'details-modal.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'cart-notification.js' | asset_url }}" defer="defer"></script>
+  <!-- js ================================================== -->
+  {{ 'jquery-3.6.0.min.js' | asset_url | script_tag }}
+  {{ 'jquery.storageapi.min.js' | asset_url | script_tag }}
+  {{ 'jquery.minicolors.js' | asset_url | script_tag }}
+  {{ 'api.jquery.js' | shopify_asset_url | script_tag }}
+  {{ 'slick.js' | asset_url | script_tag }}
+  {{ 'header.js' | asset_url | script_tag }}
+  {{ 'timber.js' | asset_url | script_tag }}
+  {{ 'core-files.js' | asset_url | script_tag }}
+  {{ 'jquery.currencies.min.js' | asset_url | script_tag }}
+  {{ 'compare.js' | asset_url | script_tag }}
+  {{ 'custom.js' | asset_url | script_tag }}
+  {{ 'tvver_menu.js' | asset_url | script_tag }}
+  {{ 'tvmobile_menu.js' | asset_url | script_tag }}
+  {{ 'theiaStickySidebar.js' | asset_url | script_tag }}
+  {{ 'option_selection.js' | shopify_asset_url | script_tag }}
+  <script src="{{ 'global.js' | asset_url }}" defer="defer"></script>
+
+  {{ content_for_header }}
+
+  {%- if settings.predictive_search_enabled -%}
+  <script src="{{ 'predictive-search.js' | asset_url }}" defer="defer"></script>
+  {%- endif -%}
+  
+    {% style %}
+      {{ settings.type_body_font | font_face: font_display: 'swap' }}
+      {{ body_font_bold | font_face: font_display: 'swap' }}
+      {{ body_font_italic | font_face: font_display: 'swap' }}
+      {{ body_font_bold_italic | font_face: font_display: 'swap' }}
+      {{ settings.type_header_font | font_face: font_display: 'swap' }}
+
+      :root {
+        --font-body-family: {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
+        --font-body-style: {{ settings.type_body_font.style }};
+        --font-body-weight: {{ settings.type_body_font.weight }};
+
+        --font-heading-family: {{ settings.type_header_font.family }}, {{ settings.type_header_font.fallback_families }};
+        --font-heading-style: {{ settings.type_header_font.style }};
+        --font-heading-weight: {{ settings.type_header_font.weight }};
+
+        --font-body-scale: {{ settings.body_scale | divided_by: 100.0 }};
+        --font-heading-scale: {{ settings.heading_scale | times: 1.0 | divided_by: settings.body_scale }};
+
+        --color-base-text: {{ settings.colors_text.red }}, {{ settings.colors_text.green }}, {{ settings.colors_text.blue }};
+        --color-shadow: {{ settings.colors_text.red }}, {{ settings.colors_text.green }}, {{ settings.colors_text.blue }};
+        --color-base-background-1: {{ settings.colors_background_1.red }}, {{ settings.colors_background_1.green }}, {{ settings.colors_background_1.blue }};
+        --color-base-background-2: {{ settings.colors_background_2.red }}, {{ settings.colors_background_2.green }}, {{ settings.colors_background_2.blue }};
+        --color-base-solid-button-labels: {{ settings.colors_solid_button_labels.red }}, {{ settings.colors_solid_button_labels.green }}, {{ settings.colors_solid_button_labels.blue }};
+        --color-base-outline-button-labels: {{ settings.colors_outline_button_labels.red }}, {{ settings.colors_outline_button_labels.green }}, {{ settings.colors_outline_button_labels.blue }};
+        --color-base-accent-1: {{ settings.colors_accent_1.red }}, {{ settings.colors_accent_1.green }}, {{ settings.colors_accent_1.blue }};
+        --color-base-accent-2: {{ settings.colors_accent_2.red }}, {{ settings.colors_accent_2.green }}, {{ settings.colors_accent_2.blue }};
+        --payment-terms-background-color: {{ settings.colors_background_1 }};
+
+        --gradient-base-background-1: {% if settings.gradient_background_1 != blank %}{{ settings.gradient_background_1 }}{% else %}{{ settings.colors_background_1 }}{% endif %};
+        --gradient-base-background-2: {% if settings.gradient_background_2 != blank %}{{ settings.gradient_background_2 }}{% else %}{{ settings.colors_background_2 }}{% endif %};
+        --gradient-base-accent-1: {% if settings.gradient_accent_1 != blank %}{{ settings.gradient_accent_1 }}{% else %}{{ settings.colors_accent_1 }}{% endif %};
+        --gradient-base-accent-2: {% if settings.gradient_accent_2 != blank %}{{ settings.gradient_accent_2 }}{% else %}{{ settings.colors_accent_2 }}{% endif %};
+
+        --media-padding: {{ settings.media_padding }}px;
+        --media-border-opacity: {{ settings.media_border_opacity | divided_by: 100.0 }};
+        --media-border-width: {{ settings.media_border_thickness }}px;
+        --media-radius: {{ settings.media_radius }}px;
+        --media-shadow-opacity: {{ settings.media_shadow_opacity | divided_by: 100.0 }};
+        --media-shadow-horizontal-offset: {{ settings.media_shadow_horizontal_offset }}px;
+        --media-shadow-vertical-offset: {{ settings.media_shadow_vertical_offset }}px;
+        --media-shadow-blur-radius: {{ settings.media_shadow_blur }}px;
+
+        --page-width: {{ settings.page_width | divided_by: 10 }}rem;
+        --page-width-margin: {% if settings.page_width == '1600' %}2{% else %}0{% endif %}rem;
+
+        --card-image-padding: {{ settings.card_image_padding | divided_by: 10.0 }}rem;
+        --card-corner-radius: {{ settings.card_corner_radius | divided_by: 10.0 }}rem;
+        --card-text-alignment: {{ settings.card_text_alignment }};
+        --card-border-width: {{ settings.card_border_thickness | divided_by: 10.0 }}rem;
+        --card-border-opacity: {{ settings.card_border_opacity | divided_by: 100.0 }};
+        --card-shadow-opacity: {{ settings.card_shadow_opacity | divided_by: 100.0 }};
+        --card-shadow-horizontal-offset: {{ settings.card_shadow_horizontal_offset | divided_by: 10.0 }}rem;
+        --card-shadow-vertical-offset: {{ settings.card_shadow_vertical_offset | divided_by: 10.0 }}rem;
+        --card-shadow-blur-radius: {{ settings.card_shadow_blur | divided_by: 10.0 }}rem;
+
+        --badge-corner-radius: {{ settings.badge_corner_radius | divided_by: 10.0 }}rem;
+
+        --popup-border-width: {{ settings.popup_border_thickness }}px;
+        --popup-border-opacity: {{ settings.popup_border_opacity | divided_by: 100.0 }};
+        --popup-corner-radius: {{ settings.popup_corner_radius }}px;
+        --popup-shadow-opacity: {{ settings.popup_shadow_opacity | divided_by: 100.0 }};
+        --popup-shadow-horizontal-offset: {{ settings.popup_shadow_horizontal_offset }}px;
+        --popup-shadow-vertical-offset: {{ settings.popup_shadow_vertical_offset }}px;
+        --popup-shadow-blur-radius: {{ settings.popup_shadow_blur }}px;
+
+        --drawer-border-width: {{ settings.drawer_border_thickness }}px;
+        --drawer-border-opacity: {{ settings.drawer_border_opacity | divided_by: 100.0 }};
+        --drawer-shadow-opacity: {{ settings.drawer_shadow_opacity | divided_by: 100.0 }};
+        --drawer-shadow-horizontal-offset: {{ settings.drawer_shadow_horizontal_offset }}px;
+        --drawer-shadow-vertical-offset: {{ settings.drawer_shadow_vertical_offset }}px;
+        --drawer-shadow-blur-radius: {{ settings.drawer_shadow_blur }}px;
+
+        --spacing-sections-desktop: {{ settings.spacing_sections }}px;
+        --spacing-sections-mobile: {% if settings.spacing_sections < 24 %}{{ settings.spacing_sections }}{% else %}{{ settings.spacing_sections | times: 0.7 | round | at_least: 20 }}{% endif %}px;
+
+        --grid-desktop-vertical-spacing: {{ settings.spacing_grid_vertical }}px;
+        --grid-desktop-horizontal-spacing: {{ settings.spacing_grid_horizontal }}px;
+        --grid-mobile-vertical-spacing: {{ settings.spacing_grid_vertical | divided_by: 2 }}px;
+        --grid-mobile-horizontal-spacing: {{ settings.spacing_grid_horizontal | divided_by: 2 }}px;
+
+        --text-boxes-border-opacity: {{ settings.text_boxes_border_opacity | divided_by: 100.0 }};
+        --text-boxes-border-width: {{ settings.text_boxes_border_thickness }}px;
+        --text-boxes-radius: {{ settings.text_boxes_radius }}px;
+        --text-boxes-shadow-opacity: {{ settings.text_boxes_shadow_opacity | divided_by: 100.0 }};
+        --text-boxes-shadow-horizontal-offset: {{ settings.text_boxes_shadow_horizontal_offset }}px;
+        --text-boxes-shadow-vertical-offset: {{ settings.text_boxes_shadow_vertical_offset }}px;
+        --text-boxes-shadow-blur-radius: {{ settings.text_boxes_shadow_blur }}px;
+
+        --buttons-radius: {{ settings.buttons_radius }}px;
+        --buttons-radius-outset: {% if settings.buttons_radius > 0 %}{{ settings.buttons_radius | plus: settings.buttons_border_thickness }}{% else %}0{% endif %}px;
+        --buttons-border-width: {% if settings.buttons_border_opacity > 0 %}{{ settings.buttons_border_thickness }}{% else %}0{% endif %}px;
+        --buttons-border-opacity: {{ settings.buttons_border_opacity | divided_by: 100.0 }};
+        --buttons-shadow-opacity: {{ settings.buttons_shadow_opacity | divided_by: 100.0 }};
+        --buttons-shadow-horizontal-offset: {{ settings.buttons_shadow_horizontal_offset }}px;
+        --buttons-shadow-vertical-offset: {{ settings.buttons_shadow_vertical_offset }}px;
+        --buttons-shadow-blur-radius: {{ settings.buttons_shadow_blur }}px;
+        --buttons-border-offset: {% if settings.buttons_radius > 0 or settings.buttons_shadow_opacity > 0 %}0.3{% else %}0{% endif %}px;
+
+        --inputs-radius: {{ settings.inputs_radius }}px;
+        --inputs-border-width: {{ settings.inputs_border_thickness }}px;
+        --inputs-border-opacity: {{ settings.inputs_border_opacity | divided_by: 100.0 }};
+        --inputs-shadow-opacity: {{ settings.inputs_shadow_opacity | divided_by: 100.0 }};
+        --inputs-shadow-horizontal-offset: {{ settings.inputs_shadow_horizontal_offset }}px;
+        --inputs-margin-offset: {% if settings.inputs_shadow_vertical_offset != 0 and settings.inputs_shadow_opacity > 0 %}{{ settings.inputs_shadow_vertical_offset | abs }}{% else %}0{% endif %}px;
+        --inputs-shadow-vertical-offset: {{ settings.inputs_shadow_vertical_offset }}px;
+        --inputs-shadow-blur-radius: {{ settings.inputs_shadow_blur }}px;
+        --inputs-radius-outset: {% if settings.inputs_radius > 0 %}{{ settings.inputs_radius | plus: settings.inputs_border_thickness }}{% else %}0{% endif %}px;
+
+        --variant-pills-radius: {{ settings.variant_pills_radius }}px;
+        --variant-pills-border-width: {{ settings.variant_pills_border_thickness }}px;
+        --variant-pills-border-opacity: {{ settings.variant_pills_border_opacity | divided_by: 100.0 }};
+        --variant-pills-shadow-opacity: {{ settings.variant_pills_shadow_opacity | divided_by: 100.0 }};
+        --variant-pills-shadow-horizontal-offset: {{ settings.variant_pills_shadow_horizontal_offset }}px;
+        --variant-pills-shadow-vertical-offset: {{ settings.variant_pills_shadow_vertical_offset }}px;
+        --variant-pills-shadow-blur-radius: {{ settings.variant_pills_shadow_blur }}px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: inherit;
+      }
+
+      html {
+        box-sizing: border-box;
+        font-size: calc(var(--font-body-scale) * 62.5%);
+        height: 100%;
+      }
+
+      body {
+        display: grid;
+        grid-template-rows: auto auto 1fr auto;
+        grid-template-columns: 100%;
+        min-height: 100%;
+        margin: 0;
+        font-size: 1.5rem;
+        letter-spacing: 1px;
+        line-height: calc(1 + 0.8 / var(--font-body-scale));
+        font-family: var(--font-body-family);
+        font-style: var(--font-body-style);
+        font-weight: var(--font-body-weight);
+      }
+
+      @media screen and (min-width: 750px) {
+        body {
+          font-size: 1.6rem;
+        }
+      }
+    {% endstyle %}
+
+    {%- unless settings.type_body_font.system? -%}
+      <link rel="preload" as="font" href="{{ settings.type_body_font | font_url }}" type="font/woff2" crossorigin>
+    {%- endunless -%}
+    {%- unless settings.type_header_font.system? -%}
+      <link rel="preload" as="font" href="{{ settings.type_header_font | font_url }}" type="font/woff2" crossorigin>
+    {%- endunless -%}
+
+    {%- if settings.predictive_search_enabled -%}
+      <link rel="stylesheet" href="{{ 'component-predictive-search.css' | asset_url }}" media="print" onload="this.media='all'">
+    {%- endif -%}
+
+    <script>
+      document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+      if (Shopify.designMode) {
+        document.documentElement.classList.add('shopify-design-mode');
+      }
+    </script>
+  </head>
+  {% include 'pageloader' %}
+  <div class="full-wrapper-backdrop"></div>
+  <body {% if settings.tcmscustomsetting_add_container=="1" %} style='background-repeat:{{ settings.tcmscustomsetting_background_image_repeat }};background-attachment:{{ settings.tcmscustomsetting_background_image_attachment }};' {% endif %} data-id="{{ page_title | handle }}" class="gradient {{ 'general.themelanguage.class' | t }} {% if customer %}customer-logged-in {% endif %}template-{{ template | replace: '.', ' ' | truncatewords: 1, '' | handle }}" data-menu-sticky='{% if settings.settings.tcmscustomsetting_main_menu_sticky == "1" %}true{% else %}false{% endif %}'>
+    <div class="tv-main-div  tvcms-full-layout {% if settings.tcmscustomsetting_add_container == '1' %}tv-box-layout container{% endif %}" {% if settings.tcmscustomsetting_body_background_color_status=="1" %} style='background-repeat:{{ settings.tcmscustomsetting_background_image_repeat }};background-attachment:{{ settings.tcmscustomsetting_background_image_attachment }};' {% endif %}>
+    <div class="jstvloading-modal"></div>
+    {% if settings.tcmsfrontside_theme_setting_show %}
+      {{ 'tvcmscustomsthemeoption.css' | asset_url | stylesheet_tag }} 
+      {{ 'tvcmscustomsthemeoption.js' | asset_url | script_tag }} 
+      {{ 'jquery.storageapi.min.js' | asset_url | script_tag }}
+      {{ 'tvcmsjquery.minicolors.css' | asset_url | stylesheet_tag }}
+      <script src="{{ 'tvcmsjquery.minicolors.js' | asset_url }}" defer="defer"></script>
+      {% include 'tvcmscustomsthemeoption' %} 
+    {% endif %}
+    <a class="skip-to-content-link button visually-hidden" href="#MainContent">
+      {{ "accessibility.skip_to_text" | t }}
+    </a>
+    {% section 'announcement-bar' %}
+    {% comment %}
+    {% section 'header' %}
+    {% endcomment %}
+    {% section 'tvheader' %}
+    {% comment %} {% section 'tvnavigation' %} {% endcomment %}
+    <div id="wrapper">
+    <div class="tvcmscontainer-layout">
+    {% include 'newsletter' %}
+    <main id="MainContent" class="content-for-layout focus-none container" role="main" tabindex="-1">
+      {% if settings.use_breadcrumb %} 
+      {% include 'breadcrumb' %} 
+      {% endif %} 
+      <div class="{% if settings.sidebar_use == "left_sidebar" or settings.sidebar_use == "right_sidebar" or settings.sidebar_use == "three_sidebar" %}row{% endif %}">
+        {% if settings.sidebar_use == "left_sidebar" or settings.sidebar_use == "three_sidebar" %}
+        <aside id="column-left" class="col-xl-2 col-lg-12 col-md-12 col-sm-12 col-xs-12 {% comment %}{% if template == 'collection' %} tv-left-right-panel-hide{% endif %}{% endcomment %}">
+          <div class="theiaStickySidebar">
+            {% comment %}
+            <div class="tvleft-column-remove">
+              <div class="tvleft-column-close-btn"></div>
+            </div>
+            {% endcomment %}
+            {% include 'collection-sidebar' %}
+          </div>
+        </aside>
+        {% endif %}
+        <div id="content-wrapper" class="tvcontent-full-width {% if settings.sidebar_use == "left_sidebar" or settings.sidebar_use == "right_sidebar" %}tvcontent-col-width col-xl-10 col-lg-12 col-md-12 col-sm-12 col-xs-12{% endif %}{% if settings.sidebar_use == "three_sidebar" %}tvthree-col col-xl-6 col-lg-6 col-md-12 col-sm-12 col-xs-12{% endif %}">
+          <div class="theiaStickySidebar">
+            {{ content_for_layout }}
+          </div>
+        </div>
+        {% if settings.sidebar_use == "right_sidebar" or settings.sidebar_use == "three_sidebar" %}
+        <aside id="column-right" class="col-xl-3 col-lg-12 col-md-12 col-sm-12 col-xs-12 {% comment %}{% if template == 'collection' %} tv-left-right-panel-hide{% endif %}{% endcomment %}">
+          <div class="theiaStickySidebar">
+            {% if template == 'collection' %}
+              {% comment %}
+              <div class="tvright-column-remove">
+                <div class="tvright-column-close-btn"></div>
+              </div>
+              {% endcomment %}
+            {% endif %}
+            {% include 'collection-sidebar' %}
+          </div>
+        </aside>
+        {% endif %}
+      </div>
+    </main>
+    {% if template == 'index' %}
+      {% include 'tv-bottom-wrapper' %}
+    {% endif %}
+    </div>
+    </div>
+    {% section 'footer' %}
+    {{ 'tvresponsive.css' | asset_url | stylesheet_tag }}
+	  {% include 'qmodal' %}{% include 'modal-compare' %}{% include 'modal-box' %}{% include 'currencies' %}
+    <ul hidden>
+      <li id="a11y-refresh-page-message">{{ 'accessibility.refresh_page' | t }}</li>
+    </ul>
+    {% capture css %} 
+    {% if settings.tcmscustomsetting_theme_option == 'theme_custom' %}
+        <style type="text/css">
+          *::-webkit-scrollbar-thumb {
+              width: 5px;
+              background-color: {{ settings.tcmscustomsetting_theme_color_1 }};
+          }
+
+          .tvtestimonial-title a,
+          .tvcms-header-menu .tvsignin-link a:hover,
+          .site-nav li:hover .tvmain-top-title span, 
+          .site-nav .tvmain-top-title.current span, 
+          .site-nav li:hover .tvmain-top-title i, 
+          .site-nav .tvmain-top-title.current i,
+          .site-nav-dropdown .col-1 ul.dropdown li a:hover,
+          .site-nav li.tvmenu-dropdown ul.site-nav-dropdown li:hover a,
+          .tvdropdown-menu-my-account .tvlogin-wrapper:hover .tvlogin-label,
+          .tvdropdown-menu-my-account .tvwishlist-count-product:hover .tvwishlist-label,
+          .tvdropdown-menu-my-account .tvcompare-product:hover .tvcompare-label,
+          .tvdropdown-menu-my-account .tvwishlist-count-product:hover .tvwishlist-counter,
+          .tvdropdown-menu-my-account .tvcompare-product:hover .tvdesktop-view-compare-name {
+              color: {{ settings.tcmscustomsetting_theme_color_1 }};
+          }
+
+          .tvheader-add-to-cart:hover .tvadd-to-cart-count,
+          .tvmain-slider-next-pre-btn .tvcmsmain-prev,
+          .tvmain-slider-next-pre-btn .tvcmsmain-next,
+          .tvtab-pagination .tvtab-featured-pagination-next-pre-btn .tvtab-featured-product-prev i,
+          .tvtab-pagination .tvtab-special-pagination-next-pre-btn .tvtab-special-product-prev i
+          .tvtab-pagination .tvtab-new-pagination-next-pre-btn .tvtab-new-product-prev i,
+          .tvtab-best-seller-pagination-next-pre-btn .tvtab-best-seller-product-prev i,
+          .tvcmsblog-home-pagination-wrapper .tvcmsblog-home-slider-prev i,
+          .tvcms-testimonial-pagination-wrapper .tvtestimonial-prev i,
+          .tvrelated-pagination-wrapper .tvcmsrelated-prev i,
+          .tvspecial-pagination-wrapper .tvspecial-prev i,
+          .tvblog-content-box .tvdate-time .tvday-time,
+          .tvcmsmain-block .tvmain-block-btn button,
+          .tvtab-pagination .tvtab-featured-pagination-next-pre-btn .tvtab-featured-product-next i,
+          .tvtab-pagination .tvtab-special-pagination-next-pre-btn .tvtab-special-product-next i,
+          .tvtab-pagination .tvtab-new-pagination-next-pre-btn .tvtab-new-product-next i,
+          .tvtab-best-seller-pagination-next-pre-btn .tvtab-best-seller-product-next i,
+          .tvcmsblog-home-pagination-wrapper .tvcmsblog-home-slider-next i,
+          .tvcms-testimonial-pagination-wrapper .tvtestimonial-next i,
+          .tvrelated-pagination-wrapper .tvcmsrelated-next i,
+          .tvspecial-pagination-wrapper .tvspecial-next i,
+          .tvcmsnewsletter-scription .tvnewsletter-btn-submit,
+          .tvtestimonial-content-box .owl-dots .owl-dot.active,
+          .tvsearch-main-box .tvsearch-inner-contect .tvsearch-submit-btn:hover,
+          .tvproduct-wrapper .tvproduct-hover-btn .tvproduct-quick-btn:hover,
+          .tvproduct-wrapper .tvproduct-hover-btn .tvproduct-cart-btn:hover,
+          .tvproduct-wrapper .tvproduct-hover-btn .tvproduct-wishlist-btn:hover,
+          .tvproduct-wrapper .tvproduct-hover-btn .tvproduct-compare-btn:hover,
+          .tvtheme-btn:hover,
+          .tvslider-list-slider.owl-theme .owl-dots .owl-dot span,
+          .tvslider-list-slider.owl-theme .owl-dots .owl-dot.active span, 
+          .tvslider-list-slider.owl-theme .owl-dots .owl-dot:hover span,
+          .tvadd-to-cart-count,
+          .tvheader-add-to-cart .tvcart-view-checkout-btn .tvaad-to-cart-Checkout-btn,
+          .tvheader-add-to-cart .tvcart-view-checkout-btn .tvaad-to-cart-view-btn:before,
+          .announcement-bar.gradient,
+          .tvcmstheme-control .tvtheme-control-icon,
+          .footer,
+          .tvbottom-to-top {
+              background-color: {{ settings.tcmscustomsetting_theme_color_1 }};
+          }
+
+          .tvtab-title-wrapper .tvtabs-products li.active span,
+          .tvtab-title-wrapper .tvtabs-products li:hover span {
+              color: {{ settings.tcmscustomsetting_theme_color_1 }};
+              border-bottom: 1px solid {{ settings.tcmscustomsetting_theme_color_1 }};
+          }
+          .tvtheme-btn:hover,
+          .tvslider-list-slider.owl-theme .owl-dots .owl-dot.active span:after, 
+          .tvslider-list-slider.owl-theme .owl-dots .owl-dot:hover span:after,
+          .tvslider-list-slider.owl-theme .owl-dots .owl-dot span,
+          .tvheader-add-to-cart .tvcart-view-checkout-btn .tvaad-to-cart-Checkout-btn,
+          .tvheader-add-to-cart .tvcart-view-checkout-btn .tvaad-to-cart-view-btn,
+          .tvtab-pagination .tvtab-featured-pagination-next-pre-btn .tvtab-featured-product-prev,
+          .tvtab-pagination .tvtab-special-pagination-next-pre-btn .tvtab-special-product-prev,
+          .tvtestimonials-home .tvcms-testimonial-pagination-wrapper .tvtestimonial-prev,
+          .tvtab-pagination .tvtab-new-pagination-next-pre-btn .tvtab-new-product-prev,
+          .tvtab-best-seller-pagination-next-pre-btn .tvtab-best-seller-product-prev,
+          .tvcmsblog-home-pagination-wrapper .tvcmsblog-home-slider-prev,
+          .tvrelated-pagination-wrapper .tvcmsrelated-prev,
+          .tvspecial-pagination-wrapper .tvspecial-prev,
+          .tvcmsmain-block .tvmain-block-btn a,
+          .tvtab-pagination .tvtab-featured-pagination-next-pre-btn .tvtab-featured-product-next,
+          .tvtab-pagination .tvtab-special-pagination-next-pre-btn .tvtab-special-product-next,
+          .tvtestimonials-home .tvcms-testimonial-pagination-wrapper .tvtestimonial-next,
+          .tvtab-pagination .tvtab-new-pagination-next-pre-btn .tvtab-new-product-next,
+          .tvtab-best-seller-pagination-next-pre-btn .tvtab-best-seller-product-next,
+          .tvcmsblog-home-pagination-wrapper .tvcmsblog-home-slider-next,
+          .tvrelated-pagination-wrapper .tvcmsrelated-next,
+          .tvspecial-pagination-wrapper .tvspecial-next,
+          .tvmain-slider-next-pre-btn i:before  {
+              border-color: {{ settings.tcmscustomsetting_theme_color_1 }};
+          }
+          @media(min-width: 992px) {
+              .site-nav .tvmain-top-title:hover,
+              .site-nav .tvmain-top-title.current {
+                  background-color: {{ settings.tcmscustomsetting_theme_color_1 }};
+              }
+          }
+        </style>
+        {% endif %} 
+        {% if settings.tcmscustomsetting_custom_font_title_color_status == "1" %} 
+        {% assign font_type_2 = settings.tcmscustomsetting_theme_font_type_2 %} 
+        {% assign cssfont_type_2 = settings.tcmscustomsetting_theme_font_type_2 | split: "+" %} 
+        {% assign font_type = settings.tcmscustomsetting_theme_font_type %} 
+        {% assign cssfont_type = settings.tcmscustomsetting_theme_font_type | split: "+" %}
+        <style type="text/css">
+        .tvcms-main-title .tvmain-title h2,
+        #newsletter_block_popup .block_content .newsletter_title h3,
+        .tv-category-title-wrapper h4 {
+            color: {{ settings.tcmscustomsetting_theme_font_color }};
+        }
+        </style>
+        <style type="text/css">
+        @import url('{{ "https://fonts.googleapis.com/css?family=" | append: font_type_2 }}');
+        body,
+        .tvcmstestimonial-title a,
+        .tvproduct-wrapper .tvproduct-name .product-title a h6,
+        .tvall-page-top-title h1,
+        .tvbreadcrumb-container-wrapper a,
+        .tvall-inner-btn,
+        .tvall-inner-btn-two,
+        #compare-modal .tvcompare-product-title,
+        #compare-modal .tvproduct-compare-remove,
+        .tvcart-table-container .tvproduct-heading,
+        .tvbreadcrumb-container-wrapper span,
+        .tvsearch-result .product-price-and-shipping .price,
+        .tvsearch-result .product-price-and-shipping .regular-price,
+        .tvheader-add-to-cart .tvcart-view-checkout-btn .tvaad-to-cart-Checkout-btn,
+        .tvcart-table-container thead tr th,
+        .tv-single-product-summary .tv-single-subtitle {
+            font-family: '{% for font_2 in cssfont_type_2 %}{{ font_2 }}{% endfor %}',
+            sans-serif;
+        }
+        </style>
+        <style type="text/css">
+        @import url('{{ "https://fonts.googleapis.com/css?family=" | append: font_type }}');
+        .tvcms-main-title .tvmain-title h2,
+        #newsletter_block_popup .block_content .newsletter_title h3,
+        .tv-category-title-wrapper h4 {
+            font-family: '{% for font_1 in cssfont_type %}{{ font_1 }}{% endfor %}', sans-serif;
+        }
+        </style>
+        {% endif %} 
+        {% if settings.tcmscustomsetting_add_container == "1" %}
+        <style type="text/css">
+        {% if settings.tcmscustomsetting_background_image_pattern_status=="color" %}
+        body {
+            background-color: {{ settings.tcmscustomsetting_background_color }};
+        }
+        {% else %}
+        body {
+            background-image: url({{ settings.tcmscustomsetting_background_pattern | asset_img_url: ""}});
+        }
+        {% endif %}
+        </style>
+        {% endif %}
+        {% if settings.tcmscustomsetting_body_background_color_status == "1" %}
+        <style type="text/css">
+        {% if settings.tcmscustomsetting_body_background_image_pattern_status=="color"%}
+        .tv-main-div {
+            background-color: {{ settings.tcmscustomsetting_body_background_color }};
+        }
+        {% else %}
+        .tv-main-div {
+            background-image: url({{ settings.tcmscustomsetting_body_background_pattern | asset_img_url:"" }});
+        }
+        {% endif %}
+        </style>
+        {% endif %}
+        {% endcapture %} 
+        {{ css | strip_newlines | replace: ' ', '' | replace: ': ', ':' | replace: ' {', '{' }}
+        <div class="tvcms-custom-theme"></div>
+        <div class="tvcms-custom-font-1"></div>
+        <div class="tvcms-custom-font-2"></div>
+        <div class="tvcms-custom-color"></div>
+        
+    <script>
+      window.shopUrl = '{{ shop.url }}';
+      window.routes = {
+        cart_add_url: '{{ routes.cart_add_url }}',
+        cart_change_url: '{{ routes.cart_change_url }}',
+        cart_update_url: '{{ routes.cart_update_url }}',
+        predictive_search_url: '{{ routes.predictive_search_url }}'
+      };
+
+      window.cartStrings = {
+        error: `{{ 'sections.cart.cart_error' | t }}`,
+        quantityError: `{{ 'sections.cart.cart_quantity_error_html' | t: quantity: '[quantity]' }}`
+      }
+
+      window.variantStrings = {
+        addToCart: `{{ 'products.product.add_to_cart' | t }}`,
+        soldOut: `{{ 'products.product.sold_out' | t }}`,
+        unavailable: `{{ 'products.product.unavailable' | t }}`,
+      }
+
+      window.accessibilityStrings = {
+        imageAvailable: `{{ 'products.product.media.image_available' | t: index: '[index]' }}`,
+        shareSuccess: `{{ 'general.share.success_message' | t }}`,
+        pauseSlideshow: `{{ 'sections.slideshow.pause_slideshow' | t }}`,
+        playSlideshow: `{{ 'sections.slideshow.play_slideshow' | t }}`,
+      }
+      
+      $(document).on('click', '#jstv-compare-close', function() {
+          $("#jsmodal-compare").fadeOut(500);
+      });
+
+      class StickyHeader extends HTMLElement {
+    constructor() {
+      super();
+    }
+
+    connectedCallback() {
+      this.header = document.getElementById('shopify-section-header');
+      this.headerBounds = {};
+      this.currentScrollTop = 0;
+      this.preventReveal = false;
+      this.predictiveSearch = this.querySelector('predictive-search');
+
+      this.onScrollHandler = this.onScroll.bind(this);
+      this.hideHeaderOnScrollUp = () => this.preventReveal = true;
+
+      this.addEventListener('preventHeaderReveal', this.hideHeaderOnScrollUp);
+      window.addEventListener('scroll', this.onScrollHandler, false);
+
+      this.createObserver();
+    }
+
+    disconnectedCallback() {
+      this.removeEventListener('preventHeaderReveal', this.hideHeaderOnScrollUp);
+      window.removeEventListener('scroll', this.onScrollHandler);
+    }
+
+    createObserver() {
+      let observer = new IntersectionObserver((entries, observer) => {
+        this.headerBounds = entries[0].intersectionRect;
+        observer.disconnect();
+      });
+
+      observer.observe(this.header);
+    }
+
+    onScroll() {
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+      if (this.predictiveSearch && this.predictiveSearch.isOpen) return;
+
+      if (scrollTop > this.currentScrollTop && scrollTop > this.headerBounds.bottom) {
+        requestAnimationFrame(this.hide.bind(this));
+      } else if (scrollTop < this.currentScrollTop && scrollTop > this.headerBounds.bottom) {
+        if (!this.preventReveal) {
+          requestAnimationFrame(this.reveal.bind(this));
+        } else {
+          window.clearTimeout(this.isScrolling);
+
+          this.isScrolling = setTimeout(() => {
+            this.preventReveal = false;
+          }, 66);
+
+          requestAnimationFrame(this.hide.bind(this));
+        }
+      } else if (scrollTop <= this.headerBounds.top) {
+        requestAnimationFrame(this.reset.bind(this));
+      }
+
+
+      this.currentScrollTop = scrollTop;
+    }
+
+    hide() {
+      this.header.classList.add('shopify-section-header-hidden', 'shopify-section-header-sticky');
+      this.closeMenuDisclosure();
+      this.closeSearchModal();
+    }
+
+    reveal() {
+      this.header.classList.add('shopify-section-header-sticky', 'animate');
+      this.header.classList.remove('shopify-section-header-hidden');
+    }
+
+    reset() {
+      this.header.classList.remove('shopify-section-header-hidden', 'shopify-section-header-sticky', 'animate');
+    }
+
+    closeMenuDisclosure() {
+      this.disclosures = this.disclosures || this.header.querySelectorAll('details-disclosure');
+      this.disclosures.forEach(disclosure => disclosure.close());
+    }
+
+    closeSearchModal() {
+      this.searchModal = this.searchModal || this.header.querySelector('details-modal');
+      this.searchModal.close(false);
+    }
+  }
+
+    // customElements.define('sticky-header', StickyHeader);
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "http://schema.org",
+        "@type": "Organization",
+        "name": {{ shop.name | json }},
+        {% if section.settings.logo %}
+          {% assign image_size = section.settings.logo.width | append: 'x' %}
+          "logo": {{ section.settings.logo | img_url: image_size | prepend: "https:" | json }},
+        {% endif %}
+        "sameAs": [
+          {{ settings.social_twitter_link | json }},
+          {{ settings.social_facebook_link | json }},
+          {{ settings.social_pinterest_link | json }},
+          {{ settings.social_instagram_link | json }},
+          {{ settings.social_tiktok_link | json }},
+          {{ settings.social_tumblr_link | json }},
+          {{ settings.social_snapchat_link | json }},
+          {{ settings.social_youtube_link | json }},
+          {{ settings.social_vimeo_link | json }}
+        ],
+        "url": {{ shop.url | append: page.url | json }}
+      }
+    </script>
+    {%- if request.page_type == 'index' -%}
+      {% assign potential_action_target = shop.url | append: routes.search_url | append: "?q={search_term_string}" %}
+      <script type="application/ld+json">
+        {
+          "@context": "http://schema.org",
+          "@type": "WebSite",
+          "name": {{ shop.name | json }},
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": {{ potential_action_target | json }},
+            "query-input": "required name=search_term_string"
+          },
+          "url": {{ shop.url | append: page.url | json }}
+        }
+      </script>
+    {%- endif -%}
+    {{ 'shop.js' | asset_url | script_tag }}
+  </div>
+  {%- render 'cart-notification' -%}
+<!-- **BEGIN** Hextom TMS Translator // Main Include - DO NOT MODIFY -->
+    <script src="{{ 'tms-translator.js' | asset_url }}" defer="defer"></script>
+    <!-- **END** Hextom TMS Translator // Main Include - DO NOT MODIFY -->
+</body>
+  
+</html>

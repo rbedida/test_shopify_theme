@@ -1,0 +1,55 @@
+{% if section.blocks.size > 0 %}  
+    <div class="widget widget_promo_img tvleft-title-dropdown-wrapper">
+      <ul id="promo-carousel">
+        {% for block in section.blocks %}
+          {% if block.settings.promo_img != blank %}
+            <li class="tvbanner-wrapper">
+              <a href="{{ block.settings.promo_link }}" title="{{ block.settings.promo_title }}"> 
+                <img src="{{ block.settings.promo_img | img_url : '294x487' }}" alt="{{ block.settings.promo_title }}" title="{{ block.settings.promo_title }}" /> 
+              </a>
+              {% comment %}{% if block.settings.promo_title %}<h5>{{ block.settings.promo_title }} </h5>{% endif %} {% endcomment %}
+            </li>
+          {% else %}
+            <li>
+              <a href="{{ block.settings.promo_link }}" title="{{ block.settings.promo_title }}"> 
+                <img src="https://via.placeholder.com/320x450" alt="">      
+              </a>
+              {% comment %}<h5>{{ block.settings.promo_title }} </h5>{% endcomment %}
+            </li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </div>
+ {% endif %}
+ {% schema %}
+  {
+    "name": "Sidebar Promo Images",
+    "max_blocks": 3,
+    "settings": [],
+    "blocks": [
+      {
+        "type": "content",
+        "name": "Promo  banner",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "promo_img",
+            "label": "Image"
+          },
+	        {
+            "type": "url",
+            "id": "promo_link",
+            "label": "URL"
+          },
+          {
+            "type": "text",
+            "id": "promo_title",
+            "label": "Heading"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}
+{% stylesheet %}
+{% endstylesheet %}

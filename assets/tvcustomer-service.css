@@ -1,0 +1,353 @@
+.tvcustomer-service .title {
+  margin: 0;
+}
+
+.tvcustomer-service.no-heading .title {
+  display: none;
+}
+
+.tvcustomer-service .title-wrapper-with-link {
+  margin-top: 0;
+}
+
+@media screen and (max-width: 749px) {
+  .tvcustomer-service .title-wrapper-with-link {
+    margin-bottom: 3rem;
+  }
+
+  .tvcustomer-service .page-width {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+.tvcustomer-service-list {
+/*   background-color: #fbfbfb; */
+}
+
+.tvcustomer-service-card__image-wrapper--third-width {
+  width: 33%;
+}
+
+.tvcustomer-service-card__image-wrapper--half-width {
+  width: 50%;
+}
+
+.tvcustomer-service-list__item.center
+  .tvcustomer-service-card__image-wrapper:not(.tvcustomer-service-card__image-wrapper--full-width),
+.tvcustomer-service-list__item:only-child {
+/*   margin-left: auto; */
+  /* margin-bottom: 10px; */
+}
+
+.tvcustomer-service .button {
+  margin-top: 1.5rem;
+}
+
+@media screen and (min-width: 750px) {
+  .tvcustomer-service .button {
+    margin-top: 4rem;
+  }
+}
+.tvcustomer-service .tvcustomer-service-list__item:hover .tvcustomer-service-card__info h3 {
+	color: #28a745;
+}
+.tvcustomer-service .tvcustomer-service-list__item:hover .tvcustomer-service-card img {
+	transform: rotateY(180deg);
+}
+.tvcustomer-service-card img {
+	transform: rotateY(0);
+    transition: all .4s ease-in-out;
+}
+
+.tvcustomer-service-list {
+  margin-top: 0;
+  margin-bottom: 0;
+  list-style: none;
+  padding: 0;
+}
+
+.tvcustomer-service-list__item:only-child {
+  max-width: 72rem;
+}
+
+.tvcustomer-service:not(.background-none) .tvcustomer-service-card {
+  background: rgb(var(--color-background));
+  height: 100%;
+}
+
+.tvcustomer-service.background-primary .tvcustomer-service-card {
+  background: rgb(var(--color-background)) linear-gradient(rgba(var(--color-foreground), 0.04), rgba(var(--color-foreground), 0.04));
+}
+
+.tvcustomer-service-list h3 {
+  font-size: 16px;
+    color: #333;
+    font-weight: 500;
+    letter-spacing: .3px;
+    margin-bottom: 0;
+    text-align: left;
+}
+
+.tvcustomer-service-list p {
+  font-size: 14px;
+  color: #666666;
+  line-height: 20px;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  display: -webkit-box;
+}
+.tvcustomer-service-card__info {
+/* 	width: 80%; */
+}
+.tvcustomer-service-card__image-wrapper {
+/* 	width: 20%; */
+}
+.tvcustomer-service-list h3,
+.tvcustomer-service-list p {
+/*   margin: 0; */
+}
+
+.tvcustomer-service-card-spacing {
+  padding-top: 2.5rem;
+  margin-left: 2.5rem;
+  margin-right: 2.5rem;
+}
+
+.tvcustomer-service-card__info > :nth-child(2) {
+/*   margin-bottom: 1rem; */
+}
+
+.tvcustomer-service-list__item.center .media--adapt,
+.tvcustomer-service-list__item .media--adapt .tvcustomer-service-card__image {
+  width: auto;
+}
+
+.tvcustomer-service-list__item.center .media--adapt img {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+@media screen and (max-width: 749px) {
+  .tvcustomer-service-list {
+    margin: 0;
+    width: 100%;
+  }
+
+  .tvcustomer-service-list__item {
+/*     margin: 0 0 var(--grid-mobile-vertical-spacing); */
+    padding: 0;
+  }
+
+/*   .tvcustomer-service-list:not(.slider) {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  } */
+
+  .tvcustomer-service-list.slider .tvcustomer-service-list__item {
+    width: calc(100% - 3rem);
+  }
+}
+
+
+@media screen and (min-width: 750px) {
+  .tvcustomer-service-list.slider,
+  .tvcustomer-service-list.grid--4-col-desktop {
+    padding: 0;
+  }
+
+  .tvcustomer-service-list__item,
+  .grid--4-col-desktop .tvcustomer-service-list__item {
+    padding-bottom: 0;
+  }
+
+  .grid--2-col-tablet .tvcustomer-service-list__item {
+    margin-top: var(--grid-desktop-vertical-spacing);
+    max-width: 50%;
+  }
+
+  .background-none .grid--2-col-tablet .tvcustomer-service-list__item {
+    margin-top: 4rem;
+  }
+
+  .grid--2-col-tablet .tvcustomer-service-list__item:nth-of-type(-n + 2) {
+    margin-top: 0;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .grid--2-col-tablet.grid--4-col-desktop .tvcustomer-service-list__item {
+    max-width: 25%;
+  }
+
+  .grid--2-col-tablet.grid--4-col-desktop
+    .tvcustomer-service-list__item:nth-of-type(-n + 4) {
+    margin-top: 0;
+  }
+}
+
+.background-none .tvcustomer-service-card-spacing {
+  padding: 0;
+  margin: 0;
+}
+
+.tvcustomer-service-card__info {
+  padding: 2.5rem 0rem 0rem;
+}
+
+.background-none .tvcustomer-service-card__info {
+  padding-top: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.background-none .slider .tvcustomer-service-card__info {
+  padding-bottom: 0;
+}
+
+.background-none .tvcustomer-service-card__image-wrapper + .tvcustomer-service-card__info {
+  padding: 0;
+}
+
+.background-none .slider .tvcustomer-service-card__info {
+  padding-left: 0.5rem;
+}
+
+.background-none
+  .slider
+  .tvcustomer-service-card__image-wrapper
+  + .tvcustomer-service-card__info {
+  padding-left: 1.5rem;
+}
+
+.background-none
+  .tvcustomer-service-list:not(.slider)
+  .center
+  .tvcustomer-service-card__info {
+/*   padding-left: 2.5rem; */
+/*   padding-right: 2.5rem; */
+}
+
+@media screen and (max-width: 749px) {
+  .background-none .slider .tvcustomer-service-card__info {
+    padding-bottom: 1rem;
+  }
+
+  .tvcustomer-service.background-none .slider.slider--mobile {
+    margin-bottom: 0rem;
+  }
+}
+
+@media screen and (min-width: 750px) {
+  .background-none .tvcustomer-service-card__image-wrapper {
+/*     margin-left: 1.5rem; */
+/*     margin-right: 1.5rem; */
+  }
+
+  .background-none .tvcustomer-service-list .tvcustomer-service-card__info,
+  .background-none
+    .tvcustomer-service-list:not(.slider)
+    .center
+    .tvcustomer-service-card__info {
+/*     padding-left: 0; */
+/*     padding-right: 0; */
+  }
+}
+
+.tvcustomer-service-card {
+  position: relative;
+  box-sizing: border-box;
+}
+
+.tvcustomer-service-card > .tvcustomer-service-card__image-wrapper--full-width:not(.tvcustomer-service-card-spacing) {
+  border-top-left-radius: calc(var(--text-boxes-radius) - var(--text-boxes-border-width));
+  border-top-right-radius: calc(var(--text-boxes-radius) - var(--text-boxes-border-width));
+  overflow: hidden;
+}
+
+.tvcustomer-service .tvcustomer-service-card__info {
+  border-radius: 0;
+  vertical-align: middle;
+/*   padding: 70px 15px; */
+  text-align: left;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.tvcustomer-service-card__info .link {
+  text-decoration: none;
+  font-size: 14px;
+  margin-top: 1.5rem;
+}
+
+.tvcustomer-service-card__info .link svg {
+	width: 20px;
+  	height: 20px;
+}
+
+.tvcustomer-service-card__info .icon-wrap {
+  margin-left: 0.8rem;
+  white-space: nowrap;
+}
+
+.tvcustomer-service {
+/*   border-bottom: 1px solid #eeeeee; */
+}
+
+
+.tvcustomer-service slider-component {
+/* 	width: 85%; */
+/*   	margin: 0 auto; */
+}
+
+.tvcustomer-service slider-component .tvcustomer-service-list__item {
+	padding: 30px;
+  
+}
+.tvcustomer-service-card {
+/* 	display: flex; */
+/*   	align-items: center; */
+}
+.tvcustomer-service-card .tvcustomer-service-card__image-wrapper  {
+  margin-right: 15px;
+  width:20%;
+}
+.tvcustomer-service .tvcustomer-service-card {
+    display: flex;
+    align-items: center;
+	position: relative;
+/*     background-color: #f7f7f7; */
+    transition: all .3s ease-in-out;
+    -webkit-transition: all .3s ease-in-out;
+    -moz-transition: all .3s ease-in-out;
+    -ms-transition: all .3s ease-in-out;
+    -o-transition: all .3s ease-in-out;
+}
+
+.tvcustomer-service-card__info .rte p{
+   font-size: 13px;
+    line-height: 20px;
+    color: #666;
+    font-weight: 400;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    display: -webkit-box;
+}
+.tvcustomer-service-card__info h3{
+  font-size: 16px;
+    text-transform: capitalize;
+    color: #333;
+    font-weight: 500;
+    letter-spacing: .3px;
+    -webkit-line-clamp: 1;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    display: -webkit-box;
+    margin-bottom: 10px;
+}
+.background-none .tvcustomer-service-card__image-wrapper+.tvcustomer-service-card__info{
+   margin:14px 0;
+   width:80%;
+}

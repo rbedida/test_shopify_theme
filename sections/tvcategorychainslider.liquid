@@ -1,0 +1,557 @@
+<link rel="stylesheet" href="{{ 'component-slider.css' | asset_url }}" media="print" onload="this.media='all'">
+<noscript>{{ 'component-slider.css' | asset_url | stylesheet_tag }}</noscript>
+
+
+<div class="tvcategorychainslider">
+  <div class="page-width section-{{ section.id }}-padding isolate">
+    {% unless section.settings.title == blank %}
+      <div class="title-wrapper-with-link {% if section.settings.title == blank %}title-wrapper-with-link--no-heading{% endif %}">
+        <h2 class="title">
+          {{ section.settings.title | escape }}
+        </h2>
+        {%- if section.settings.button_label != blank and section.settings.swipe_on_mobile -%}
+        <a href="{{ section.settings.button_link }}" class="link underlined-link large-up-hide">{{ section.settings.button_label | escape }}</a>
+        {%- endif -%}
+      </div>
+    {% endunless %}
+    <slider-component class="slider-mobile-gutter">
+      <div class="tvcategorychainslider-list {% if section.settings.swipe_on_mobile and section.blocks.size > 1 %} slider slider--mobile grid--peek{% endif %}{% if section.settings.slide == true %} tvcategorychainslider-list-slider owl-carousel owl-theme{% endif %}{% if section.settings.slide != true %} row{% endif %}"
+        id="Slider-{{ section.id }}"
+        role="list"
+      >
+      {%- liquid
+        assign highest_ratio = 0
+        for block in section.blocks
+            if block.settings.image.aspect_ratio > highest_ratio
+                assign highest_ratio = block.settings.image.aspect_ratio
+            endif
+        endfor
+      -%}
+      {%- for block in section.blocks -%}
+      <div id="Slide-{{ section.id }}-{{ forloop.index }}" class="{% if section.settings.slide == true %}item {% endif %}tvcategorychainslider-list__item {% if section.settings.swipe_on_mobile %} slider__slide{% endif %}{% if section.settings.column_alignment == 'center' %} center{% endif %}{% if section.settings.slide != true %} {{ section.settings.image_width_xl }} {{ section.settings.image_width_lg }} {{ section.settings.image_width_md }} {{ section.settings.image_width_sm }} {{ section.settings.image_width_xs }} {% endif %}" {{ block.shopify_attributes }}>
+          <div class="tvcategorychainslider-card content-container">
+            {%- if block.settings.image != blank -%}
+                {% if section.settings.image_ratio == 'adapt' or section.settings.image_ratio == 'circle' %}
+                {% assign spaced_image = true %}
+                {% endif %}
+                <div class="tvcategorychainslider-card__image-wrapper tvcategorychainslider-card__image-wrapper--{{ section.settings.image_width }}-width{% if section.settings.image_width != 'full' or spaced_image %} tvcategorychainslider-card-spacing{% endif %}">
+                  <div class="media media--transparent media--{{ section.settings.image_ratio }}"
+                      {% if section.settings.image_ratio == 'adapt' %}
+                      style="padding-bottom: {{ 1 | divided_by: highest_ratio | times: 100 }}%;"
+                      {% endif %}>
+                    <img
+                        class="tvcategorychainslider-card__image"
+                        srcset="{{ block.settings.image | img_url: '275x' }} 275w" src="{{ block.settings.image | img_url: '550x' }}"
+                        sizes="(min-width: 990px) {% if section.blocks.size <= 2 %}710px{% else %}550px{% endif %},
+                                (min-width: 750px) {% if section.blocks.size == 1 %}
+                                710px{% else %}550px{% endif %},
+                                calc(100vw - 30px)"
+                        alt="{{ block.settings.image.alt }}"
+                        height="{{ block.settings.image.height }}"
+                        width="{{ block.settings.image.width }}"
+                        loading="lazy"
+                        >
+                  </div>
+                </div>
+            {%- endif -%}
+            <h2>
+                {{ block.settings.title }}
+            </h2>
+            {% assign collection = collections['all'] %}
+            {% for product in collection.products %}
+              {% for tag in product.tags %}
+                {% if tag == block.settings.select_collection %}
+                	{{ product.title }}<br>
+                {% endif %}
+              {% endfor %}
+            {% endfor %}
+        </div>
+      </div>
+      {%- endfor -%}
+  		</div>
+        {% if section.settings.slide == true %}
+            <div class="tvcategorychainslider-pagination-wrapper">
+              <div class="tvcategorychainslider-pagination">
+                <div class="tvcategorychainslider-next-pre-btn tvcms-next-pre-btn">
+                  <div class="tvcategorychainslider-slider-prev tvcmsprev-btn">
+                    <i class="fa fa-angle-left" aria-hidden="true"></i>
+                  </div>
+                  <div class="tvcategorychainslider-slider-next tvcmsnext-btn">
+                    <i class="fa fa-angle-right" aria-hidden="true"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          {% endif %}
+ 	</slider-component>
+  </div>
+</div>
+    
+
+{% schema %}
+  {
+    "name": "Category Chain Slider",
+	"class": "section",
+    "tag": "section",
+    "settings": [
+		{
+          "type": "text",
+          "id": "title",
+          "default": "Category Chain Slider",
+          "label": "Heading"
+        },
+        {
+          "type": "select",
+          "id": "image_width_xl",
+          "options": [
+            {
+              "value": "col-xl-1",
+              "label": "col-xl-1"
+            },
+            {
+              "value": "col-xl-2",
+              "label": "col-xl-2"
+            },
+            {
+              "value": "col-xl-3",
+              "label": "col-xl-3"
+            },
+            {
+              "value": "col-xl-4",
+              "label": "col-xl-4"
+            },
+            {
+              "value": "col-xl-5",
+              "label": "col-xl-5"
+            },
+            {
+              "value": "col-xl-6",
+              "label": "col-xl-6"
+            },
+            {
+              "value": "col-xl-7",
+              "label": "col-xl-7"
+            },
+            {
+              "value": "col-xl-8",
+              "label": "col-xl-8"
+            },
+            {
+              "value": "col-xl-9",
+              "label": "col-xl-9"
+            },
+            {
+              "value": "col-xl-10",
+              "label": "col-xl-10"
+            },
+            {
+              "value": "col-xl-11",
+              "label": "col-xl-11"
+            },
+            {
+              "value": "col-xl-12",
+              "label": "col-xl-12"
+            }
+          ],
+          "default": "col-xl-1",
+          "label": "col-xl"
+        },{
+          "type": "select",
+          "id": "image_width_lg",
+          "options": [
+            {
+              "value": "col-lg-1",
+              "label": "col-lg-1"
+            },
+            {
+              "value": "col-lg-2",
+              "label": "col-lg-2"
+            },
+            {
+              "value": "col-lg-3",
+              "label": "col-lg-3"
+            },
+            {
+              "value": "col-lg-4",
+              "label": "col-lg-4"
+            },
+            {
+              "value": "col-lg-5",
+              "label": "col-lg-5"
+            },
+            {
+              "value": "col-lg-6",
+              "label": "col-lg-6"
+            },
+            {
+              "value": "col-lg-7",
+              "label": "col-lg-7"
+            },
+            {
+              "value": "col-lg-8",
+              "label": "col-lg-8"
+            },
+            {
+              "value": "col-lg-9",
+              "label": "col-lg-9"
+            },
+            {
+              "value": "col-lg-10",
+              "label": "col-lg-10"
+            },
+            {
+              "value": "col-lg-11",
+              "label": "col-lg-11"
+            },
+            {
+              "value": "col-lg-12",
+              "label": "col-lg-12"
+            }
+          ],
+          "default": "col-lg-1",
+          "label": "col-lg"
+        },{
+          "type": "select",
+          "id": "image_width_md",
+          "options": [
+            {
+              "value": "col-md-1",
+              "label": "col-md-1"
+            },
+            {
+              "value": "col-md-2",
+              "label": "col-md-2"
+            },
+            {
+              "value": "col-md-3",
+              "label": "col-md-3"
+            },
+            {
+              "value": "col-md-4",
+              "label": "col-md-4"
+            },
+            {
+              "value": "col-md-5",
+              "label": "col-md-5"
+            },
+            {
+              "value": "col-md-6",
+              "label": "col-md-6"
+            },
+            {
+              "value": "col-md-7",
+              "label": "col-md-7"
+            },
+            {
+              "value": "col-md-8",
+              "label": "col-md-8"
+            },
+            {
+              "value": "col-md-9",
+              "label": "col-md-9"
+            },
+            {
+              "value": "col-md-10",
+              "label": "col-md-10"
+            },
+            {
+              "value": "col-md-11",
+              "label": "col-md-11"
+            },
+            {
+              "value": "col-md-12",
+              "label": "col-md-12"
+            }
+          ],
+          "default": "col-md-1",
+          "label": "col-md"
+        },{
+          "type": "select",
+          "id": "image_width_sm",
+          "options": [
+            {
+              "value": "col-sm-1",
+              "label": "col-sm-1"
+            },
+            {
+              "value": "col-sm-2",
+              "label": "col-sm-2"
+            },
+            {
+              "value": "col-sm-3",
+              "label": "col-sm-3"
+            },
+            {
+              "value": "col-sm-4",
+              "label": "col-sm-4"
+            },
+            {
+              "value": "col-sm-5",
+              "label": "col-sm-5"
+            },
+            {
+              "value": "col-sm-6",
+              "label": "col-sm-6"
+            },
+            {
+              "value": "col-sm-7",
+              "label": "col-sm-7"
+            },
+            {
+              "value": "col-sm-8",
+              "label": "col-sm-8"
+            },
+            {
+              "value": "col-sm-9",
+              "label": "col-sm-9"
+            },
+            {
+              "value": "col-sm-10",
+              "label": "col-sm-10"
+            },
+            {
+              "value": "col-sm-11",
+              "label": "col-sm-11"
+            },
+            {
+              "value": "col-sm-12",
+              "label": "col-sm-12"
+            }
+          ],
+          "default": "col-sm-1",
+          "label": "col-sm"
+        },{
+          "type": "select",
+          "id": "image_width_xs",
+          "options": [
+            {
+              "value": "col-xs-1",
+              "label": "col-xs-1"
+            },
+            {
+              "value": "col-xs-2",
+              "label": "col-xs-2"
+            },
+            {
+              "value": "col-xs-3",
+              "label": "col-xs-3"
+            },
+            {
+              "value": "col-xs-4",
+              "label": "col-xs-4"
+            },
+            {
+              "value": "col-xs-5",
+              "label": "col-xs-5"
+            },
+            {
+              "value": "col-xs-6",
+              "label": "col-xs-6"
+            },
+            {
+              "value": "col-xs-7",
+              "label": "col-xs-7"
+            },
+            {
+              "value": "col-xs-8",
+              "label": "col-xs-8"
+            },
+            {
+              "value": "col-xs-9",
+              "label": "col-xs-9"
+            },
+            {
+              "value": "col-xs-10",
+              "label": "col-xs-10"
+            },
+            {
+              "value": "col-xs-11",
+              "label": "col-xs-11"
+            },
+            {
+              "value": "col-xs-12",
+              "label": "col-xs-12"
+            }
+          ],
+          "default": "col-xs-1",
+          "label": "col-xs"
+        },
+		{
+          "type": "select",
+          "id": "image_ratio",
+          "options": [
+            {
+              "value": "adapt",
+              "label": "Adapt to image"
+            },
+            {
+              "value": "portrait",
+              "label": "Portrait"
+            },
+            {
+              "value": "square",
+              "label": "Square"
+            },
+            {
+              "value": "circle",
+              "label": "Circle"
+            }
+          ],
+          "default": "adapt",
+          "label": "Adapt to image"
+        },
+        {
+          "type": "select",
+          "id": "column_alignment",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            }
+          ],
+          "default": "left",
+          "label": "Left"
+        },
+        {
+          "type": "select",
+          "id": "background_style",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "primary",
+              "label": "Show as column background"
+            }
+          ],
+          "default": "primary",
+          "label": "Show as column background"
+        },
+        {
+          "type": "checkbox",
+          "id": "slide",
+          "label": "Enable Slider",
+          "default": true
+        },
+        {
+          "type": "select",
+          "id": "color_scheme",
+          "options": [
+            {
+              "value": "accent-1",
+              "label": "t:sections.all.colors.accent_1.label"
+            },
+            {
+              "value": "accent-2",
+              "label": "t:sections.all.colors.accent_2.label"
+            },
+            {
+              "value": "background-1",
+              "label": "t:sections.all.colors.background_1.label"
+            },
+            {
+              "value": "background-2",
+              "label": "t:sections.all.colors.background_2.label"
+            },
+            {
+              "value": "inverse",
+              "label": "t:sections.all.colors.inverse.label"
+            }
+          ],
+          "default": "background-1",
+          "label": "t:sections.all.colors.label"
+        }
+	],
+    "blocks": [
+      {
+        "type": "block",
+        "name": "Select Column",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Select Image"
+          },
+		  {
+            "type": "collection",
+            "id": "select_collection",
+            "label": "Select Collection"
+		  },
+          {
+            "type": "text",
+            "id": "title",
+            "default": "category",
+            "label": "Category Name"
+          },
+          {
+            "type": "text",
+            "id": "link_label",
+            "label": "Button Content"
+          },
+          {
+            "type": "url",
+            "id": "link",
+            "label": "Link"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Category Chain Slider",
+        "blocks": [
+          {
+            "type": "block"
+          },
+          {
+            "type": "block"
+          },
+          {
+            "type": "block"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}
+
+
+{% javascript %}
+
+	$(document).ready(function(){
+    $('.tvcategorychainslider-list-slider').owlCarousel({
+      loop: true,
+      dots: false,
+      nav: false,
+      autoplay:false,
+      autoplayTimeout:1000,
+      autoplayHoverPause:true,
+      responsive: {
+        0: { items: 1 },
+        320: { items: 1, slideBy: 1 },
+        400: { items: 2, slideBy: 1 },
+        575: { items: 3, slideBy: 1 },
+        768: { items: 3, slideBy: 1 },
+        992: { items: 3, slideBy: 1 },
+        1200: { items: 4, slideBy: 1 },
+        1600: { items: 4, slideBy: 1 },
+        1800: { items: 4, slideBy: 1 }
+      },
+    });
+    $('.tvcategorychainslider-slider-prev').click(function(e) {
+      e.preventDefault();
+      $('.tvcategorychainslider .owl-nav .owl-prev').trigger('click');
+    });
+
+    $('.tvcategorychainslider-slider-next').click(function(e) {
+      e.preventDefault();
+      $('.tvcategorychainslider .owl-nav .owl-next').trigger('click');
+    });
+  });
+
+{% endjavascript %}

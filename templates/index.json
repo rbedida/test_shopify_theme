@@ -1,0 +1,701 @@
+{
+  "sections": {
+    "16600380971bf55654": {
+      "type": "slideshow",
+      "blocks": {
+        "16600380977fd0bd5b-0": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Slider-1_2145e037-8b8b-4b46-83a5-edf95e605277.jpg",
+            "subheading": "Tell your brand's story through images",
+            "heading": "Image slide",
+            "heading_size": "medium",
+            "slider_des": "Gardening Makes My House More Beautiful",
+            "button_label": "Button label",
+            "tvslider_caption_status": false,
+            "link": "",
+            "button_style_secondary": false,
+            "box_align": "middle-center",
+            "show_text_box": true,
+            "text_alignment": "center",
+            "image_overlay_opacity": 0,
+            "color_scheme": "background-1",
+            "text_alignment_mobile": "center"
+          }
+        },
+        "16600380977fd0bd5b-1": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Slider-2.jpg",
+            "subheading": "Tell your brand's story through images",
+            "heading": "Image slide",
+            "heading_size": "medium",
+            "slider_des": "Gardening Makes My House More Beautiful",
+            "button_label": "Button label",
+            "tvslider_caption_status": false,
+            "link": "",
+            "button_style_secondary": false,
+            "box_align": "middle-center",
+            "show_text_box": true,
+            "text_alignment": "center",
+            "image_overlay_opacity": 0,
+            "color_scheme": "background-1",
+            "text_alignment_mobile": "center"
+          }
+        }
+      },
+      "block_order": [
+        "16600380977fd0bd5b-0",
+        "16600380977fd0bd5b-1"
+      ],
+      "settings": {
+        "layout": "full_bleed",
+        "slide_height": "adapt_image",
+        "show_slider_banner": false,
+        "tv_banner_slider_caption_status": true,
+        "slide-subheading": "Slider subheading",
+        "slide-heading": "Slider heading",
+        "slide-des": "Slider Description",
+        "slide-subheading2": "Slider subheading",
+        "slide-heading2": "Slider heading",
+        "slide-des2": "Slider Description",
+        "hide_nav": false,
+        "auto_rotate": false,
+        "auto_loop": false,
+        "auto_hoverstop": false,
+        "change_slides_speed": 3000,
+        "show_text_below": true,
+        "accessibility_info": "Slideshow about our brand",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "margin_top": 0,
+        "margin_bottom": 50
+      }
+    },
+    "166003018230572aad": {
+      "type": "tvmultibanner",
+      "blocks": {
+        "166003018206f19e0a-0": {
+          "type": "banner",
+          "settings": {
+            "image_width_xl": "col-xl-4",
+            "image_width_lg": "col-lg-4",
+            "image_width_md": "col-md-4",
+            "image_width_sm": "col-sm-6",
+            "image_width_xs": "col-xs-12",
+            "tvmultibanner_image_status": true,
+            "tvmultibanner_image": "shopify:\/\/shop_images\/three_banner_one.jpg",
+            "tvmultibanner_caption_status": false,
+            "tvmultibanner_caption_title": "Banner Heading",
+            "tvmultibanner_caption_dec": "Banner Heading",
+            "tvmultibanner_caption_button": "Banner Heading",
+            "box_align": "middle-center",
+            "tvmultibanner_link": ""
+          }
+        },
+        "166003018206f19e0a-1": {
+          "type": "banner",
+          "settings": {
+            "image_width_xl": "col-xl-4",
+            "image_width_lg": "col-lg-4",
+            "image_width_md": "col-md-4",
+            "image_width_sm": "col-sm-6",
+            "image_width_xs": "col-xs-12",
+            "tvmultibanner_image_status": true,
+            "tvmultibanner_image": "shopify:\/\/shop_images\/three_banner_two_06c9ae9f-4d03-4bb3-93e1-e02a8ca43993.jpg",
+            "tvmultibanner_caption_status": false,
+            "tvmultibanner_caption_title": "Banner Heading",
+            "tvmultibanner_caption_dec": "Banner Heading",
+            "tvmultibanner_caption_button": "Banner Heading",
+            "box_align": "middle-center",
+            "tvmultibanner_link": ""
+          }
+        },
+        "166003018206f19e0a-2": {
+          "type": "banner",
+          "settings": {
+            "image_width_xl": "col-xl-4",
+            "image_width_lg": "col-lg-4",
+            "image_width_md": "col-md-4",
+            "image_width_sm": "col-sm-6",
+            "image_width_xs": "col-xs-12",
+            "tvmultibanner_image_status": true,
+            "tvmultibanner_image": "shopify:\/\/shop_images\/three_banner_three.jpg",
+            "tvmultibanner_caption_status": false,
+            "tvmultibanner_caption_title": "Banner Heading",
+            "tvmultibanner_caption_dec": "Banner Heading",
+            "tvmultibanner_caption_button": "Banner Heading",
+            "box_align": "middle-center",
+            "tvmultibanner_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "166003018206f19e0a-0",
+        "166003018206f19e0a-1",
+        "166003018206f19e0a-2"
+      ],
+      "settings": {
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "margin_top": 0,
+        "margin_bottom": 50
+      }
+    },
+    "tvcategoryslider": {
+      "type": "tvcategoryslider",
+      "blocks": {
+        "column-0": {
+          "type": "column",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/category_image_1.jpg",
+            "select_collection": "best-seller-collection",
+            "title": "Fresh Fruits",
+            "link_label": "",
+            "link": "shopify:\/\/collections\/best-seller-collection"
+          }
+        },
+        "column-1": {
+          "type": "column",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/category_image_2.jpg",
+            "select_collection": "featured-collection",
+            "title": "Daily Vegetable",
+            "link_label": "",
+            "link": "shopify:\/\/collections\/featured-collection"
+          }
+        },
+        "column-2": {
+          "type": "column",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/category_image_3.jpg",
+            "select_collection": "latest-collection",
+            "title": "Chcolate & Snack",
+            "link_label": "",
+            "link": "shopify:\/\/collections\/latest-collection"
+          }
+        },
+        "column-3": {
+          "type": "column",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/category_image_4.jpg",
+            "select_collection": "special-collection",
+            "title": "Juice & Drinks",
+            "link_label": "",
+            "link": "shopify:\/\/collections\/special-collection"
+          }
+        },
+        "2b3c71ec-c079-4c8a-9ab2-217420fc5e84": {
+          "type": "column",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/category_image_5.jpg",
+            "select_collection": "fruit-collection",
+            "title": "Oil & Ghee",
+            "link_label": "",
+            "link": "shopify:\/\/collections\/all-collection"
+          }
+        },
+        "be20f43a-b317-4413-ab4b-249bb62d7b11": {
+          "type": "column",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/category_image_7.jpg",
+            "select_collection": "parts-collection",
+            "title": "Dairy Products",
+            "link_label": "",
+            "link": "shopify:\/\/collections\/parts-collection"
+          }
+        },
+        "c2c40907-6c02-4aea-a484-99fc551b353b": {
+          "type": "column",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/category_image_8.jpg",
+            "select_collection": "tools-collection",
+            "title": "Spices Products",
+            "link_label": "",
+            "link": "shopify:\/\/collections\/tools-collection"
+          }
+        },
+        "3e05edd0-9415-452c-a33b-08b69ab41f1c": {
+          "type": "column",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/category_image_6.jpg",
+            "select_collection": "latest-collection",
+            "title": "Coffee Powder",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column-0",
+        "column-1",
+        "column-2",
+        "column-3",
+        "2b3c71ec-c079-4c8a-9ab2-217420fc5e84",
+        "be20f43a-b317-4413-ab4b-249bb62d7b11",
+        "c2c40907-6c02-4aea-a484-99fc551b353b",
+        "3e05edd0-9415-452c-a33b-08b69ab41f1c"
+      ],
+      "settings": {
+        "main_title": "Top Categories",
+        "title_status": true,
+        "subtitle": "Our Category",
+        "subtitle_status": false,
+        "title_des": "Our Popular Wine In One Frame",
+        "title_des_status": false,
+        "image_width_xl": "col-xl-3",
+        "image_width_lg": "col-lg-4",
+        "image_width_md": "col-md-4",
+        "image_width_sm": "col-sm-4",
+        "image_width_xs": "col-xs-6",
+        "column_alignment": "center",
+        "background_style": "primary",
+        "button_label": "",
+        "button_link": "",
+        "slide": false,
+        "slide_nav": false,
+        "swipe_on_mobile": false,
+        "color_scheme": "background-1",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "margin_top": 0,
+        "margin_bottom": 50
+      }
+    },
+    "tvtabproduct": {
+      "type": "tvtabproduct",
+      "settings": {
+        "title": "We Love Trend",
+        "title_status": true,
+        "subtitle": "GET YOURS",
+        "subtitle_status": false,
+        "title_des": "Latest Wine Trends",
+        "title_des_status": false,
+        "slide_nav": true,
+        "show_vendor": true,
+        "show_variant": false,
+        "margin_top": 0,
+        "margin_bottom": 50,
+        "featureproduct_status": true,
+        "featureproduct_tab_title": "Featured",
+        "featureproduct_collection": "featured-collection",
+        "featureproduct_limit": "12",
+        "newproduct_status": true,
+        "newproduct_tab_title": "Latest",
+        "newproduct_collection": "latest-collection",
+        "newproduct_limit": "12",
+        "bestproduct_status": true,
+        "bestproduct_title": "Best Seller",
+        "bestproduct_collection": "best-seller-collection",
+        "bestproduct_limit": "12",
+        "specialproduct_status": false,
+        "specialproduct_title": "Special Products",
+        "specialproduct_collection": "special-collection",
+        "specialproduct_limit": "12"
+      }
+    },
+    "16535696005bf9438b": {
+      "type": "featured-collection",
+      "settings": {
+        "main_title": "Featured Products",
+        "title_status": true,
+        "subtitle": "Our Best Seller",
+        "subtitle_status": false,
+        "title_des": "Our Product",
+        "title_des_status": false,
+        "collection": "best-seller-collection",
+        "products_to_show": 5,
+        "color_scheme": "background-1",
+        "show_view_all": true,
+        "swipe_on_mobile": false,
+        "image_ratio": "adapt",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": false,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "margin_top": 0,
+        "margin_bottom": 50
+      }
+    },
+    "1658981731ac79e7de": {
+      "type": "tvtwoofferbanner",
+      "blocks": {
+        "16589817318fdaf5d0-0": {
+          "type": "banner",
+          "settings": {
+            "image_width_xl": "col-xl-6",
+            "image_width_lg": "col-lg-6",
+            "image_width_md": "col-md-6",
+            "image_width_sm": "col-sm-6",
+            "image_width_xs": "col-xs-12",
+            "tvtwoofferbanner_image_status": true,
+            "tvtwoofferbanner_image": "shopify:\/\/shop_images\/two_banner_one.jpg",
+            "tvtwoofferbanner_caption_status": false,
+            "tvtwoofferbanner_caption_title": "HAND TOOLS",
+            "tvtwoofferbanner_caption_dec": "50% Off",
+            "tvtwoofferbanner_caption_button": "50% Off",
+            "box_align": "middle-right",
+            "tvtwoofferbanner_link": ""
+          }
+        },
+        "16589817318fdaf5d0-1": {
+          "type": "banner",
+          "settings": {
+            "image_width_xl": "col-xl-6",
+            "image_width_lg": "col-lg-6",
+            "image_width_md": "col-md-6",
+            "image_width_sm": "col-sm-6",
+            "image_width_xs": "col-xs-12",
+            "tvtwoofferbanner_image_status": true,
+            "tvtwoofferbanner_image": "shopify:\/\/shop_images\/two_banner_two.jpg",
+            "tvtwoofferbanner_caption_status": false,
+            "tvtwoofferbanner_caption_title": "CHAINSAW",
+            "tvtwoofferbanner_caption_dec": "car engine oil",
+            "tvtwoofferbanner_caption_button": "BIG SAVE",
+            "box_align": "middle-right",
+            "tvtwoofferbanner_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "16589817318fdaf5d0-0",
+        "16589817318fdaf5d0-1"
+      ],
+      "settings": {
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "margin_top": 0,
+        "margin_bottom": 50
+      }
+    },
+    "16461238537167b949": {
+      "type": "featured-product",
+      "blocks": {
+        "16461238536a3dfef8-1": {
+          "type": "title",
+          "settings": {}
+        },
+        "16461238536a3dfef8-3": {
+          "type": "price",
+          "settings": {}
+        },
+        "1bc60521-cde9-45ef-8410-8387053bdf13": {
+          "type": "description",
+          "settings": {}
+        },
+        "c4473ac4-a6a6-4131-85dd-0dcce1ff9e3a": {
+          "type": "rating",
+          "settings": {}
+        },
+        "16461238536a3dfef8-4": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button"
+          }
+        },
+        "16461238536a3dfef8-5": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "669afa8e-6fae-4f11-8187-e4b51f1ee00a": {
+          "type": "collapsible_tab",
+          "disabled": true,
+          "settings": {
+            "heading": "Featured Details",
+            "icon": "none",
+            "content": "<p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.<\/p>",
+            "page": ""
+          }
+        },
+        "3ac41427-c5d0-4593-be4f-fa9c41367063": {
+          "type": "collapsible_tab",
+          "disabled": true,
+          "settings": {
+            "heading": "Shipping Information",
+            "icon": "none",
+            "content": "<p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.<\/p>",
+            "page": ""
+          }
+        },
+        "16461238536a3dfef8-6": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true
+          }
+        }
+      },
+      "block_order": [
+        "16461238536a3dfef8-1",
+        "16461238536a3dfef8-3",
+        "1bc60521-cde9-45ef-8410-8387053bdf13",
+        "c4473ac4-a6a6-4131-85dd-0dcce1ff9e3a",
+        "16461238536a3dfef8-4",
+        "16461238536a3dfef8-5",
+        "669afa8e-6fae-4f11-8187-e4b51f1ee00a",
+        "3ac41427-c5d0-4593-be4f-fa9c41367063",
+        "16461238536a3dfef8-6"
+      ],
+      "settings": {
+        "main_title": "Special Trend Products",
+        "title_status": true,
+        "subtitle": "Our Product",
+        "subtitle_status": false,
+        "product": "grilled-peppers",
+        "color_scheme": "background-1",
+        "secondary_background": false,
+        "hide_variants": true,
+        "enable_video_looping": false,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "margin_top": 0,
+        "margin_bottom": 50
+      }
+    },
+    "16589827005b92c26b": {
+      "type": "tvofferbanner",
+      "settings": {
+        "tvofferbanner_image_status": true,
+        "tvofferbanner_image": "shopify:\/\/shop_images\/single_banner.jpg",
+        "tvofferbanner_caption_status": false,
+        "full_width": false,
+        "tvofferbanner_caption_title": "Black & Decker",
+        "tvofferbanner_caption_subtitle": "Buy 1 Get 1 Offer",
+        "tvofferbanner_caption_dec": "All Major Brand Available....!",
+        "tvofferbanner_caption_button": "Shop Now",
+        "box_align": "middle-left",
+        "text_alignment": "center",
+        "tvofferbanner_link": "",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "margin_top": 0,
+        "margin_bottom": 50
+      }
+    },
+    "1651486975d9b8f5db": {
+      "type": "video",
+      "settings": {
+        "main_title": "AUTO PARTS AND ACCESSORIES",
+        "title_status": true,
+        "subtitle": "Shop the very best",
+        "subtitle_status": false,
+        "title_des": "Watch Latest Gadget Collection",
+        "title_des_status": false,
+        "cover_image": "shopify:\/\/shop_images\/video.jpg",
+        "parallex_status": false,
+        "video_url": "https:\/\/www.youtube.com\/embed\/_9VUPq3SxOc",
+        "description": "",
+        "full_width": true,
+        "color_scheme": "background-1",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "margin_top": 0,
+        "margin_bottom": 50
+      }
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "main_title": "Latest Products",
+        "title_status": true,
+        "subtitle": "Our Featured Products",
+        "subtitle_status": false,
+        "title_des": "Everyone Loves Wine",
+        "title_des_status": false,
+        "collection": "featured-collection",
+        "products_to_show": 5,
+        "color_scheme": "background-1",
+        "show_view_all": true,
+        "swipe_on_mobile": false,
+        "image_ratio": "adapt",
+        "show_secondary_image": true,
+        "show_vendor": true,
+        "show_rating": true,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "margin_top": 0,
+        "margin_bottom": 50
+      }
+    },
+    "165356967945c46c87": {
+      "type": "featured-collection",
+      "settings": {
+        "main_title": "Best Seller Products",
+        "title_status": true,
+        "subtitle": "Our New Products",
+        "subtitle_status": false,
+        "title_des": "Our Product",
+        "title_des_status": false,
+        "collection": "latest-collection",
+        "products_to_show": 5,
+        "color_scheme": "background-1",
+        "show_view_all": true,
+        "swipe_on_mobile": false,
+        "image_ratio": "adapt",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": false,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "margin_top": 0,
+        "margin_bottom": 50
+      }
+    },
+    "1645246358538b99a2": {
+      "type": "tvtestimonial",
+      "disabled": true,
+      "blocks": {
+        "1645246358ce17bf57-0": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/testimonial-1.jpg",
+            "title": "DARREL AUSTIN",
+            "deg": "ThemeVolty",
+            "text": "<p>When potential customers are researching you online, they're getting to know you by way of the content of your website. Understandably, many of them might be skeptical or hesitant to trust you right away.<\/p>",
+            "link_label": "",
+            "link": "shopify:\/\/blogs\/news"
+          }
+        },
+        "1645246358ce17bf57-1": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/testimonial-3.jpg",
+            "title": "DARREL AUSTIN",
+            "deg": "ThemeVolty",
+            "text": "<p>But effective testimonials go beyond a simple quote that proclaims your greatness. They need to resonate with your targeted audience, and the people who could also potentially benefit from the work you do in the future. <\/p>",
+            "link_label": "",
+            "link": "shopify:\/\/blogs\/news"
+          }
+        },
+        "80dbcb42-2cac-43ea-8864-76ddecb51d67": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/testimonial-2.jpg",
+            "title": "Testimonial",
+            "deg": "- Ceo & Founder",
+            "text": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.<\/p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "1645246358ce17bf57-0",
+        "1645246358ce17bf57-1",
+        "80dbcb42-2cac-43ea-8864-76ddecb51d67"
+      ],
+      "settings": {
+        "main_title": "Loved By Customer",
+        "title_status": false,
+        "subtitle": "OUR TESTIMONIAL",
+        "subtitle_status": false,
+        "title_des": "What Client Says",
+        "title_des_status": false,
+        "show_slider": true,
+        "slide_nav": false,
+        "parallex_status": true,
+        "image_width_xl": "col-xl-4",
+        "image_width_lg": "col-lg-4",
+        "image_width_md": "col-md-4",
+        "image_width_sm": "col-sm-12",
+        "image_width_xs": "col-xs-12",
+        "column_alignment": "left",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "swipe_on_mobile": false,
+        "color_scheme": "background-1",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "margin_top": 0,
+        "margin_bottom": 50
+      }
+    },
+    "1645260289692e76ce": {
+      "type": "featured-blog",
+      "disabled": true,
+      "settings": {
+        "main_title": "READ LATEST NEWS",
+        "title_status": true,
+        "subtitle": "OUR LATEST NEWS",
+        "subtitle_status": false,
+        "title_des": "Our News & Article",
+        "title_des_status": false,
+        "blog": "news",
+        "post_limit": 4,
+        "color_scheme": "background-1",
+        "show_image": true,
+        "show_date": true,
+        "show_author": true,
+        "show_des": true,
+        "show_view_all": true,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "margin_top": 0,
+        "margin_bottom": 50
+      }
+    },
+    "1655722954d1a703a8": {
+      "type": "rich-text",
+      "blocks": {
+        "165572295446fe77f9-0": {
+          "type": "heading",
+          "settings": {
+            "heading": "TOOLZA PARTS STORE",
+            "text_style": "caption-with-letter-spacing",
+            "heading_size": "h1"
+          }
+        },
+        "165572295446fe77f9-1": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Lorem ipsum dolor sit amet conse ctetu<\/strong><\/p>"
+          }
+        },
+        "165572295446fe77f9-2": {
+          "type": "textarea",
+          "settings": {
+            "text": "<p>Sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.<\/p>"
+          }
+        },
+        "165572295446fe77f9-3": {
+          "type": "button",
+          "settings": {
+            "button_label": "Button label",
+            "button_link": "",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "165572295446fe77f9-0",
+        "165572295446fe77f9-1",
+        "165572295446fe77f9-2",
+        "165572295446fe77f9-3"
+      ],
+      "settings": {
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "margin_top": 0,
+        "margin_bottom": 50
+      }
+    }
+  },
+  "order": [
+    "16600380971bf55654",
+    "166003018230572aad",
+    "tvcategoryslider",
+    "tvtabproduct",
+    "16535696005bf9438b",
+    "1658981731ac79e7de",
+    "16461238537167b949",
+    "16589827005b92c26b",
+    "1651486975d9b8f5db",
+    "featured_collection",
+    "165356967945c46c87",
+    "1645246358538b99a2",
+    "1645260289692e76ce",
+    "1655722954d1a703a8"
+  ]
+}

@@ -1,0 +1,44 @@
+{% if settings.count_down_enable %}
+	{% for dealPro in dealTime %}
+		{% capture currentProducID %}{{ product.id }}@{% endcapture %}
+		{% if dealPro contains currentProducID %}
+			{% assign dealProTime = dealPro | replace: currentProducID,'' | replace: '_',' ' %}
+			<div class="tvproduct-timer" data-end-time="{{ dealProTime }}">
+				<div class="tvtimer-wrapper">
+					<div class="tvproduct-timer-wrapper">
+						<div class="tvproduct-timer-box tvproduct-time-days">
+							<div class="days"></div>
+							<div class="tvproduct-timer-line"></div>
+							<div class="tvtimer-name">Day</div>
+						</div>
+					</div>
+                  	<span class="tvtimer-dot">:</span>
+                  	<div class="tvproduct-timer-wrapper">
+						<div class="tvproduct-timer-box tvproduct-time-hours">
+							<div class="hours"></div>
+							<div class="tvproduct-timer-line"></div>
+							<div class="tvtimer-name">Hours</div>
+						</div>
+					</div>
+                  	<span class="tvtimer-dot">:</span>
+                  	<div class="tvproduct-timer-wrapper">
+						<div class="tvproduct-timer-box tvproduct-time-minutes">
+							<div class="minutes"></div>
+							<div class="tvproduct-timer-line"></div>
+							<div class="tvtimer-name">Minutes</div>
+						</div>
+					</div>
+                  	<span class="tvtimer-dot">:</span>
+                  	<div class="tvproduct-timer-wrapper">
+						<div class="tvproduct-timer-box tvproduct-time-seconds">
+							<div class="seconds"></div>
+							<div class="tvproduct-timer-line"></div>
+							<div class="tvtimer-name">Second</div>
+						</div>
+					</div>
+					<div class="tvproduct-timer-complated"></div>
+				</div>
+			</div>
+		{% endif %}
+	{% endfor %}
+{% endif %}

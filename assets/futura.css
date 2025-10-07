@@ -1,0 +1,9 @@
+
+@font-face {font-family: "Futura Hv BT";
+    src: url("af089c51d74ffa3c6a675fd6024b302b.eot"); /* IE9*/
+    src: url("af089c51d74ffa3c6a675fd6024b302b.eot?#iefix") format("embedded-opentype"), /* IE6-IE8 */
+    url("af089c51d74ffa3c6a675fd6024b302b.woff2") format("woff2"), /* chrome firefox */
+    url("af089c51d74ffa3c6a675fd6024b302b.woff") format("woff"), /* chrome firefox */
+    url("af089c51d74ffa3c6a675fd6024b302b.ttf") format("truetype"); /* chrome firefox opera Safari, Android, iOS 4.2+*/
+    /* url("af089c51d74ffa3c6a675fd6024b302b.svg#Futura Hv BT") format("svg"); */
+}

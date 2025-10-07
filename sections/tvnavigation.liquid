@@ -1,0 +1,337 @@
+{% if section.settings.display_megamenu %}
+	{% include 'tvsite-nav-2' %}
+{% endif %}
+  
+{% schema %}
+  {
+    "name": {
+      "en": "Navigation",
+      "ar": "التنقل"
+    },
+	"max_blocks": 10,
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "display_megamenu",
+        "label": {
+          "en": "Display Mega Menu?",
+          "ar": "عرض القائمة الضخمة؟"
+        },
+        "default": true
+      }
+    ],
+    "blocks": [
+  	    {
+  	  	  "type": "style_1",
+        	"name": "",
+          "name": {
+            "en": "Style 1",
+            "ar": "نمط 1"
+          },
+        	"settings": [
+    		  {
+                "type": "text",
+                "id": "title",
+                "label": {
+                  "en": "Menu - Style 1",
+                  "ar": "القائمة - النمط 1"
+                },
+                "default": "Menu - Style 1"
+              },
+    		  {
+                "type": "text",
+                "id": "megamenu_items_1",
+                "label": {
+                  "en": "Mega Menu Items for Style 1",
+                  "ar": "عناصر القائمة الضخمة للأسلوب 1"
+                },
+                "default": "Catalog"
+              },
+    		  {
+                "type": "link_list",
+                "id": "main_linklist_1",
+                "label": {
+                  "en": "Collection",
+                  "ar": "مجموعة"
+                }
+              },
+    		  {
+                "type": "image_picker",
+                "id": "banner_first_style_1",
+                "label": {
+                  "en": "Upload a new image",
+                  "ar": "تحميل صورة جديدة"
+                },
+                "info": "224px x 337px recommended"
+              },
+              {
+                "type": "url",
+                "id": "link_banner_first_style_1",
+                "label": {
+                	"en": "Banner link",
+                	"ar": "راية الرابط"
+                }
+              }
+  		    ]
+        },
+  	    {
+  	  	  "type": "style_2",
+          "name": {
+            "en": "Navigation",
+            "ar": "التنقل"
+          },
+        	"settings": [
+        		  {
+                "type": "text",
+                "id": "title",
+                "label": {
+                  "en": "Menu - Style 2",
+                  "ar": "القائمة - النمط 2"
+                },
+                "default": "Menu - Style 2"
+              },
+        		  {
+                "type": "text",
+                "id": "megamenu_items_2",
+                "label": {
+                  "en": "Mega Menu Items for Style 2",
+                  "ar": "عناصر القائمة الضخمة للأسلوب 2"
+                },
+                "default": "Catalog"
+              },
+        		  {
+                "type": "link_list",
+                "id": "main_linklist_2",
+                "label": {
+                  "en": "Collection",
+                  "ar": "مجموعة"
+                }
+              },
+        		  {
+                "type": "image_picker",
+                "id": "banner_second_style_2",
+                "label": {
+                  "en": "Upload a new image",
+                  "ar": "تحميل صورة جديدة"
+                },
+                "info": "224px x 165px recommended"
+              },
+        		  {
+          			"type": "url",
+          			"id": "link_banner_second_style_2",
+                "label": {
+                  "en": "Link image 1",
+                  "ar": "رابط الصورة 1"
+                }
+        		  },
+  		        {
+                "type": "image_picker",
+                "id": "banner_third_style_2",
+                "label": {
+                  "en": "Upload a new image",
+                  "ar": "تحميل صورة جديدة"
+                },
+                "info": "224px x 165px recommended"
+              },
+  		        {
+          			"type": "url",
+          			"id": "link_banner_third_style_2",
+                "label": {
+                  "en": "Link image 2",
+                  "ar": "رابط الصورة 2"
+                }
+  		        },
+  		        {
+                "type": "image_picker",
+                "id": "banner_first_style_2",
+                "label": {
+                  "en": "Upload a new image",
+                  "ar": "تحميل صورة جديدة"
+                },
+                "info": "224px x 337px recommended"
+              },
+  		        {
+          			"type": "url",
+          			"id": "link_banner_first_style_2",
+                "label": {
+                  "en": "Link image 3",
+                  "ar": "رابط الصورة 3"
+                }
+  		        }
+  		      ]
+        },
+  	    {
+  	  	  "type": "style_3",
+          "name": {
+            "en": "Style 3",
+            "ar": "نمط 3"
+          },
+        	"settings": [
+  		      {
+              "type": "text",
+              "id": "title",
+              "label": {
+                "en": "Menu - Style 3",
+                "ar": "القائمة - النمط 3"
+              },
+              "default": "Menu - Style 3"
+            },
+  		      {
+              "type": "text",
+              "id": "megamenu_items_3",
+              "label": {
+                "en": "Mega Menu Items for Style 3",
+                "ar": "عناصر القائمة الضخمة للأسلوب 3"
+              },
+              "default": "Catalog"
+            },
+  		      {
+              "type": "link_list",
+              "id": "main_linklist_3",
+              "label": {
+                "en": "Collection",
+                "ar": "مجموعة"
+              }
+            },
+  		      {
+              "type": "text",
+              "id": "title_featured_product_3",
+              "label": {
+                "en": "Title Product",
+                "ar": "عنوان المنتج"
+              }
+            },
+  		      {
+              "type": "product",
+              "id": "featured_product_3",
+              "label": {
+                "en": "Product",
+                "ar": "المنتج"
+              }
+            },
+  		      {
+              "type": "image_picker",
+              "id": "banner_first_style_3",
+              "label": {
+                "en": "Upload a new image",
+                "ar": "تحميل صورة جديدة"
+              },
+              "info": "224px x 337px recommended"
+            },
+  		      {
+        			"type": "url",
+        			"id": "link_banner_first_style_3",
+              "label": {
+                "en": "Link image",
+                "ar": "رابط الصورة"
+              }
+  		      }
+  		    ]
+        },
+  	    {
+  	  	  "type": "style_4",
+          "name": {
+            "en": "Style 4",
+            "ar": "نمط 4"
+          },
+        	"settings": [
+  		      {
+              "type": "text",
+              "id": "title",
+              "label": {
+                "en": "Menu - Style 4",
+                "ar": "القائمة - النمط 4"
+              },
+              "default": "Menu - Style 4"
+            },
+  		      {
+              "type": "text",
+              "id": "megamenu_items_4",
+              "label": {
+                "en": "Mega Menu Items for Style 4",
+                "ar": "عناصر القائمة الضخمة للأسلوب 4"
+              },
+              "default": "Catalog"
+            },
+  		      {
+              "type": "link_list",
+              "id": "main_linklist_4",
+              "label": {
+                "en": "Collection",
+                "ar": "مجموعة"
+              }
+            }
+  		    ]
+        },
+  	    {
+  	  	  "type": "style_5",
+          "name": {
+            "en": "Style 5",
+            "ar": "نمط 5"
+          },
+        	"settings": [
+  		      {
+              "type": "text",
+              "id": "title",
+              "label": {
+                "en": "Menu - Style 5",
+                "ar": "القائمة - النمط 5"
+              },
+              "default": "Menu - Style 5"
+            },
+  		      {
+              "type": "text",
+              "id": "megamenu_items_5",
+              "label": {
+                "en": "Mega Menu Items for Style 5",
+                "ar": "عناصر القائمة الضخمة للأسلوب 5"
+              },
+              "default": "Catalog"
+            },
+  		      {
+              "type": "link_list",
+              "id": "main_linklist_5",
+              "label": {
+                "en": "Collection",
+                "ar": "مجموعة"
+              }
+            },
+  		      {
+              "type": "image_picker",
+              "id": "banner_first_style_5",
+              "label": {
+                "en": "Upload a new image",
+                "ar": "تحميل صورة جديدة"
+              },
+              "info": "610px x 350px recommended"
+            },
+  		      {
+        			"type": "url",
+        			"id": "link_banner_first_style_5",
+              "label": {
+                "en": "Link image 1",
+                "ar": "رابط الصورة 1"
+              }
+  		      },
+  		      {
+              "type": "image_picker",
+              "id": "banner_second_style_5",
+              "label": {
+                "en": "Upload a new image",
+                "ar": "تحميل صورة جديدة"
+              },
+              "info": "610px x 350px recommended"
+            },
+      		  {
+        			"type": "url",
+        			"id": "link_banner_second_style_5",
+              "label": {
+                "en": "Link image 2",
+                "ar": "رابط الصورة 2"
+              }
+      		  }
+  		    ]
+        }
+	  ]
+  }
+{% endschema %}

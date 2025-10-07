@@ -1,0 +1,86 @@
+.rich-text {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+  z-index: 1;
+  padding: 46px 0;
+}
+
+.rich-text.rich-text--full-width {
+  max-width: initial;
+  width: 100%;
+  border: 1px solid rgba(0,0,0,.07);;
+}
+
+.rich-text__blocks {
+  margin: auto;
+  /* 2.5rem margin on left & right */
+  width: calc(100% - 5rem / var(--font-body-scale));
+  /* border: 1px solid #eee; */
+  border-radius: 5px;
+}
+
+.rich-text__blocks * {
+  overflow-wrap: break-word;
+}
+
+.rich-text--full-width .rich-text__blocks {
+  /* 4rem (1.5rem + 2.5rem) margin on left & right */
+  width: calc(100% - 8rem / var(--font-body-scale));
+}
+
+@media screen and (min-width: 750px) {
+  .rich-text__blocks {
+    max-width: 50rem;
+  }
+
+  .rich-text--full-width .rich-text__blocks {
+    /* 7.5rem (5rem + 2.5rem) margin on left & right */
+    width: calc(100% - 15rem);
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .rich-text__blocks {
+    max-width: 78rem;
+  }
+}
+
+/* Blocks */
+
+.rich-text__blocks > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.rich-text__blocks > * + * {
+  margin-bottom: 0;
+}
+
+.rich-text__blocks > * + a {
+  margin-bottom: 0;
+}
+
+.rich-text__blocks h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #222;
+  line-height: 24px;
+  margin-bottom: 15px;
+  letter-spacing: 0.5px;
+}
+
+.rich-text__textarea p {
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  color: #222;
+  margin: 0;
+}
+
+.rich-text__text p {
+  font-size: 15px;
+  color: #222;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-bottom: 15px;
+}

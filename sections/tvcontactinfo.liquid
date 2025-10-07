@@ -1,0 +1,357 @@
+<link rel="stylesheet" href="{{ 'tvcontactinfo.css' | asset_url }}" media="print" onload="this.media='all'">
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+
+  .section-{{ section.id }}-margin {
+    margin-top: {{ section.settings.margin_top }}px;
+    margin-bottom: {{ section.settings.margin_bottom }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="tvcontactinfo-wrapper container-fluid section-{{ section.id }}-padding section-{{ section.id }}-margin">
+  <div class="tvcontactinfo{% unless section.settings.full_width %} container{% endunless %}">
+    <div class="tvbanner-wrapper{% if section.settings.text_alignment == 'center' %} center{% endif %}{% if section.settings.text_alignment == 'right' %} right{% endif %}">
+      {% if section.settings.subtitle_status or section.settings.title_status == true %}
+      <div class="tvcontactinfo-main-title-wrapper">										
+        <div class="tvcmsmain-title-wrapper">
+          <div class="tvcms-main-title">							
+            <div class="tvmain-title">
+              {% if section.settings.subtitle_status %}
+                <div class="tvsub-title">{{ section.settings.subtitle }}</div>
+              {% endif %}
+              {% if section.settings.title_status %}
+                <h2>{{ section.settings.main_title }}</h2>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+        {% if section.settings.tvcontactinfo_image_status == true %}
+          {% if  section.settings.tvcontactinfo_image != blank %}
+            <img src="{{ section.settings.tvcontactinfo_image | img_url: 'master' }}" title="{{ section.settings.tvcontactinfo_caption }}" alt="Offer Banner" loading="lazy" />
+          {% else %}
+            <img src="https://via.placeholder.com/1380x400" title="{{ section.settings.tvcontactinfo_caption }}" alt="Offer Banner" loading="lazy" />
+          {% endif %}
+        {% endif %}
+        {% if section.settings.tvcontactinfo_caption_status == true %}
+          <div class="tvcontactinfo-caption tvbanner_caption">
+            {% if section.settings.tvcontactinfo_contact_title_status == true %}
+            <h1>{{ section.settings.tvcontactinfo_contact_title }}</h1>
+            {% endif %}
+            {% if section.settings.tvcontactinfo_address_status == true %}
+            {% render "icon-map" %}
+            <p>{{ section.settings.tvcontactinfo_address }}</p>
+            {% endif %}
+            {% if section.settings.tvcontactinfo_mobile_status == true %}
+            {% render "icon-call" %}
+            <p>{{ section.settings.tvcontactinfo_mobile }}</p>
+            {% endif %}
+            {% if section.settings.tvcontactinfo_email_status == true %}
+            {% render "icon-mail" %}
+            <p>{{ section.settings.tvcontactinfo_email }}</p>
+            {% endif %}
+            {% if section.settings.tvcontactinfo_fax_status == true %}
+            {% render "icon-fax" %}
+            <p>{{ section.settings.tvcontactinfo_fax }}</p>
+            {% endif %}
+            {%- if section.settings.show_social -%}
+              <ul class="footer__list-social list-unstyled list-social" role="list">
+                {%- if settings.social_twitter_link != blank -%}
+                  <li class="list-social__item">
+                    <a href="{{ settings.social_twitter_link }}" class="link list-social__link" >
+                      {%- render 'icon-twitter' -%}
+                      <span class="visually-hidden">{{ 'general.social.links.twitter' | t }}</span>
+                    </a>
+                  </li>
+                {%- endif -%}
+                {%- if settings.social_facebook_link != blank -%}
+                  <li class="list-social__item">
+                    <a href="{{ settings.social_facebook_link }}" class="link list-social__link" >
+                      {%- render 'icon-facebook' -%}
+                      <span class="visually-hidden">{{ 'general.social.links.facebook' | t }}</span>
+                    </a>
+                  </li>
+                {%- endif -%}
+                {%- if settings.social_pinterest_link != blank -%}
+                  <li class="list-social__item">
+                    <a href="{{ settings.social_pinterest_link }}" class="link list-social__link" >
+                      {%- render 'icon-pinterest' -%}
+                      <span class="visually-hidden">{{ 'general.social.links.pinterest' | t }}</span>
+                    </a>
+                  </li>
+                {%- endif -%}
+                {%- if settings.social_instagram_link != blank -%}
+                  <li class="list-social__item">
+                    <a href="{{ settings.social_instagram_link }}" class="link list-social__link" >
+                      {%- render 'icon-instagram' -%}
+                      <span class="visually-hidden">{{ 'general.social.links.instagram' | t }}</span>
+                    </a>
+                  </li>
+                {%- endif -%}
+                {%- if settings.social_tiktok_link != blank -%}
+                  <li class="list-social__item">
+                    <a href="{{ settings.social_tiktok_link }}" class="link list-social__link" >
+                      {%- render 'icon-tiktok' -%}
+                      <span class="visually-hidden">{{ 'general.social.links.tiktok' | t }}</span>
+                    </a>
+                  </li>
+                {%- endif -%}
+                {%- if settings.social_tumblr_link != blank -%}
+                  <li class="list-social__item">
+                    <a href="{{ settings.social_tumblr_link }}" class="link list-social__link" >
+                      {%- render 'icon-tumblr' -%}
+                      <span class="visually-hidden">{{ 'general.social.links.tumblr' | t }}</span>
+                    </a>
+                  </li>
+                {%- endif -%}
+                {%- if settings.social_snapchat_link != blank -%}
+                  <li class="list-social__item">
+                    <a href="{{ settings.social_snapchat_link }}" class="link list-social__link" >
+                      {%- render 'icon-snapchat' -%}
+                      <span class="visually-hidden">{{ 'general.social.links.snapchat' | t }}</span>
+                    </a>
+                  </li>
+                {%- endif -%}
+                {%- if settings.social_youtube_link != blank -%}
+                  <li class="list-social__item">
+                    <a href="{{ settings.social_youtube_link }}" class="link list-social__link" >
+                      {%- render 'icon-youtube' -%}
+                      <span class="visually-hidden">{{ 'general.social.links.youtube' | t }}</span>
+                    </a>
+                  </li>
+                {%- endif -%}
+                {%- if settings.social_vimeo_link != blank -%}
+                  <li class="list-social__item">
+                    <a href="{{ settings.social_vimeo_link }}" class="link list-social__link" >
+                      {%- render 'icon-vimeo' -%}
+                      <span class="visually-hidden">{{ 'general.social.links.vimeo' | t }}</span>
+                    </a>
+                  </li>
+                {%- endif -%}
+              </ul>
+          {%- endif -%}
+          </div>
+        {% endif %}
+    </div>
+  </div>
+</div>    
+{% schema %}
+    {
+      "name" : "Contact Info",
+      "class": "section",
+      "tag": "section",
+      "settings": [
+          {
+            "type":"text",
+            "id":"main_title",
+            "label": {
+                  "en": "Heading",
+                  "ar": "عنوان"
+                },
+            "default":"Trending Items"
+          },
+          {
+            "type":"checkbox",
+            "id":"title_status",
+            "label": {
+                  "en": "Display Heading?",
+                  "ar": "عرض العنوان؟"
+                },
+            "default":true
+          },
+          {
+            "type":"text",
+            "id":"subtitle",
+            "label": {
+                  "en": "Subtitle",
+                  "ar": "عنوان"
+                },
+            "default":"Our Product"
+          },
+          {
+            "type":"checkbox",
+            "id":"subtitle_status",
+            "label": {
+                  "en": "Display Subtitle?",
+                  "ar": "عرض العنوان؟"
+                },
+            "default":true
+          },
+          {
+            "type":"checkbox",
+            "id":"tvcontactinfo_image_status",
+            "label": {
+                "en": "Display Image?",
+                "ar": "هذه الصورة ليست للعرض؟"
+                },
+            "default":true
+          },
+          {
+            "type":"image_picker",
+            "id":"tvcontactinfo_image",
+            "label": {
+                "en": "Image",
+                "ar": "صورة"
+                }
+          },
+          {
+            "type":"checkbox",
+            "id":"tvcontactinfo_caption_status",
+            "label": {
+                "en":"Display Image Caption?",
+                "ar": "عرض صورة توضيحية؟"
+                },
+            "default":true
+          },
+		      {
+            "type": "checkbox",
+            "id": "full_width",
+            "label": "Make Section Full Width",
+            "default": false
+          },
+          {
+            "type": "checkbox",
+            "id": "show_social",
+            "default": false,
+            "label": "Show social media icons"
+          },
+          {
+            "type":"text",
+            "id":"tvcontactinfo_contact_title",
+            "label": "Contact Title",
+            "default": "Contact Infomation"
+          },
+          {
+            "type":"checkbox",
+            "id":"tvcontactinfo_contact_title_status",
+            "label": "Show Contact Title",
+            "default":true
+          },
+          {
+            "type":"text",
+            "id":"tvcontactinfo_address",
+            "label": "Contact Address",
+            "default": "Contact Address"
+          },
+          {
+            "type":"checkbox",
+            "id":"tvcontactinfo_address_status",
+            "label": "Show Address",
+            "default":true
+          },
+          {
+            "type":"text",
+            "id":"tvcontactinfo_mobile",
+            "label": "Contact Mobile",
+            "default": "Contact Mobile"
+          },
+          {
+            "type":"checkbox",
+            "id":"tvcontactinfo_mobile_status",
+            "label": "Show Mobile",
+            "default":true
+          },
+          {
+            "type":"text",
+            "id":"tvcontactinfo_email",
+            "label": "Contact Email",
+            "default": "Contact Email"
+          },
+          {
+            "type":"checkbox",
+            "id":"tvcontactinfo_email_status",
+            "label": "Show Email",
+            "default":true
+          },
+          {
+            "type":"text",
+            "id":"tvcontactinfo_fax",
+            "label": "Contact Fax",
+            "default": "Contact Fax"
+          },
+          {
+            "type":"checkbox",
+            "id":"tvcontactinfo_fax_status",
+            "label": "Show Fax",
+            "default":true
+          },
+  	 	  {
+            "type": "select",
+            "id": "text_alignment",
+            "options": [
+              {
+              "value": "left",
+              "label": "Left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ],
+            "default": "center",
+            "label": "Center"
+          },
+		      {
+            "type": "range",
+            "id": "padding_top",
+            "min": 0,
+            "max": 100,
+            "step": 2,
+            "unit": "px",
+            "label": "t:sections.all.padding.padding_top",
+            "default": 0
+          },
+          {
+            "type": "range",
+            "id": "padding_bottom",
+            "min": 0,
+            "max": 100,
+            "step": 2,
+            "unit": "px",
+            "label": "t:sections.all.padding.padding_bottom",
+            "default": 0
+          },
+          {
+            "type": "range",
+            "id": "margin_top",
+            "min": 0,
+            "max": 100,
+            "step": 2,
+            "unit": "px",
+            "label": "t:sections.all.margin.margin_top",
+            "default": 0
+          },
+          {
+            "type": "range",
+            "id": "margin_bottom",
+            "min": 0,
+            "max": 100,
+            "step": 2,
+            "unit": "px",
+            "label": "t:sections.all.margin.margin_bottom",
+            "default": 100
+          }
+      ],
+      "presets": [
+        {
+          "name": "Contact Info"
+        }
+      ]
+    }
+{% endschema %}

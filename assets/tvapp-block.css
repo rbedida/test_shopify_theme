@@ -1,0 +1,53 @@
+.tvapp-logo-content-box {
+    background-color: #fff;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-align: center;
+    border-radius: 3px;
+    align-items: center;
+    border: 1px solid rgba(0,0,0,.07);
+    padding: 30px 100px 0 100px;
+    margin: 0;
+}
+
+.tvapp-logo-img-content-wrapper {
+	display: flex;
+  	align-items: center;
+}
+
+.tvapp-caption h1 {
+	font-size: 36px;
+    display: block;
+    color: #333;
+    letter-spacing: .3px;
+    font-weight: 700;
+    font-family: 'Roboto Condensed',sans-serif;
+    text-transform: capitalize;
+}
+
+.tvapp-caption p {
+	font-size: 16px;
+    color: #333;
+    font-weight: 500;
+    line-height: 30px;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    display: -webkit-box;
+    text-transform: capitalize;
+}
+.tvapp-logo-apple,
+.tvapp-logo-google,
+.tvapp-logo-microsoft {
+	margin: 5px;
+  	display: inline-block;
+}
+
+.tvcms-app-logo {
+	text-align: center;
+}
+.tvapp-caption {
+	width: 75%;
+  	text-align: right;
+}

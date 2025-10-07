@@ -1,0 +1,11 @@
+{% if settings.preloader_enable %}
+<div class="tvcms-loading-overlay" style="display: block;">
+  <div class="tvcms-loading-inner">
+    {% if settings.preloader_image != blank %}
+    	<img src="{{ settings.preloader_image | img_url: 'master' }}" alt="">
+    {% else %}
+        <img src="https://via.placeholder.com/120x111" alt="">
+    {% endif%}  
+  </div>
+</div>
+{% endif %}

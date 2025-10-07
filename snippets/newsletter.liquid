@@ -1,0 +1,169 @@
+{% comment %}
+{% if settings.display_popup_newsletter %}
+  {% if settings.pop_up_newsletter_img_show %}
+    {{ settings.popup_newsletter_img }}
+  {% endif %}
+  {{ settings.popup_newsletter_bg }}
+  {{ settings.popup_newsletter_title }}
+  {{ settings.popup_newsletter_message }}
+  {{ settings.popup_newsletter_text }}
+  {{ settings.popup_newsletter_form }}
+  {{ settings.popup_newsletter_form_txt }}
+  {{ settings.form_note }}
+  {{ settings.newsletter_form_action }}
+{% endif %}
+
+{% endcomment %}
+{% if settings.display_popup_newsletter %}
+<script type="text/javascript">// <![CDATA[
+$(document).ready(function() {
+    jQuery.cookie = function(b, j, m) {
+      if (typeof j != "undefined") {
+          m = m || {};
+          if (j === null) {
+              j = "";
+              m.expires = -1
+          }
+          var e = "";
+          if (m.expires && (typeof m.expires == "number" || m.expires.toUTCString)) {
+              var f;
+              if (typeof m.expires == "number") {
+                  f = new Date();
+                  f.setTime(f.getTime() + (m.expires * 24 * 60 * 60 * 1000))
+              } else {
+                  f = m.expires
+              }
+              e = "; expires=" + f.toUTCString()
+          }
+          var l = m.path ? "; path=" + (m.path) : "";
+          var g = m.domain ? "; domain=" + (m.domain) : "";
+          var a = m.secure ? "; secure" : "";
+          document.cookie = [b, "=", encodeURIComponent(j), e, l, g, a].join("")
+      } else {
+          var d = null;
+          if (document.cookie && document.cookie != "") {
+              var k = document.cookie.split(";");
+              for (var h = 0; h < k.length; h++) {
+                  var c = jQuery.trim(k[h]);
+                  if (c.substring(0, b.length + 1) == (b + "=")) {
+                      d = decodeURIComponent(c.substring(b.length + 1));
+                      break
+                  }
+              }
+          }
+          return d
+        }
+      };
+
+      function countChecked() {
+        var value = $('#tvcmsnewsletterpopup_newsletter_dont_show_again').is(':checked');
+        var cookieName = "newsletterpopopstatus";
+        if(value != ""){
+          var cvalue = "true";
+        }else{
+          var cvalue = "false";
+        }
+        jQuery.cookie(cookieName, cvalue, {expires:1, path:'/'});
+      }
+      $('#tvcmsnewsletterpopup_newsletter_dont_show_again').on("click", countChecked);
+      if ($.cookie("newsletterpopopstatus") != "true") {
+        opennewsletterpopus();
+      }
+      $('#tvcmsNewsLetterPopup .tvclose-btn').click(function(e) {
+        e.preventDefault();
+        closenewsletterpopus();
+      });
+      $('body').keydown(function(e) {
+        if( e.which == 27) {
+          closenewsletterpopus();
+          $('body').unbind('keydown');
+        }
+      });
+      $('#mc_embed_signup form').submit(function() {
+        if ($('#mc_embed_signup .email').val() != '') {
+          closenewsletterpopus();
+        }
+      });
+      function closenewsletterpopus() {
+        $('#tvcmsNewsLetterPopup').removeClass("in show").hide();
+      }
+      function opennewsletterpopus() {
+        $('#tvcmsNewsLetterPopup').show().addClass("in show");
+      }
+});
+// ]]></script>
+
+<div id="tvcmsNewsLetterPopup" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true" style="">
+    <div class="tvcmsNewsLetterPopup-i modal-dialog" role="document">
+      <div class="tvcmsnewsletterpopup">
+          <button type="button" class="close tvclose-btn" data-dismiss="modal" aria-label="Close">
+              {% include 'icon-close' %}
+          </button>
+          {% if settings.pop_up_newsletter_img_show %}
+            <div class="tvnewslatter-popup-img-wrapper">
+            {% if settings.popup_newsletter_img != blank %}
+                <img src="{{ settings.popup_newsletter_img | img_url: 'master' }}" alt="">
+            {% else %}
+              <img src="https://via.placeholder.com/800x225" alt="">
+            {% endif%} 
+            </div>
+          {% endif %}
+            <div id="newsletter_block_popup" class="block d-flex">
+                <div class="block_content">
+                  <div class="newsletter_title">
+                      <h3 class="h3">{{ settings.popup_newsletter_title }}</h3>
+                  </div>
+                  <div class="tvcmsnewsletterpopupContent">{{ settings.popup_newsletter_message }}</div>
+                  {% if settings.newsletter_form_action != blank %}
+                    <form action="{{ settings.newsletter_form_action }}" autocomplete="off" method="post" id="mc-embedded-subscribe-form" name="mc-embedded-subscribe-form"  > 
+                      <div class="tvnewsletterpopup-input">
+                        <input type="email" autocomplete="off" value="{% if customer %}{{ customer.email }}{% endif %}" placeholder="{{ general.newsletter_form.newsletter_email }}" name="EMAIL" id="mail" aria-label="{{ general.newsletter_form.newsletter_email }}" class="inputNew" required="required">
+                      </div>
+                       <div class="tvnewsletter-popup-wrapper-btn">
+                          <button type="submit" class="tvtheme-btn" name="subscribe" id="subscribe">
+                            <span>{{ general.newsletter_form.submit }}</span>
+                          </button>
+                      </div>
+                    </form>
+                  {% else %}
+                    {% form 'customer' %}
+                    {% comment %}
+                      {% if form.posted_successfully? %}
+                        <p class="note form-success">{{ general.newsletter_form.mailing_list_success_message }}</p>
+                      {% else %}
+                      {% endif %}
+                      {% endcomment %}
+                        <div class="tvnewsletterpopup-input">
+                          <input type="email" autocomplete="off" value="{% if customer %}{{ customer.email }}{% endif %}" placeholder="{{ general.newsletter_form.newsletter_email }}" name="contact[email]" class="mail inputNew" aria-label="{{ general.newsletter_form.newsletter_email }}" required="required">
+                        </div>
+                        <input type="hidden" name="contact[tags]" value="newsletter">
+                        <div class="tvnewsletter-popup-wrapper-btn">
+                            <button type="submit" class="tvtheme-btn" name="subscribe" id="subscribe">
+                              <!-- {{ general.newsletter_form.submit }} -->
+                              <span>{{ settings.popup_newsletter_button }}</span>
+                            </button>
+                        </div>
+                      {{ form.errors | default_errors }}
+                    {% endform %}  
+                  {% endif %}
+                  <div class="newsletter_block_popup-bottom d-flex justify-content-center">
+                      <div class="subscribe-bottom">
+                          <input id="tvcmsnewsletterpopup_newsletter_dont_show_again" type="checkbox">
+                          <svg class="tvclose-cheacked" x="0px" y="0px" width="10.656px" height="10.692px" viewBox="0 0 10.656 10.692" enable-background="new 0 0 10.656 10.692" xml:space="preserve">
+                              <path  d="M10.415,9.752c0.252,0.254,0.303,0.611,0.114,0.8l0,0c-0.188,0.188-0.545,0.136-0.798-0.118L0.242,0.913 C-0.011,0.658-0.062,0.3,0.127,0.111l0,0C0.316-0.075,0.673-0.023,0.926,0.23L10.415,9.752z"></path>
+                              <path d="M0.229,9.779c-0.253,0.253-0.305,0.609-0.117,0.799l0,0c0.188,0.189,0.545,0.138,0.799-0.115l9.515-9.495 c0.253-0.254,0.305-0.611,0.117-0.801l0,0C10.355-0.021,9.998,0.03,9.744,0.283L0.229,9.779z"></path>
+                          </svg>
+                      </div>
+                      <label class="tvcmsnewsletterpopup_newsletter_dont_show_again" for="tvcmsnewsletterpopup_newsletter_dont_show_again">
+                        <!-- {{ general.newsletter_form.not_show_again }} -->
+                        {{ settings.popup_newsletter_not_show_again }}
+                      </label>
+                  </div>
+                 
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endif %}

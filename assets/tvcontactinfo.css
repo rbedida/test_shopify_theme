@@ -1,0 +1,70 @@
+.tvcontactinfo-caption.tvbanner_caption {
+    width: auto;
+    display: inline-block;
+    position: absolute;
+    right: 15%;
+    top: 0;
+    bottom: 0;
+    margin: auto;
+    height: max-content;
+    padding: 50px 50px;
+    background-color: #ffffff;
+    box-shadow: 0 0 10px rgb(0 0 0 / 10%);
+}
+
+.tvcontactinfo-caption.tvbanner_caption h1 {
+    font-size: 22px;
+    color: #000000;
+    font-family: 'DM sans';
+    margin-bottom: 45px;
+    position: relative;
+}
+
+.tvcontactinfo-caption.tvbanner_caption h1:after,
+.tvcontactinfo-caption.tvbanner_caption p:after {
+    content: '';
+    border: 1px dashed #00000020;
+    width: 60%;
+    height: max-content;
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    right: 0;
+    margin: auto;
+}
+
+.tvcontactinfo-caption.tvbanner_caption p:after {
+    bottom: -14px;
+}
+
+.tvcontactinfo-caption.tvbanner_caption p {
+    font-size: 14px;
+    color: #000000;
+    font-family: 'DM sans';
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.tvcontactinfo-caption.tvbanner_caption svg {
+    margin-bottom: 7px;
+    width: 20px;
+    height: 20px;
+}
+
+.tvcontactinfo-caption.tvbanner_caption .footer__list-social svg {
+    margin-bottom   : 0;
+}
+
+.tvcontactinfo .tvcontactinfo-main-title-wrapper {
+    position: absolute;
+    left: 0;
+    right: 0;
+    margin: auto;
+    top: 0;
+    bottom: 0;
+    height: max-content;
+}
+
+.tvcontactinfo .tvcms-main-title .tvmain-title h2 {
+    width: 30%;
+}

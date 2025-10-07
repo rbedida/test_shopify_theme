@@ -1,0 +1,183 @@
+{% if section.settings.show_featured_post %}
+<div data-section-id="{{ section.id }}"  data-section-type="home-sidebar-featured-post" class="home-sidebar-featured-post tvleft-title-dropdown-wrapper">
+  <div class="blog-post widget">
+    <div class="tvleft-blog-post">  
+      <div class="tv-category-title-wrapper">
+        {% if section.settings.title != blank %}
+        <h4 class="section-header__title"><span>{{ section.settings.title }}</span></h4>
+        {% endif %} 
+        <div class="collapse-icons collapsed" data-toggle="collapse" data-target="#featured_blog">
+          <i class="fa fa-sort-desc" aria-hidden="true"></i>
+        </div>              
+      </div>
+      <div class="tvleft-product-content-info" id="featured_blog">
+        {% if blogs[section.settings.pick_featured_blog].articles.size > 0 %}  
+        <ul id="promo-carousel" class="tvblog-event-all-content-block sidebat-featured-post owl-carousel owl-theme">             
+          {% for article in blogs[section.settings.pick_featured_blog].articles limit: section.settings.limit  %} 
+          <li class="item article-item {{ blog.article.size }}">
+            <div class="article">
+              <div class="home-blog-image">
+                {% if article.image.src %}
+                  <img src="{{ article.image.src | img_url: 'large' }}" alt="{{ article.title }}" />      
+                {% else %}
+                  <img src="https://via.placeholder.com/1000x556" alt="{{ article.title }}" />      
+                {% endif %}
+              </div>
+                {%- if show_author -%}
+                 <span class=" tvnews-event-username">{{ article.author }}</span>
+             {%- endif -%}	
+              <div class="tvblog-content-box">
+
+                {% if section.settings.show_featured_date %}   
+                <p style="color:{{ section.settings.date_color }}" class="entry-date clearfix">
+                  <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">
+                    <div class="tvdate-time">
+                    <span class="circle-divider">  {{ article.published_at | date: '%d' }} </span>
+                    <span class="circle-divider-2"> {{ article.published_at | date: '%b' }} </span>
+                      {% comment %} {{ article.published_at | date: '%Y' }} {% endcomment %}
+                    </div>
+                  </time>    		 
+                </p>
+                {% endif %}  
+
+                <div class="home-blog-content blog-detail">
+                  <a href="{{ article.url }}">
+                    <h3 class="tvblog-content-title">{{ article.title }}</h4>
+                  </a>
+                  {% if section.settings.blog_description %} 
+                    <div style="color:{{ section.settings.desc_color }}" class="tvnews-event-description">
+                      {{ article.content | strip_html | truncate: 100 }}
+                    </div> 
+                  {% endif %}
+                </div>
+              </div>
+            </div>   
+          </li>         
+          {% endfor %}
+        </ul>
+          {% else %}
+          <ul class="type3__items">    
+          {% for i in (1..4) %}        
+          <li class="article-item grid__item {{ forloop.index }}">
+            <div class="article">
+              <div class="home-blog-image"> 
+                {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+              </div>
+              <div class="blog-description">    
+                <p class="blog-date">
+                  <time datetime="2016-11-01"><span class="date">Jan 01 , 2017</span></time>
+                </p>
+                <div class="home-blog-content blog-detail">
+                  <h4>
+                    <a href="#">Sample post {{ i }}</a>
+                  </h4>
+                </div>
+              </div>
+            </div>
+          </li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+        <div class="tvblog-pagination">
+          <div class="tv-blog-next-pre-btn">
+            <div class="tvblog-prev tvcmsprev-btn">
+              <i class='material-icons'>&#xe5c4;</i>
+            </div>
+            <div class="tvblog-next tvcmsnext-btn">
+              <i class='material-icons'>&#xe5c8;</i>
+            </div>
+          </div>
+        </div>  
+      </div>
+    </div>
+  </div>
+<style>
+  .home-sidebar-featured-post h4 a { color:{{ section.settings.title_color }}; }
+  .home-sidebar-featured-post h4 a:hover { color:{{ section.settings.title_hover_color }}; }
+</style>
+
+</div>
+{% endif %}
+
+{% schema %}
+  {
+  "name": "Home Sidebar Post",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_featured_post",
+      "label": "Enable"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Featred posts"
+    },
+    {
+      "type": "blog",
+      "id": "pick_featured_blog",
+      "label": "Select blog"
+    },
+    {
+      "type": "text",
+      "id": "limit",
+      "label": "Product Limit",
+      "default": "4"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "default": false,
+      "label": "t:sections.featured-blog.settings.show_author.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_featured_date",
+      "label": "Show date"
+    },
+    {
+      "type": "checkbox",
+      "id": "blog_description",
+      "label": "Show description"
+    }
+  ]
+}
+{% endschema %}
+
+
+{% javascript %}
+$(document).ready(function(){
+     $('.sidebat-featured-post').owlCarousel({
+      loop: true,
+      dots: false,
+      nav: false,
+      autoplay:false,
+      autoplayTimeout:1000,
+      autoplayHoverPause:true,
+      responsive: {
+        0: { items: 1},
+        320:{ items: 1, slideBy: 1},
+        400:{ items: 1, slideBy: 1},
+        768:{ items: 2, slideBy: 1},
+        992:{ items: 2, slideBy: 1},
+        1000:{ items: 3, slideBy: 1},
+        1199:{ items: 3, slideBy: 1},
+		    1200:{ items: 1, slideBy: 1},
+        1600:{ items: 1, slideBy: 1},
+        1800:{ items: 1, slideBy: 1}
+      },
+    });
+      $('.tvblog-prev').click(function(e) {
+        e.preventDefault();
+        $('.sidebat-featured-post .owl-nav .owl-prev').trigger('click');
+      });
+
+      $('.tvblog-next').click(function(e) {
+        e.preventDefault();
+        $('.sidebat-featured-post .owl-nav .owl-next').trigger('click');
+      });
+});
+                                  
+      
+{% endjavascript %}

@@ -1,0 +1,238 @@
+{% paginate search.results by 10 %}
+<div class="container">
+    <section id="content" class="page-content page-not-found">
+        {% if search.performed == false %}
+        <h4>{{ 'general.search.title' | t }}</h4>
+        {% else %}
+        <h4>{{ 'general.search.heading' | t: count: search.results_count }}</h4>
+        <p>{{ 'general.search.results_with_count' | t: terms: search.terms, count: search.results_count }}</p>
+        {% endif %}
+        <div class="search-widget tvcmsheader-search" data-search-controller-url="">
+            <div class="tvsearch-top-wrapper">
+                <div class="tvsearch-header-display-wrappper">
+                    <form action="/search" method="get" role="search">
+                        <div class="tvheader-top-search">
+                            <div class="tvheader-top-search-wrapper-info-box">
+                                <input id="SearchInput" name="q" value="{{ search.terms | escape }}" class="tvcmssearch-words tvform-input-text" placeholder="{{ 'general.search.placeholder' | t }}" aria-label="{{ 'general.search.placeholder' | t }}">
+                            </div>
+                        </div>
+                        <div class="tvheader-top-search-wrapper">
+                            <button id="SearchResultSubmit" type="submit" class="tvheader-search-btn">
+                                {% include "icon-search" %}
+                            </button>
+                      	</div>
+                    </form>
+                    <div class="tvsearch-result"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% if search.performed %}
+{% if search.results_count > 0 %}
+<hr aria-hidden="true" />
+{% endif %}
+<h2 class="visually-hidden">{{ 'general.search.heading' | t: count: search.results_count }}</h2>
+<ul class="container list-view-items">
+    {% for item in search.results %}
+    <li class="tvlist-view-item-search col-xs-12 col-md-6 ">
+        {% if item.object_type == 'product' %}
+        {% include 'product-card-list', product: item %}
+        {% else %}
+        <div class="tvproduct-serach tvblog product-card--list">
+            <a href="{{ item.url }}" class="tvsearch-product-link">
+               <div class="list-view-item__link row">
+                  {% if item.image %}
+                  <div class="tvsearch-product-image-list col-md-6 col-sm-6 col-xs-12">
+                     <div class="tvlist-view-item-image">
+                        <img class="tvlist-view-mage" src="{{ item.image.src | img_url: '600x600' }}" alt="{{ item.image.alt | escape }}">
+                     </div>
+                  </div>
+                   {% endif %}
+                  <div class="tvsearch-product-title-desc col-md-6 col-sm-6 col-xs-12">
+                     <div class="tvlist-view-item-title" aria-hidden="true">
+                        <h6>{{ item.title }}</h6>
+                     </div>
+                     <div class="tvsearch-product-desc"> 
+                           <span>{% if item.published_at %}{{ item.published_at | date: "%b %d, %Y" }} &#8212; {% endif %}</span>
+                           <p>{{ item.content | strip_html | truncate: 200 }}</p>
+                     </div>
+                  </div>
+               </div>
+            </a>            
+        </div>
+        {% endif %}
+    </li>
+    {% endfor %}
+</ul>
+{% if paginate.pages > 1 %}
+{% include 'pagination' %}
+{% endif %}
+{% endif %}
+{% endpaginate %}
+<style type="text/css">
+   .page-not-found {
+      box-shadow: 0px 0px 3px 0px #d2d2d2;
+      background: #fff;
+      padding: 10px;
+      color: #7a7a7a;
+      max-width: 570px;
+      margin: 0 auto;
+      position: relative;
+      border-radius: 5px;
+   }
+   .page-not-found h4 {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 5px 0 10px 0;
+   }
+   .page-not-found p{
+      font-size: 14px;
+      color: #7a7a7a;
+      font-weight: 400;
+   }
+   .tvsearch-top-wrapper {
+      padding: 5px 0;
+   }
+   .tvsearch-header-display-wrappper {
+      position: inherit;
+      visibility: visible;
+      opacity: 1;
+      transform: unset;
+      box-shadow: none;
+   }
+   .tvsearch-header-display-wrappper form {
+      display: -webkit-box;
+      display: -ms-flexbox;
+      display: flex;
+      z-index: 1;
+      position: relative;
+   }
+   .tvheader-top-search{
+      width: 100%;
+   }
+   .tvheader-top-search-wrapper-info-box{
+      width: 100%;
+   }
+   .tvform-input-text::placeholder {
+      color: #666 !important;
+      font-size: 15px;
+      font-weight: 500;
+      opacity: 1;
+   }
+   .tvsearch-header-display-wrappper .tvcmssearch-words:focus{
+      outline: none;
+   }
+   .tvheader-top-search-wrapper {
+      background-color: #ffffff;
+   }
+   .page-not-found .search-widget form button {
+      position: absolute;
+      background: none;
+      border: none;
+      right: 0;
+      color: #7a7a7a;
+      height: 44px;
+      width: 44px;
+   }
+   /*Search page product*/
+   .tvsearch-list-view-item {
+      border-bottom: 1px solid #e8e9eb;
+      padding-bottom: 22px;
+   }
+
+   .tvlist-view-item-search .tvsearch-product-image-list {
+      float: left;
+      margin-right: 15px;
+   }
+
+   .tvlist-view-item-search .tvsearch-product-title-price {
+      overflow: hidden;
+      display: block;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+   }
+
+   .tvlist-view-item-search .tvsearch-product-link:hover,
+   .tvlist-view-item-search .tvsearch-product-link:focus {
+      text-decoration: none;
+   }
+
+   .tvlist-view-item-search .tvlist-view-item-title h6 {
+      color: #111111;
+      margin-bottom: 7px;
+      font-size: 16px;
+      font-weight: 500;
+      text-transform: capitalize;
+      font-family: 'Poppins', sans-serif;
+   }
+   .tvlist-view-item-search{
+      border-bottom: 1px solid #eee;
+      margin-bottom: 25px;
+      padding: 0 0 25px 0;
+      background-color: #fff;
+   }
+   .tvlist-view-item-price-column .price{
+      margin: 5px 0 0 0;
+      display: block;
+   }
+   .tvlist-view-item-price-column .price .tvproduct-sale-price,
+   .tvlist-view-item-price-column .price .tvproduct-price-regular{
+      display: inline-block;
+   }
+
+   .tvlist-view-item-price-column .tvproduct-sale-price .tvprice-item-sale{
+      font-size: 16px;
+      font-weight: 500;
+      margin-right: 10px;
+      color: #111111;
+      line-height: normal;
+   }
+   .tvlist-view-item-price-column .tvproduct-price-regular .tvprice-item-regular{
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: line-through;
+      color: #888888;
+      margin: 0 10px 0 0;
+   }
+   
+   .tvlist-view-item-search:hover .tvlist-view-item-title h6{
+      color: #666;
+   }
+   @media(min-width: 768px){
+      .tvlist-view-item-search .tvblog .tvsearch-product-image-list{
+         margin: 0;
+      } 
+   }
+   @media(max-width: 767px){
+      .tvlist-view-item-search .tvsearch-product-image-list{
+         float: none;
+         text-align: center;
+         margin: 0 0 15px 0;
+      }
+      .tvlist-view-item-search{
+         margin-bottom: 20px;
+         padding: 0 0 20px 0;
+      }
+      .tvsearch-product-title-price{
+         text-align: center;
+      }
+
+      .tvlist-view-item-search .tvlist-view-item-title h6{
+         margin: 0 0;
+      }
+      .template-search .tvcontent-full-width hr{
+         margin: 25px 0;
+      }
+      .tvlist-view-item-search .list-view-item__link.row{
+         width: auto;
+      }
+      .tvlist-view-item-search .tvsearch-product-title-desc .tvsearch-product-desc span{
+         margin: 5px 0;
+         display: block;
+      }
+      .tvlist-view-item-search .tvblog .tvlist-view-item-title h6{
+         margin-bottom: 5px;
+      }
+   }
+</style>

@@ -1,0 +1,764 @@
+<header class="tvheader hidden-md-down">
+    <!-- Show Desktop Header -->
+    {% unless section.settings.top_bar_hide %}
+    <div class="tvheader-top-bar">
+      <div class="container tvheader-top">
+        <div class="tvheader-inner"> 
+          <div class="row">
+            {% if section.settings.offer_text %}
+              <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12 tvcustom-text">
+                <div class="tvtext-icon-wrap">
+                  {% comment %}<i class="fa fa-flag" aria-hidden="true"></i> {% endcomment %}
+                  <i class="material-icons">&#xe153;</i>
+                  <span>{{section.settings.offer_text}}</span>
+                </div>
+              </div>
+            {% endif %}
+              <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12 tvcurrency-info">
+                <div class="tvheader-compare">
+                  <a class="tvcompare-product-link jscomparelink" href="#" title="">
+                    <div class="tvcompare-icon">
+                      {% include "icon-compare-header" %}
+                    </div>
+                    <div class="tvdesktop-view-compare-name">
+                      <span class="tvcompare-label">{{ 'general.themelanguage.compare' | t }}</span>
+                      <span>(</span><span class="jstvcompare-count-product tvcompare-count-product">0</span><span>)</span>
+                    </div>
+                  </a>
+                </div>
+                <div class="tvcmscurrency-wrapper footer__localization">
+              {%- if section.settings.enable_country_selector and localization.available_countries.size > 1 -%}
+              <noscript>
+                {%- form 'localization', id: 'FooterCountryFormNoScript', class: 'localization-form' -%}
+                <div class="localization-form__select">
+                  {% comment %}<h2 class="visually-hidden" id="FooterCountryLabelNoScript">{{ 'localization.country_label' | t }}</h2>{% endcomment %}
+                  <select class="localization-selector link" name="country_code" aria-labelledby="FooterCountryLabelNoScript">
+                    {%- for country in localization.available_countries -%}
+                    <option value="{{ country.iso_code }}" {%- if country.iso_code == localization.country.iso_code %} selected{% endif %}>
+                              {% comment %}
+                            {{ country.name }}
+                            {{ country.currency.symbol }}
+                            {% endcomment %}
+                            {{ country.currency.iso_code }}
+
+                            </option>
+                    {%- endfor -%}
+                  </select>
+                  {% render 'icon-caret' %}
+                </div>
+                <button class="button button--tertiary">{{ 'localization.update_country' | t }}</button>
+                {%- endform -%}
+              </noscript>
+              <localization-form>
+                {%- form 'localization', id: 'FooterCountryForm', class: 'localization-form' -%}
+                <div class="no-js-hidden">
+                  {% comment %}<h2 class="caption-large text-body" id="FooterCountryLabel">{{ 'localization.country_label' | t }}</h2>{% endcomment %}
+                  <div class="disclosure">
+                    <button type="button" class="disclosure__button localization-form__select localization-selector link link--text caption-large" aria-expanded="false" aria-controls="FooterCountryList" aria-describedby="FooterCountryLabel">
+                      {% comment %}
+                      {{ localization.country.name }} 
+                      {{ localization.country.currency.symbol }}
+                      {% endcomment %}
+                      {% render 'icon-currency' %}
+                      {{ localization.country.currency.iso_code }}
+                      {% render 'icon-caret' %}
+                    </button>
+                    <ul id="FooterCountryList" role="list" class="disclosure__list list-unstyled" hidden>
+                      {%- for country in localization.available_countries -%}
+                      <li class="disclosure__item" tabindex="-1">
+                        <a class="link link--text disclosure__link caption-large{% if country.iso_code == localization.country.iso_code %} disclosure__link--active{% endif %} focus-inset" href="#"{% if country.iso_code == localization.country.iso_code %} aria-current="true"{% endif %} data-value="{{ country.iso_code }}">
+                          {% comment %}{{ country.name }} {% endcomment %}
+                          <span class="localization-form__currency">{{ country.currency.iso_code }} {{ country.currency.symbol }}</span>
+                        </a>
+                      </li>
+                      {%- endfor -%}
+                    </ul>
+                  </div>
+                  <input type="hidden" name="country_code" value="{{ localization.country.iso_code }}">
+                </div>
+                {%- endform -%}
+              </localization-form>
+              {%- endif -%}
+
+              {%- if section.settings.enable_language_selector and localization.available_languages.size > 1 -%}
+              <noscript>
+                {%- form 'localization', id: 'FooterLanguageFormNoScript', class: 'localization-form' -%}
+                <div class="localization-form__select">
+                  <h2 class="visually-hidden" id="FooterLanguageLabelNoScript">{{ 'localization.language_label' | t }}</h2>
+                  <select class="localization-selector link" name="locale_code" aria-labelledby="FooterLanguageLabelNoScript">
+                    {%- for language in localization.available_languages -%}
+                    <option value="{{ language.iso_code }}" lang="{{ language.iso_code }}" {%- if language.iso_code == localization.language.iso_code %} selected{% endif %}>
+                              {{ language.endonym_name | capitalize }}
+                            </option>
+                    {%- endfor -%}
+                  </select>
+                  {% render 'icon-caret' %}
+                </div>
+                <button class="button button--tertiary">{{ 'localization.update_language' | t }}</button>
+                {%- endform -%}
+              </noscript>
+
+              <localization-form>
+                {%- form 'localization', id: 'FooterLanguageForm', class: 'localization-form' -%}
+                <div class="no-js-hidden">
+                  <h2 class="caption-large text-body" id="FooterLanguageLabel">{{ 'localization.language_label' | t }}</h2>
+                  <div class="disclosure">
+                    <button type="button" class="disclosure__button localization-form__select localization-selector link link--text caption-large" aria-expanded="false" aria-controls="FooterLanguageList" aria-describedby="FooterLanguageLabel">
+                      {{ localization.language.endonym_name | capitalize }}
+                      {% render 'icon-caret' %}
+                    </button>
+                    <ul id="FooterLanguageList" role="list" class="disclosure__list list-unstyled" hidden>
+                      {%- for language in localization.available_languages -%}
+                      <li class="disclosure__item" tabindex="-1">
+                        <a class="link link--text disclosure__link caption-large{% if language.iso_code == localization.language.iso_code %} disclosure__link--active{% endif %} focus-inset" href="#" hreflang="{{ language.iso_code }}" lang="{{ language.iso_code }}"{% if language.iso_code == localization.language.iso_code %} aria-current="true"{% endif %} data-value="{{ language.iso_code }}">
+                          {{ language.endonym_name | capitalize }}
+                        </a>
+                      </li>
+                      {%- endfor -%}
+                    </ul>
+                  </div>
+                  <input type="hidden" name="locale_code" value="{{ localization.language.iso_code }}">
+                </div>
+                {%- endform -%}
+              </localization-form>
+              {%- endif -%}
+            </div>
+              </div>
+            {% comment %}
+            {% if section.settings.phone_no %}
+              <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12 tvcontact-info">
+                <div class="tvcontact-icon-wrap">
+                  <i class="material-icons">&#xe0cd;</i><span>{{ 'general.themelanguage.phoneno' | t }}</span>
+                  <span>{{ section.settings.phone_no }}</span>
+                </div>
+              </div>
+            {% endif %}
+            {% endcomment %}
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endunless %}
+    <div class="tvheader-main">
+      <div class="tvheader-menu-search-cart container-fluid menu-desktop">
+        <div class="container">
+          <div class="row tvmainmenu-desktop-wrapper">
+            <!-- Main Menu -->
+            {% comment %}
+            <div class="tvcms-header-menu col-xl-4 col-lg-4 col-md-4 col-sm-6 col-xs-4">
+                <!-- Start Currency -->
+                {% include 'currencies-switcher' %}
+                <!-- End Currency -->
+                <!-- start Navigation Mobile  -->
+                <!-- End Navigation Mobile  -->
+            </div>
+            {% endcomment %}
+            <!-- Logo -->
+            <div class="tvcmslogo-wrapper col-md-2 col-lg-3 col-xl-4 col-sm-12">
+                <div class="tvcmslogo">
+                    <a href="/" aria-label="Home Page">
+                      {% if section.settings.logo != blank %}
+                        <img class="lazyload js" 
+                             src="{{ section.settings.logo | img_url: '300x300' }}" 
+                             width="{{ section.settings.logo.width }}" 
+                             height="{{ section.settings.logo.height }}"
+                             data-src="{{ img_url }}" 
+                             data-widths="[180, 360, 540, 720, 900, 1080, 1296, 1512, 1728, 2048]" 
+                             data-aspectratio="{{ section.settings.logo.aspect_ratio }}" 
+                             data-sizes="auto" alt="{{ logo_alt | escape }}" 
+                             style="max-width: {{ section.settings.logo_max_width }}px" alt="Theme Logo" loading="lazy" />
+                      {% else %}
+                        <img src="https://via.placeholder.com/201x35"/>
+                      {% endif%} 
+                    </a>
+                </div>
+            </div>
+            <!-- Header Right -->
+            <div id="tvsearchid" class="col-md-6 col-lg-5 col-xl-4 col-sm-12">
+                {% include 'tvcmssearch' %}
+            </div>
+            <div class="header-right col-md-4 col-lg-4 col-xl-4 col-sm-12">
+              <div class="tvheader-right-mobile">
+                {% comment %}
+                <div class="tvsignin-link">
+                  <a href="/account/register" title="Register">
+                    <i class="material-icons" aria-hidden="true">&#xe7fd;</i>
+                    {{ 'general.themelanguage.singin' | t }}
+                  </a>
+                </div>
+                <div class="tvwishlist-count-product">
+                  <a href="/pages/wishlist">
+                    <div class="tvwishlist-icon">
+                      <i class="material-icons" aria-hidden="true">&#xe87e;</i>
+                    </div>
+                    <div class="tvwishlist-counter">                                  
+                      <span class="jstvwishlist-count-number tvwishlist-count-number">0</span>
+                    </div>
+                  </a>
+                </div>
+                <div class="tvcompare-product">
+                  <a class="tvcompare-product-link jscomparelink" href="#" title="">
+                    <i class="material-icons" aria-hidden="true">&#xe043;</i>
+                    <div class="tvdesktop-view-compare-name">
+                      <span class="jstvcompare-count-product tvcompare-count-product">0</span>
+                    </div>
+                  </a>
+                </div>
+                {% endcomment %}
+                <div class="tvheader-wishlist">
+                  <a href="/pages/wishlist" class="tvdesktop-wishlist">
+                    <div class="tvwishlist-icon">
+                      {% include "icon-wishlist-header" %}
+                    </div>
+                    <div class="tvwishlist-counter">
+                      <span class="tvwishlist-label">{{ 'products.wishlist.wishlist_name' | t }}</span>
+                      <span class="jstvwishlist-count-number tvwishlist-count-number">0</span>
+                    </div>
+                  </a>
+                </div>
+                <div class="tvmyaccount-dropdown dropdown">
+                    <button class="tvmyaccount-dropdown-btn" type="button" data-toggle="dropdown" aria-label="Account">
+                      <a href="#" aria-label="Account">
+                        {% include "icon-user" %}
+                        <span class="caret">Sign In</span>
+                        {% comment %} <span class="caret"></span> {% endcomment %}
+                      </a>
+                    </button>
+                    <ul class="tvdropdown-menu-my-account dropdown-menu">
+                      {% if customer %}
+                      <li>
+                        <a href="/account" title="account">{{ 'general.themelanguage.account' | t }}</a>
+                      </li>
+                      <li class="logout-link">
+                        <a href="/account/logout" title="Logout">{{ 'general.themelanguage.logout' | t }}</a>
+                      </li>
+                      {% else %}
+                      <li class="tvlogin-wrapper">
+                        <a href="/account/login" title="Login">
+                          {% include "icon-login" %}<span class="tvlogin-label">{{ 'general.themelanguage.login' | t }}</span>
+                        </a>
+                      </li>
+                      {% endif %}
+                     
+                      <li>
+                        <div class="tvwishlist-count-product">
+                          <a href="/pages/wishlist" aria-label="Wishlist">
+                            <div class="tvwishlist-icon">
+                              {% include "icon-wishlist-header" %}<span class="tvwishlist-label">{{ 'products.wishlist.wishlist_name' | t }}</span>
+                              <div class="tvwishlist-counter">
+                                <span>(</span><span class="jstvwishlist-count-number tvwishlist-count-number">0</span><span>)</span>
+                              </div>
+                            </div>
+                          </a>
+                        </div>
+                      </li>
+                      <li>
+                        <div class="tvcompare-product">
+                          <a class="tvcompare-product-link jscomparelink" href="#" title="">
+                            {% include "icon-compare-header" %}<span class="tvcompare-label">{{ 'general.themelanguage.compare' | t }}</span>
+                            <div class="tvdesktop-view-compare-name">
+                              <span>(</span><span class="jstvcompare-count-product tvcompare-count-product">0</span><span>)</span>
+                            </div>
+                          </a>
+                        </div>
+                      </li>
+                     
+                    </ul>
+                </div>{% if section.settings.display_minicart %}{% include 'mini-cart' %}
+                {% endif %}
+              </div>
+            </div>
+          </div>               
+        </div>
+      </div>
+    </div>
+  	<div class="tv-header-menu">
+        <div class="container">
+          <div class="tvheader-menu-contact-wrapper">
+            <div class="tvcms-header-menu col-md-9 col-lg-9">
+              {% if section.settings.display_megamenu %}
+                  {% include 'tvsite-nav-2' %}
+              {% endif %}
+            </div>
+            {% if section.settings.phone_no %}
+              <div class="col-md-3 col-lg-3 tvcontact-info">
+                <div class="tvcontact-icon-wrap">
+                  <i class="material-icons">&#xe0cd;</i><span class="tvcall-on">{{ 'general.themelanguage.phoneno' | t }}</span>
+                  <span class="tvcms_contact_info">+ {{ section.settings.phone_no }}</span>
+                </div>
+              </div>
+            {% endif %}
+            </div>
+        </div>
+  	</div>
+    <input type="hidden" id="stickyvalue" value="{{ section.settings.use_sticky_header }}">
+</header>
+<div id="tvcms-mobile-view-header" class="clearfix hidden-lg-up">
+    <div class="tvcmsmobile-header-logo-right-wrapper">
+        <div id="tvcmsmobile-header-logo"></div>
+    </div>
+    <div id="tvcms-mobile-view-header-right" class="tvcmsmobile-header-wrap hidden-lg-up clearfix col-md-12">
+      <div class="tvcmsmobile-right-side row">
+        <div id="tvcmsmobile-horizontal-menu" class="col-xl-3 col-lg-3 col-md-3 col-sm-3 col-xs-3"></div>
+        <div id="tvcmsmobile-header-right" class="col-xl-9 col-lg-9 col-md-9 col-sm-9 col-xs-9">
+              <div class="tvmobile-search"></div>
+              <div class="tvcmsmobile-header-login"></div>
+              <div class="tvcmsmobile-header-right-icon"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% schema %}
+  {
+  "name": {
+    "en": "Header",
+    "ar": "رأس"
+    },
+    "settings": [
+      {
+        "type": "header",
+        "content": "Top Bar"
+      }, 
+      {
+        "type": "text",
+        "id": "phone_no",
+        "label": "Phone No",
+        "default":"(555) 888 8888"      
+      },
+      {
+        "type": "text",
+        "id": "offer_text",
+        "label": "Offer Text",
+        "default":"Hurry Up!!! 30% CashBack on First Order"
+      },
+      {
+        "type": "checkbox",
+        "id": "top_bar_hide",
+        "label": "Hide Top Bar",
+        "default": false
+      },
+	  {
+        "type": "checkbox",
+        "id": "enable_country_selector",
+        "default": true,
+        "label": "t:sections.footer.settings.enable_country_selector.label"
+      },
+  	  {
+        "type": "checkbox",
+        "id": "display_megamenu",
+        "label": {
+          "en": "Display Mega Menu?",
+          "ar": "عرض القائمة الضخمة؟"
+        },
+        "default": true
+      },
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": {
+          "en": "Logo image",
+          "ar": "شعار صورة"
+        }
+      },
+      {
+        "type": "range",
+        "id": "logo_max_width",
+        "label": {
+          "en": "Custom logo width",
+          "ar": "Logobreite"
+          },
+        "min": 50,
+        "max": 250,
+        "step": 5,
+        "unit": "px",
+        "default": 100
+      },
+      {
+        "type": "checkbox",
+        "id": "display_minicart",
+         "label": {
+            "en": "Display minicart",
+            "ar": "عرض سيارة صغيرة"
+          },
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "use_sticky_header",
+        "label": {
+            "en": "Use sticky header",
+            "ar": "استخدام رأس لزجة"
+          },
+        "default": true
+      }
+
+    ],
+    "blocks": [
+  	    {
+  	  	  "type": "style_1",
+        	"name": "",
+          "name": {
+            "en": "Style 1",
+            "ar": "نمط 1"
+          },
+        	"settings": [
+    		      {
+                "type": "text",
+                "id": "title",
+                "label": {
+                  "en": "Menu - Style 1",
+                  "ar": "القائمة - النمط 1"
+                },
+                "default": "Menu - Style 1"
+              },
+    		      {
+                "type": "text",
+                "id": "megamenu_items_1",
+                "label": {
+                  "en": "Mega Menu Items for Style 1",
+                  "ar": "عناصر القائمة الضخمة للأسلوب 1"
+                },
+                "default": "Catalog"
+              },
+    		      {
+                "type": "link_list",
+                "id": "main_linklist_1",
+                "label": {
+                  "en": "Collection",
+                  "ar": "مجموعة"
+                }
+              },
+    		      {
+                "type": "image_picker",
+                "id": "banner_first_style_1",
+                "label": {
+                  "en": "Upload a new image",
+                  "ar": "تحميل صورة جديدة"
+                },
+                "info": "224px x 337px recommended"
+              },
+        		  {
+          			"type": "url",
+          			"id": "link_banner_first_style_1",
+                "label": {
+                  "en": "Banner link",
+                  "ar": "راية الرابط"
+                }
+        		  }
+  		    ]
+        },
+  	    {
+  	  	  "type": "style_2",
+          "name": {
+            "en": "Navigation",
+            "ar": "التنقل"
+          },
+        	"settings": [
+        		  {
+                "type": "text",
+                "id": "title",
+                "label": {
+                  "en": "Menu - Style 2",
+                  "ar": "القائمة - النمط 2"
+                },
+                "default": "Menu - Style 2"
+              },
+        		  {
+                "type": "text",
+                "id": "megamenu_items_2",
+                "label": {
+                  "en": "Mega Menu Items for Style 2",
+                  "ar": "عناصر القائمة الضخمة للأسلوب 2"
+                },
+                "default": "Catalog"
+              },
+        		  {
+                "type": "link_list",
+                "id": "main_linklist_2",
+                "label": {
+                  "en": "Collection",
+                  "ar": "مجموعة"
+                }
+              },
+        		  {
+                "type": "image_picker",
+                "id": "banner_second_style_2",
+                "label": {
+                  "en": "Upload a new image",
+                  "ar": "تحميل صورة جديدة"
+                },
+                "info": "224px x 165px recommended"
+              },
+        		  {
+          			"type": "url",
+          			"id": "link_banner_second_style_2",
+                "label": {
+                  "en": "Link image 1",
+                  "ar": "رابط الصورة 1"
+                }
+        		  },
+  		        {
+                "type": "image_picker",
+                "id": "banner_third_style_2",
+                "label": {
+                  "en": "Upload a new image",
+                  "ar": "تحميل صورة جديدة"
+                },
+                "info": "224px x 165px recommended"
+              },
+  		        {
+          			"type": "url",
+          			"id": "link_banner_third_style_2",
+                "label": {
+                  "en": "Link image 2",
+                  "ar": "رابط الصورة 2"
+                }
+  		        },
+  		        {
+                "type": "image_picker",
+                "id": "banner_first_style_2",
+                "label": {
+                  "en": "Upload a new image",
+                  "ar": "تحميل صورة جديدة"
+                },
+                "info": "224px x 337px recommended"
+              },
+  		        {
+          			"type": "url",
+          			"id": "link_banner_first_style_2",
+                "label": {
+                  "en": "Link image 3",
+                  "ar": "رابط الصورة 3"
+                }
+  		        }
+  		      ]
+        },
+  	    {
+  	  	  "type": "style_3",
+          "name": {
+            "en": "Style 3",
+            "ar": "نمط 3"
+          },
+        	"settings": [
+  		      {
+              "type": "text",
+              "id": "title",
+              "label": {
+                "en": "Menu - Style 3",
+                "ar": "القائمة - النمط 3"
+              },
+              "default": "Menu - Style 3"
+            },
+  		      {
+              "type": "text",
+              "id": "megamenu_items_3",
+              "label": {
+                "en": "Mega Menu Items for Style 3",
+                "ar": "عناصر القائمة الضخمة للأسلوب 3"
+              },
+              "default": "Catalog"
+            },
+  		      {
+              "type": "link_list",
+              "id": "main_linklist_3",
+              "label": {
+                "en": "Collection",
+                "ar": "مجموعة"
+              }
+            },
+  		      {
+              "type": "text",
+              "id": "title_featured_product_3",
+              "label": {
+                "en": "Title Product",
+                "ar": "عنوان المنتج"
+              }
+            },
+  		      {
+              "type": "product",
+              "id": "featured_product_3",
+              "label": {
+                "en": "Product",
+                "ar": "المنتج"
+              }
+            },
+  		      {
+              "type": "image_picker",
+              "id": "banner_first_style_3",
+              "label": {
+                "en": "Upload a new image",
+                "ar": "تحميل صورة جديدة"
+              },
+              "info": "224px x 337px recommended"
+            },
+  		      {
+        			"type": "url",
+        			"id": "link_banner_first_style_3",
+              "label": {
+                "en": "Link image",
+                "ar": "رابط الصورة"
+              }
+  		      }
+  		    ]
+        },
+  	    {
+  	  	  "type": "style_4",
+          "name": {
+            "en": "Style 4",
+            "ar": "نمط 4"
+          },
+        	"settings": [
+  		      {
+              "type": "text",
+              "id": "title",
+              "label": {
+                "en": "Menu - Style 4",
+                "ar": "القائمة - النمط 4"
+              },
+              "default": "Menu - Style 4"
+            },
+  		      {
+              "type": "text",
+              "id": "megamenu_items_4",
+              "label": {
+                "en": "Mega Menu Items for Style 4",
+                "ar": "عناصر القائمة الضخمة للأسلوب 4"
+              },
+              "default": "Catalog"
+            },
+  		      {
+              "type": "link_list",
+              "id": "main_linklist_4",
+              "label": {
+                "en": "Collection",
+                "ar": "مجموعة"
+              }
+            }
+  		    ]
+        },
+  	    {
+  	  	  "type": "style_5",
+          "name": {
+            "en": "Style 5",
+            "ar": "نمط 5"
+          },
+        	"settings": [
+  		      {
+              "type": "text",
+              "id": "title",
+              "label": {
+                "en": "Menu - Style 5",
+                "ar": "القائمة - النمط 5"
+              },
+              "default": "Menu - Style 5"
+            },
+  		      {
+              "type": "text",
+              "id": "megamenu_items_5",
+              "label": {
+                "en": "Mega Menu Items for Style 5",
+                "ar": "عناصر القائمة الضخمة للأسلوب 5"
+              },
+              "default": "Catalog"
+            },
+  		      {
+              "type": "link_list",
+              "id": "main_linklist_5",
+              "label": {
+                "en": "Collection",
+                "ar": "مجموعة"
+              }
+            },
+  		      {
+              "type": "image_picker",
+              "id": "banner_first_style_5",
+              "label": {
+                "en": "Upload a new image",
+                "ar": "تحميل صورة جديدة"
+              },
+              "info": "610px x 350px recommended"
+            },
+  		      {
+        			"type": "url",
+        			"id": "link_banner_first_style_5",
+              "label": {
+                "en": "Link image 1",
+                "ar": "رابط الصورة 1"
+              }
+  		      },
+  		      {
+              "type": "image_picker",
+              "id": "banner_second_style_5",
+              "label": {
+                "en": "Upload a new image",
+                "ar": "تحميل صورة جديدة"
+              },
+              "info": "610px x 350px recommended"
+            },
+      		  {
+        			"type": "url",
+        			"id": "link_banner_second_style_5",
+              "label": {
+                "en": "Link image 2",
+                "ar": "رابط الصورة 2"
+              }
+      		  }
+  		    ]
+        }
+	  ]
+  }
+{% endschema %}
+
+{% javascript %}
+  class LocalizationForm extends HTMLElement {
+    constructor() {
+      super();
+      this.elements = {
+        input: this.querySelector('input[name="locale_code"], input[name="country_code"]'),
+        button: this.querySelector('button'),
+        panel: this.querySelector('ul'),
+      };
+      this.elements.button.addEventListener('click', this.openSelector.bind(this));
+      this.elements.button.addEventListener('focusout', this.closeSelector.bind(this));
+      this.addEventListener('keyup', this.onContainerKeyUp.bind(this));
+
+      this.querySelectorAll('a').forEach(item => item.addEventListener('click', this.onItemClick.bind(this)));
+    }
+
+    hidePanel() {
+      this.elements.button.setAttribute('aria-expanded', 'false');
+      this.elements.panel.setAttribute('hidden', true);
+    }
+
+    onContainerKeyUp(event) {
+      if (event.code.toUpperCase() !== 'ESCAPE') return;
+
+      this.hidePanel();
+      this.elements.button.focus();
+    }
+
+    onItemClick(event) {
+      event.preventDefault();
+      const form = this.querySelector('form');
+      this.elements.input.value = event.currentTarget.dataset.value;
+      if (form) form.submit();
+    }
+
+    openSelector() {
+      this.elements.button.focus();
+      this.elements.panel.toggleAttribute('hidden');
+      this.elements.button.setAttribute('aria-expanded', (this.elements.button.getAttribute('aria-expanded') === 'false').toString());
+    }
+
+    closeSelector(event) {
+      const shouldClose = event.relatedTarget && event.relatedTarget.nodeName === 'BUTTON';
+      if (event.relatedTarget === null || shouldClose) {
+        this.hidePanel();
+      }
+    }
+  }
+
+  customElements.define('localization-form', LocalizationForm);
+{% endjavascript %}

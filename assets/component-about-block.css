@@ -1,0 +1,343 @@
+.tvabout-block .grid {
+    margin-bottom: 0;
+    margin: 0 -15px;
+  }
+  
+  .tvabout-block .grid__item {
+    position: relative;
+  }
+
+    .tvabout-block--overlap .tvabout-block__media-item--middle {
+      align-self: center;
+    }
+@media screen and (min-width: 851px) {
+	.tvabout-block--overlap .tvabout-block__text-item {
+      display: flex;
+	  /* padding: 3rem 0; */
+    }
+  
+    .tvabout-block--overlap .tvabout-block__content {
+      height: auto;
+      width: calc(100% + 6rem);
+      min-width: calc(100% + 6rem);
+      transform: translate(-6rem, 0);
+    }
+}
+  
+  @media screen and (min-width: 750px) {
+    .tvabout-block__grid--reverse {
+      flex-direction: row-reverse;
+    }
+  }
+
+  /* .tvabout-block__media-item {
+      text-align: center;
+  } */
+  
+  .tvabout-block__media {
+    min-height: 100%;
+    overflow: visible;
+  }
+  
+  .tvabout-block__media--small {
+    height: 19.4rem;
+  }
+  
+  .tvabout-block__media--large {
+    height: 43.5rem;
+  }
+  
+  @media screen and (min-width: 750px) {
+    .tvabout-block__media--small {
+      height: 31.4rem;
+    }
+  
+    .tvabout-block__media--large {
+      height: 69.5rem;
+    }
+  }
+  
+  .tvabout-block__media--placeholder {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .tvabout-block__media--placeholder:after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(var(--color-foreground), 0.04);
+  }
+  
+  .tvabout-block__media--placeholder.tvabout-block__media--adapt {
+    height: 20rem;
+  }
+  
+  @media screen and (min-width: 750px) {
+    .tvabout-block__media--placeholder.tvabout-block__media--adapt {
+      height: 30rem;
+    }
+  }
+  
+  .tvabout-block__media--placeholder > svg {
+    position: absolute;
+    left: 50%;
+    max-width: 80rem;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    fill: currentColor;
+  }
+  
+  .tvabout-block__content {
+/*     align-items: flex-start; */
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: center;
+    align-self: center;
+    padding: 4rem calc(4rem / var(--font-body-scale)) 5rem;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .tvabout-block .grid__item::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+  }
+  
+  .tvabout-block:not(.tvabout-block--overlap) .tvabout-block__media-item:after {
+    border-radius: var(--media-radius);
+    box-shadow: var(--media-shadow-horizontal-offset)
+      var(--media-shadow-vertical-offset)
+      var(--media-shadow-blur-radius)
+      rgba(var(--color-shadow), var(--media-shadow-opacity));
+  }
+  
+  .tvabout-block:not(.tvabout-block--overlap) .tvabout-block__text-item:after {
+    border-radius: var(--text-boxes-radius);
+    box-shadow: var(--text-boxes-shadow-horizontal-offset)
+      var(--text-boxes-shadow-vertical-offset)
+      var(--text-boxes-shadow-blur-radius)
+      rgba(var(--color-shadow), var(--text-boxes-shadow-opacity));
+  }
+  
+  .tvabout-block .tvabout-block__media-item > * {
+    border-radius: var(--media-radius);
+    overflow: hidden;
+    box-shadow: var(--media-shadow-horizontal-offset)
+      var(--media-shadow-vertical-offset)
+      var(--media-shadow-blur-radius)
+      rgba(var(--color-shadow), var(--media-shadow-opacity));
+  }
+  
+  .tvabout-block .global-media-settings {
+    overflow: hidden !important;
+  }
+  
+  .tvabout-block .tvabout-block__text-item > * {
+    border-radius: var(--text-boxes-radius);
+    overflow: hidden;
+    box-shadow: var(--text-boxes-shadow-horizontal-offset)
+      var(--text-boxes-shadow-vertical-offset)
+      var(--text-boxes-shadow-blur-radius)
+      rgba(var(--color-shadow), var(--text-boxes-shadow-opacity));
+  }
+  
+  .tvabout-block:not(.tvabout-block--overlap) .tvabout-block__media-item > *,
+  .tvabout-block:not(.tvabout-block--overlap) .tvabout-block__text-item > * {
+    box-shadow: none;
+  }
+  
+  @media screen and (max-width: 749px) {
+    .tvabout-block.collapse-corners:not(.tvabout-block--overlap) .tvabout-block__media-item:after,
+    .tvabout-block.collapse-corners:not(.tvabout-block--overlap) .grid__item .tvabout-block__media,
+    .tvabout-block.collapse-corners:not(.tvabout-block--overlap) .tvabout-block__media img {
+      border-bottom-right-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+  
+    .tvabout-block.collapse-corners:not(.tvabout-block--overlap) .tvabout-block__text-item:after,
+    .tvabout-block.collapse-corners:not(.tvabout-block--overlap) .grid__item .tvabout-block__content {
+      border-top-left-radius: 0;
+      border-top-right-radius: 0;
+    }
+  
+    .tvabout-block.collapse-borders:not(.tvabout-block--overlap) .tvabout-block__content {
+      border-top: 0;
+    }
+  }
+  
+  .tvabout-block__content--mobile-right > * {
+    align-self: flex-end;
+    text-align: right;
+  }
+  
+  .tvabout-block__content--mobile-center > * {
+    align-self: center;
+    text-align: center;
+  }
+  
+  .tvabout-block--overlap .tvabout-block__content {
+	/* transform: translate(0 , -3rem); */
+    text-align: center;
+    width: 90%;
+    margin: 0 auto;
+  }
+  
+  @media screen and (min-width: 750px) {
+    .tvabout-block__grid--reverse .tvabout-block__content {
+      margin-left: auto;
+    }
+  
+    .tvabout-block__content--bottom {
+      justify-content: flex-end;
+      align-self: flex-end;
+    }
+  
+    .tvabout-block__content--top {
+      justify-content: flex-start;
+      align-self: flex-start;
+    }
+  
+    .tvabout-block__content--desktop-right > * {
+      align-self: flex-end;
+      text-align: right;
+    }
+  
+    .tvabout-block__content--desktop-left > * {
+      align-self: flex-start;
+      text-align: left;
+    }
+  
+    .tvabout-block__content--desktop-center > * {
+      align-self: center;
+      text-align: center;
+    }
+  
+    
+  
+    .tvabout-block--overlap .tvabout-block__grid--reverse .tvabout-block__content {
+      transform: translate(4rem, 0);
+    }
+  
+    .tvabout-block--overlap .tvabout-block__grid--reverse .tvabout-block__text-item {
+      justify-content: flex-end;
+    }
+  
+    .tvabout-block--overlap .tvabout-block__media-item--top {
+      align-self: flex-start;
+    }
+  
+  
+    .tvabout-block--overlap .tvabout-block__media-item--bottom {
+      align-self: flex-end;
+    }
+  
+    .tvabout-block__media-item--small,
+    .tvabout-block__media-item--large + .tvabout-block__text-item {
+      flex-grow: 0;
+    }
+  
+    .tvabout-block.collapse-corners:not(.tvabout-block--overlap) .grid:not(.tvabout-block__grid--reverse) .tvabout-block__media-item:after,
+    .tvabout-block.collapse-corners:not(.tvabout-block--overlap) .grid:not(.tvabout-block__grid--reverse) .tvabout-block__media,
+    .tvabout-block.collapse-corners:not(.tvabout-block--overlap) .grid:not(.tvabout-block__grid--reverse) .tvabout-block__media img,
+    .tvabout-block.collapse-corners:not(.tvabout-block--overlap) .tvabout-block__grid--reverse .tvabout-block__text-item:after,
+    .tvabout-block.collapse-corners:not(.tvabout-block--overlap) .tvabout-block__grid--reverse .tvabout-block__content,
+    .tvabout-block.collapse-corners:not(.tvabout-block--overlap) .tvabout-block__grid--reverse .tvabout-block__content:after {
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+  
+    .tvabout-block.collapse-corners:not(.tvabout-block--overlap) .grid:not(.tvabout-block__grid--reverse) .tvabout-block__text-item:after,
+    .tvabout-block.collapse-corners:not(.tvabout-block--overlap) .grid:not(.tvabout-block__grid--reverse) .tvabout-block__content,
+    .tvabout-block.collapse-corners:not(.tvabout-block--overlap) .grid:not(.tvabout-block__grid--reverse) .tvabout-block__content:after,
+    .tvabout-block.collapse-corners:not(.tvabout-block--overlap) .tvabout-block__grid--reverse .tvabout-block__media-item:after,
+    .tvabout-block.collapse-corners:not(.tvabout-block--overlap) .tvabout-block__grid--reverse .tvabout-block__media,
+    .tvabout-block.collapse-corners:not(.tvabout-block--overlap) .tvabout-block__grid--reverse .tvabout-block__media img {
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+  
+    .tvabout-block.collapse-borders:not(.tvabout-block--overlap) .grid:not(.tvabout-block__grid--reverse) .tvabout-block__content {
+      border-left: 0;
+    }
+  
+    .tvabout-block.collapse-borders:not(.tvabout-block--overlap) .tvabout-block__grid--reverse .tvabout-block__content {
+      border-right: 0;
+    }
+  }
+  
+  .tvabout-block:not(.collapse-corners, .tvabout-block--overlap) .tvabout-block__media-item {
+    z-index: 2;
+  }
+  
+  .tvabout-block__content {
+    border-radius: var(--text-boxes-radius);
+    box-shadow: var(--text-boxes-shadow-horizontal-offset)
+      var(--text-boxes-shadow-vertical-offset)
+      var(--text-boxes-shadow-blur-radius)
+      rgba(var(--color-shadow), var(--text-boxes-shadow-opacity));
+  }
+  
+  /* @media screen and (min-width: 990px) { */
+    .tvabout-block__content {
+      padding: 6rem 0rem 6rem;
+    }
+  /* } */
+  
+  .tvabout-block__content > .tvabout-block__text:empty ~ a {
+    margin-top: 2rem;
+  }
+  
+  .tvabout-block__content > :first-child:is(.tvabout-block__heading),
+  .tvabout-block__text--caption + .tvabout-block__heading,
+  .tvabout-block__text--caption:first-child {
+    margin-top: 0;
+  }
+  
+  .tvabout-block__content :last-child:is(.tvabout-block__heading),
+  .tvabout-block__text--caption {
+    margin-bottom: 0;
+  }
+  
+  .tvabout-block__content .button + .tvabout-block__text {
+    margin-top: 2rem;
+  }
+  
+  .tvabout-block__content .tvabout-block__text + .button {
+    margin-top: 3rem;
+  }
+  
+  .tvabout-block__heading {
+    word-break: break-word;
+    color: #000000;
+    margin-bottom: 30px;
+    font-weight: 400;
+    font-size: 48px;
+  }
+  
+  .tvabout-block__text p {
+    font-family: "DM Sans";
+    word-break: break-word;
+    color: #000000;
+    margin-top: 0;
+    font-size: 14px;
+    margin-bottom: 3rem;
+    width: 85%;
+    margin: 0 auto;
+  }
+  
+  /* check for flexbox gap in older Safari versions */
+  @supports not (inset: 10px) {
+    .tvabout-block .grid {
+      margin-left: 0;
+    }
+  }
+  

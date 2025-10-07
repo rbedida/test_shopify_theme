@@ -1,0 +1,202 @@
+<div id="jstv-quick-view-modal" class="modal tv-quick-view-modal quick-view jsquick-view">
+    <div class="tv-quick-view-overlay"></div>
+    <div class="tv-quickview-wrapper">
+        <div class="tv-quickview-main">
+            <div class="tv-quickview-head">
+                <a href="javascript:void(0)" id="tv-quick-view-close" class="jstv-quickview-close tv-quickview-close">X</a>
+            </div>
+            <div id="tv-quick-view-content" class="tvcmsquickview single-product">
+                <div class="product">
+                    <div class="product post-1321 type-product status-publish has-post-thumbnail product_cat-decor product_tag-modern product_tag-new first instock shipping-taxable purchasable product-type-simple">
+                        <div class="images">
+                            <a class="tvcmsquickview-main-image zoom">
+                            </a>
+                        </div>
+                        <div class="product-img images">
+                            <div class="jsquickview-featured-image product-photo-container"></div>
+                            <div class="tvmore-view-wrapper">
+                                <ul class="product-photo-thumbs quickview-more-views-owlslider owl-theme owl-carousel">
+                                </ul>
+                                <div class="tvcms-quickview-pagination-wrapper">
+                                    <div class="tv-quickview-prev tvcmsprev-btn">
+                                        <i class='material-icons'>&#xe314;</i>
+                                    </div>
+                                    <div class="tv-quickview-next tvcmsnext-btn">
+                                        <i class='material-icons'>&#xe315;</i>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                        </div>
+                        <div class="jstvdetail-box tvdetail-box">
+                            <div class="jstvavailable"></div>
+                            <div class="tv-quick-view-product-title jstv-quick-view-product-title">
+                                <a href="{{ product.url | within: collection }}">
+                                    <h4 class="tv-productmain-title"></h4>
+                                </a>
+                                <div class="tv-quick-view-product-description jstv-quick-view-product-description">
+                                    <p></p>
+                                </div>
+                                <form action="/cart/add" method="post" class="variants tvquick-view-inc-dic">
+                                    <div class="tvquick-view-price">
+                                        <span class="price jstvcmsquickview-Price-amount tvcmsquickview-Price-amount amount" id="jsQProductPrice">
+                                        </span>
+                                        <span class="jscompare-price" id="QComparePrice"></span>
+                                    </div>
+                                    <div class="tvquick-view-quntity-btn">
+                                        <div class="dec button qtyminus tvquick-dec-btn">-</div>
+                                        <input type="text" name="quantity" id="Qty" value="1" class="quantity qty text edgtf-quantity-input">
+                                        <div class="inc button qtyplus tvquick-incri-btn">+</div>
+                                    </div>
+                                    <button type="button" class="tvtheme-btn tvadd-to-cart-button jsadd-to-cart-btn">
+                                      <span> {{ 'products.product.add_to_cart' | t }} </span>
+                                    </button>
+                                    <select name='id' style="display:none"></select>
+                                    <div class="product-infor">
+                                        <p class="jsproduct-inventory">
+                                            <label>{{ 'products.product.availability' | t }}</label>
+                                            <span></span>
+                                        </p>
+                                    </div>
+                                    <div class="jstotal-price">
+                                        <label>{{ 'cart.general.subtotal' | t }}</label>
+                                        <span></span>
+                                    </div>
+                                    <div class="product_meta">
+                                        <div class="tvquick-type">
+                                            <label>{{ 'products.general.type' | t }}</label>
+                                            <span class="jstvproducttype"></span>
+                                        </div>
+                                        <div class="tvquick-vendor">
+                                            <label>{{ 'products.general.vendor' | t }}</label>
+                                            <span class="jstvproductvendor"></span></div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="package">
+</div>
+<script type="text/javascript">
+Shopify.doNotTriggerClickOnThumb = false;
+
+var selectCallbackQuickview = function(variant, selector) {
+    var productItem = jQuery('.package .tvdetail-box');
+    addToCart = productItem.find('.jsadd-to-cart-btn')
+    productPrice = productItem.find('.price'),
+    comparePrice = productItem.find('.jscompare-price'),
+    totalPrice = productItem.find('.jstotal-price span'),
+    inventory = productItem.find('.jsproduct-inventory');
+
+    if (variant) {
+        if (variant.available) {
+            // We have a valid product variant, so enable the submit button
+            addToCart.removeClass('disabled').removeAttr('disabled');
+
+        } else {
+            // Variant is sold out, disable the submit button
+            addToCart.val('Sold Out').addClass('disabled').attr('disabled', 'disabled');
+        }
+
+        // Regardless of stock, update the product price
+        productPrice.html(Shopify.formatMoney(variant.price, "{{ shop.money_format }}"));
+
+        // Also update and show the product's compare price if necessary
+        if (variant.compare_at_price > variant.price) {
+            comparePrice
+                .html(Shopify.formatMoney(variant.compare_at_price, "{{ shop.money_format }}"))
+                .show();
+            productPrice.addClass('on-sale');
+        } else {
+            comparePrice.hide();
+            productPrice.removeClass('on-sale');
+        }
+
+        //update variant inventory
+
+        var inventoryInfo = productItem.find('.jsproduct-inventory span');
+        if (variant.available) {
+            if (variant.inventory_management != null) {
+                inventoryInfo.text(window.in_stock);
+                inventoryInfo.addClass('items-count');
+                inventoryInfo.removeClass('many-in-stock');
+                inventoryInfo.removeClass('out-of-stock');
+                inventoryInfo.removeClass('unavailable');
+            } else {
+                inventoryInfo.text(window.many_in_stock);
+                inventoryInfo.addClass('many-in-stock')
+                inventoryInfo.removeClass('items-count');
+                inventoryInfo.removeClass('out-of-stock');
+                inventoryInfo.removeClass('unavailable');
+            }
+        } else {
+            inventoryInfo.addClass('out-of-stock')
+            inventoryInfo.text(window.out_of_stock);
+            inventoryInfo.removeClass('items-count');
+            inventoryInfo.removeClass('many-in-stock');
+            inventoryInfo.removeClass('unavailable');
+        }
+
+
+        /*recaculate total price*/
+        //try pattern one before pattern 2
+        var regex = /([0-9]+[.|,][0-9]+[.|,][0-9]+)/g;
+        var unitPriceTextMatch = jQuery('.package .jsquick-view .price').text().match(regex);
+
+        if (!unitPriceTextMatch) {
+            regex = /([0-9]+[.|,][0-9]+)/g;
+            unitPriceTextMatch = jQuery('.package .jsquick-view .price').text().match(regex);
+        }
+
+
+        if (unitPriceTextMatch) {
+            var unitPriceText = unitPriceTextMatch[0];
+            var unitPrice = unitPriceText.replace(/[.|,]/g, '');
+            var quantity = parseInt(jQuery('.package .jsquick-view input[name=quantity]').val());
+            var totalPrice = unitPrice * quantity;
+
+            var totalPriceText = Shopify.formatMoney(totalPrice, window.money_format);
+            regex = /([0-9]+[.|,][0-9]+[.|,][0-9]+)/g;
+            if (!totalPriceText.match(regex)) {
+                regex = /([0-9]+[.|,][0-9]+)/g;
+            }
+            totalPriceText = totalPriceText.match(regex)[0];
+
+            var regInput = new RegExp(unitPriceText, "g");
+
+            var totalPriceHtml = jQuery('.package .jsquick-view .price').html().replace(regInput, totalPriceText);
+            // console.log(totalPriceHtml);
+            jQuery('.package .jsquick-view .jstotal-price span').html(totalPriceHtml);
+        }
+        /*end of price calculation*/
+
+
+         
+
+        Currency.convertAll('{{ shop.currency }}', jQuery('#currencies').val(), 'span.money', 'money_format');
+
+        /*begin variant image*/
+        if (variant && variant.featured_image) {
+            var newImage = Shopify.resizeImage(variant.featured_image.src, 'large');
+            newImage = newImage.replace(/https?:/, '');
+            $('.package .jsquick-view .jsquickchangemage').attr('src', newImage);
+        }
+
+        /*end of variant image*/
+    } else {
+        // The variant doesn't exist. Just a safegaurd for errors, but disable the submit button anyway
+        addToCart.text('Unavailable').addClass('disabled').attr('disabled', 'disabled');
+        var inventoryInfo = productItem.find('.jsproduct-inventory span');
+        inventoryInfo.addClass("unavailable");
+        inventoryInfo.removeClass("many-in-stock");
+        inventoryInfo.removeClass("items-count");
+        inventoryInfo.removeClass("out-of-stock");
+        inventoryInfo.text(window.unavailable);
+    }
+};
+</script>

@@ -1,0 +1,253 @@
+*::-webkit-scrollbar-thumb {
+    background-color: #maincolor1;
+}
+.tvtestimonial-title a,
+.tvcms-header-menu .tvsignin-link a:hover,
+.tvdropdown-menu-my-account .tvwishlist-count-product:hover .tvwishlist-label,
+.tvdropdown-menu-my-account .tvcompare-product:hover .tvcompare-label,
+.tvdropdown-menu-my-account .tvwishlist-count-product:hover .tvwishlist-counter,
+.tvdropdown-menu-my-account .tvcompare-product:hover .tvdesktop-view-compare-name,
+/* .tvcmscurrency-wrapper:hover .localization-form:only-child .localization-form__select, */
+.tvcmscurrency-wrapper:hover .tv-currency-btn i,
+.footer-block__details-content .list-menu__item--link:hover,
+.tv-videoblock-video-playbtn:hover i,
+.tvtestimonial-list h3,
+.widget_product_categories .tvleft-product-content-info ul li:hover a
+/* .tvtestimonial-left-card__info h6 */
+{
+	color: #maincolor1;
+}
+
+.tvdropdown-menu-my-account .tvlogin-wrapper:hover .tvlogin-label,
+.site-nav-dropdown .col-1 ul.dropdown li a:hover,
+.site-nav li.tvmenu-dropdown ul.site-nav-dropdown li:hover a,
+.tvcmscurrency-wrapper:hover .localization-form:only-child .localization-form__select,
+.tvcompare-product-link:hover .tvdesktop-view-compare-name span,
+.tvcustomer-service .tvcustomer-service-list__item:hover .tvcustomer-service-card__info h3,
+.tvmyaccount-dropdown .tvmyaccount-dropdown-btn:hover a span,
+.tvdesktop-wishlist:hover .tvwishlist-counter .tvwishlist-label,
+#pt_vmegamenu .pt_ver_menu:hover .parentMenu a span,
+#pt_vmegamenu .pt_ver_menu:hover .parentMenu a:after,
+.tvtestimonial-list h3 {
+	color: #maincolor2;
+}
+
+/* .tvdropdown-menu-my-account .tvlogin-wrapper:hover svg path, */
+.tvdropdown-menu-my-account .tvwishlist-count-product:hover svg path,
+.tvdropdown-menu-my-account .tvcompare-product:hover svg path {
+	fill: #maincolor1 !important;
+	stroke: #maincolor1 !important;
+}
+
+.tvdropdown-menu-my-account .tvlogin-wrapper:hover svg path{
+   fill: #maincolor2 !important;
+	stroke: #maincolor2 !important;
+}
+
+::selection, 
+.tvmain-slider-next-pre-btn .tvcmsmain-prev,
+.tvmain-slider-next-pre-btn .tvcmsmain-next,
+.tvcmsblog-home-pagination-wrapper .tvcmsblog-home-slider-prev i,
+.tvcms-testimonial-pagination-wrapper .tvtestimonial-prev i,
+.tvrelated-pagination-wrapper .tvcmsrelated-prev i,
+.tvspecial-pagination-wrapper .tvspecial-prev i,
+.tvblog-content-box .tvdate-time .tvday-time,
+.tvcmsmain-block .tvmain-block-btn button,
+.tvcmsblog-home-pagination-wrapper .tvcmsblog-home-slider-next i,
+.tvcms-testimonial-pagination-wrapper .tvtestimonial-next i,
+.tvrelated-pagination-wrapper .tvcmsrelated-next i,
+.tvspecial-pagination-wrapper .tvspecial-next i,
+.tvcmsnewsletter-scription .tvnewsletter-btn-submit,
+.tvtestimonial-content-box .owl-dots .owl-dot.active,
+/* .tvsearch-main-box .tvsearch-inner-contect .tvsearch-submit-btn:hover, */
+.tvproduct-wrapper .tvproduct-hover-btn .tvproduct-quick-btn, 
+.tvproduct-wrapper .tvproduct-hover-btn .tvproduct-cart-btn, 
+.tvproduct-wrapper .tvproduct-hover-btn .tvproduct-wishlist-btn,
+.tvproduct-wrapper .tvproduct-hover-btn .tvproduct-compare-btn,
+.tvtheme-btn, 
+.button.tvtheme-btn,
+button.tvtheme-btn,
+.tvtheme-btn:hover:after, 
+.button.tvtheme-btn:hover:after, 
+button.tvtheme-btn:hover:after,
+.tvslider-list-slider.owl-theme .owl-dots .owl-dot span,
+.tvslider-list-slider.owl-theme .owl-dots .owl-dot.active span, 
+.tvslider-list-slider.owl-theme .owl-dots .owl-dot:hover span,
+.tvheader-add-to-cart .tvcart-view-checkout-btn .tvaad-to-cart-Checkout-btn,
+.tvheader-add-to-cart .tvcart-view-checkout-btn .tvaad-to-cart-view-btn:before,
+.announcement-bar.gradient,
+.tvcmstheme-control .tvtheme-control-icon:hover,
+.tvbottom-to-top:hover,
+.tvcmsNewsLetterPopup-i .tvclose-btn:hover,
+.tvadd-to-cart-count .tvcart-count,
+.tvcategoryslider-card__info h3:after,
+.owl-theme .owl-dots .owl-dot.active span, 
+.owl-theme .owl-dots .owl-dot:hover span,
+.tvadd-to-cart-count,
+.footer__content-bottom,
+.tvslider-pagination-wrapper .tvcmsprev-btn:hover, 
+.tvslider-pagination-wrapper .tvcmsnext-btn:hover,
+/* .tvtab-title-wrapper .tvtabs-products li:hover,  */
+.tvtab-title-wrapper .tvtabs-products li.active,
+.tvdate-time {
+    background-color: #maincolor1;
+}
+
+.tvtheme-btn:hover,
+.tvslider-list-slider.owl-theme .owl-dots .owl-dot.active span:after, 
+.tvslider-list-slider.owl-theme .owl-dots .owl-dot:hover span:after,
+.tvslider-list-slider.owl-theme .owl-dots .owl-dot span,
+.tvheader-add-to-cart .tvcart-view-checkout-btn .tvaad-to-cart-Checkout-btn,
+.tvheader-add-to-cart .tvcart-view-checkout-btn .tvaad-to-cart-view-btn,
+.tvcmsblog-home-pagination-wrapper .tvcmsblog-home-slider-prev,
+.tvrelated-pagination-wrapper .tvcmsrelated-prev,
+.tvspecial-pagination-wrapper .tvspecial-prev,
+.tvcmsmain-block .tvmain-block-btn a,
+.tvtestimonials-home .tvcms-testimonial-pagination-wrapper .tvtestimonial-next,
+.tvcmsblog-home-pagination-wrapper .tvcmsblog-home-slider-next,
+.tvrelated-pagination-wrapper .tvcmsrelated-next,
+.tvspecial-pagination-wrapper .tvspecial-next,
+.tvmain-slider-next-pre-btn i:before,
+.blog__posts .card-wrapper:hover .article-card .card__information .h2 .full-unstyled-link {
+	border-color: #maincolor1;
+}
+.tvtab-title-wrapper .tvtabs-products li span:after{
+	border-color: #maincolor1 transparent transparent transparent;
+}
+
+.tvcategoryslider-card:hover a{
+  border-color: #maincolor2;
+}
+/************************Bg Color 2**************************/
+
+.site-nav>li:hover>a:before,
+.tv-category-title-wrapper h4:before,
+.content-vermagemenu h2:before,
+.tvmain-title:before,
+.tvtabs-products .tvtab-name:before,
+.tvwishlist-count-number,
+.tvproduct-wrapper .tvproduct-hover-btn .tvproduct-quick-btn:hover,
+.tvproduct-wrapper .tvproduct-hover-btn .tvproduct-cart-btn:hover,
+.tvproduct-wrapper .tvproduct-hover-btn .tvproduct-wishlist-btn:hover,
+.tvproduct-wrapper .tvproduct-hover-btn .tvproduct-compare-btn:hover,
+.tvproduct-wrapper .tvdicount-price .tvdiscount-price-lable,
+.tvwishlist-count-product .tvwishlist-counter .tvwishlist-count-number,
+.tvcompare-product .tvcompare-product-link .tvcompare-count-product,
+.tvadd-to-cart-count,
+.tvtheme-btn:hover:after,
+.button.tvtheme-btn:hover:after,
+button.tvtheme-btn:hover:after,
+.tvblog-content-box .tvdate-time .tvmonth-time,
+.tvcmsimagegallery-slider .tvimagegallery-slider-wrapper-info .tvgallery-image-hover:before{
+	background-color: #maincolor2;
+}
+
+
+
+
+/************************Color 2**************************/
+
+.tvcategoryslider-card:hover .tvcategoryslider-card__info h3,
+.tvcms-main-title .tvmain-title .tvsub-title,
+.tvservices-content-box .tvservice-dec,
+.footer .tvfooter-inner .tvfooter-top .tvcmsfooter-title,
+.tvmain-block-info-wrapper .tvmain-block-title h2{
+	color: #maincolor2;
+}
+
+
+.tvtheme-btn span, .button.tvtheme-btn span, button.tvtheme-btn span,
+.tvcmstheme-control .tvtheme-control-icon:hover i, .tvbottom-to-top:hover i,
+::selection,
+.tvbottom-to-top:hover i,
+.announcement-bar__link .announcement-bar__message,
+.tvcmstheme-control .tvtheme-control-icon:hover i,
+.tvadd-to-cart-count .tvcart-count,
+.tvproduct-cart-btn .tvadd-to-cart .tvproduct-add-to-cart-label,
+.tvheader-add-to-cart .tvcart-view-checkout-btn .tvaad-to-cart-Checkout-btn,
+.tvheader-add-to-cart .tvcart-view-checkout-btn .tvaad-to-cart-view-btn:hover,
+/* .tvtheme-btn:hover span, 
+.button.tvtheme-btn:hover span, 
+button.tvtheme-btn:hover span, */
+.tvslider-pagination-wrapper .tvcmsprev-btn:hover i, 
+.tvslider-pagination-wrapper .tvcmsnext-btn:hover i,
+.tvtab-title-wrapper .tvtabs-products li.active span,
+.tvdate-time .circle-divider-2,
+.tvproduct-wrapper .tvproduct-hover-btn .tvproduct-cart-btn:hover i {
+	color: #maincolortext1;
+}
+
+.tvdesktop-wishlist:hover .tvwishlist-counter span,
+.tvtab-title-wrapper .tvtabs-products li:hover span,
+.tvtheme-btn:hover span, 
+.button.tvtheme-btn:hover span, 
+button.tvtheme-btn:hover span,
+.tvwishlist-count-number,
+.tvadd-to-cart-count{
+	color: #maincolortext2;
+}
+
+/* .tvcompare-product-link:hover .tvcompare-icon svg path, */
+.tvcmscurrency-wrapper:hover .tv-currency-btn svg path {
+	fill: #maincolor1 !important;
+}
+
+/* .tvproduct-wrapper .tvproduct-hover-btn .tvproduct-cart-btn:hover svg path,  */
+.tvproduct-wrapper .tvproduct-hover-btn .tvproduct-quick-btn:hover svg path,
+.tvsearch-main-box .tvsearch-inner-contect .tvsearch-submit-btn:hover svg path {
+	fill: #maincolortext2 !important;
+    stroke: #maincolortext2 !important;
+}
+
+.tvproduct-wrapper .tvproduct-hover-btn .tvproduct-cart-btn svg path:nth-child(2),
+.tvproduct-wrapper .tvproduct-hover-btn .tvproduct-cart-btn svg path:nth-child(3),
+.tvproduct-wrapper .tvproduct-hover-btn .tvproduct-cart-btn svg path:nth-child(4),
+.tvproduct-wrapper .tvproduct-hover-btn .tvproduct-cart-btn svg path:nth-child(5),
+.tvcmsnewsletterpopup .tvclose-btn:hover svg,
+.tvproduct-add-to-cart svg.add-cart path ,
+/* .tvproduct-wrapper .tvproduct-hover-btn .tvproduct-cart-btn svg path, */
+.tvproduct-wrapper .tvproduct-hover-btn .tvproduct-wishlist-btn svg path,
+.tvproduct-wrapper .tvproduct-hover-btn .tvproduct-compare-btn svg path,
+.tvproduct-wrapper .tvproduct-hover-btn .tvproduct-quick-btn svg path,
+.list-social__item .list-social__link svg path,
+.tvsearch-main-box .tvsearch-inner-contect .tvsearch-submit-bt:hover svg g circle {
+	fill: #maincolortext1 !important;
+}
+
+.tvproduct-wrapper .tvproduct-hover-btn .tvproduct-cart-btn:hover svg path:nth-child(2),
+.tvproduct-wrapper .tvproduct-hover-btn .tvproduct-cart-btn:hover svg path:nth-child(3),
+.tvproduct-wrapper .tvproduct-hover-btn .tvproduct-cart-btn:hover svg path:nth-child(4),
+.tvproduct-wrapper .tvproduct-hover-btn .tvproduct-cart-btn:hover svg path:nth-child(5),
+.tvcmsnewsletterpopup .tvclose-btn svg,
+.tvproduct-wrapper .tvproduct-hover-btn .tvproduct-wishlist-btn:hover svg path,
+.tvproduct-wrapper .tvproduct-hover-btn .tvproduct-compare-btn:hover svg path{
+   fill: #maincolortext2 !important;
+}
+
+.tvheader-add-to-cart:hover .tvheader-add-to-cart-wrapper .tvaddto-cart-button svg g ellipse,
+.tvmyaccount-dropdown .tvmyaccount-dropdown-btn:hover a svg,
+.tvdesktop-wishlist:hover .tvwishlist-icon svg path{
+     stroke: #maincolor2 !important;
+}
+
+.tvcmscurrency-wrapper:hover .localization-form:only-child .localization-form__select svg g path,
+.tvcompare-product-link:hover .tvcompare-icon svg path,
+.tvheader-add-to-cart:hover .tvheader-add-to-cart-wrapper .tvaddto-cart-button svg,
+/* .localization-form__select .icon-caret,  */
+.tvcmscurrency-wrapper .disclosure:hover .localization-form__select svg
+{
+    	fill: #maincolor2 !important;
+}
+
+
+tvproduct-cart-btn .tvproduct-add-to-cart svg.add-cart g path:nth-child(1),
+/* .tvproduct-wrapper .tvproduct-hover-btn .tvproduct-cart-btn:hover svg path, */
+.tvproduct-wrapper .tvproduct-hover-btn .tvproduct-cart-btn svg path, 
+.tvproduct-cart-btn:hover .tvproduct-add-to-cart svg.add-cart g path:nth-child(1), 
+.tvproduct-cart-btn:hover .tvproduct-add-to-cart svg.add-cart g path:nth-child(1) {
+    stroke: #maincolortext1 !important;
+}
+
+.tvproduct-wrapper .tvproduct-hover-btn .tvproduct-cart-btn:hover svg path{
+    stroke: #maincolortext2 !important;
+}

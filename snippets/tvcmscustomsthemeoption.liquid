@@ -1,0 +1,290 @@
+<div class="tvcmstheme-control">
+    <div class="tvtheme-control">
+        {% if settings.tcmsfrontside_theme_setting_show %}
+        <div class="tvtheme-control-icon"><i class="material-icons" aria-hidden="true">&#xe8b8;</i></div>
+        {% endif %}
+        <div class="tvtheme-control-wrapper">
+            <div>
+                <div class="tvtheme-control-title-name"></div>
+                <div class="tvtheme-control-title-name-reset-btn">
+                    <p>{{ 'general.themelanguage.theme_option' | t }}</p>
+                </div>  
+            </div>
+            <table>
+                <tbody>
+                    <tr class="tvselect-theme tvall-theme-content">
+                        <td>
+                            <div class="tvselect-theme-name">{{ 'general.themelanguage.theme_option' | t }}</div>
+                          	<select class="tvselect-theme-select" id="select_theme">
+                                <option value="" data-color="" data-color-two="">{{ 'general.themelanguage.theme' | t }} 1</option>
+                                <option value="theme2" data-color="#ffd741" data-color-two="#e40046">{{ 'general.themelanguage.theme' | t }} 2</option>
+                                <option value="theme3" data-color="#064169" data-color-two="#f47124">{{ 'general.themelanguage.theme' | t }} 3</option>
+                                <option value="theme4" data-color="#C80436" data-color-two="#333333">{{ 'general.themelanguage.theme' | t }} 4</option>
+                                <option value="theme_custom" data-color="">{{ 'general.themelanguage.custom' | t }}</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr class="tvtheme-color-one tvall-theme-content" style="display: none;">
+                        <td>
+                            <div class="tvcolor-theme-name">{{ 'general.themelanguage.custome_color' | t }} 1</div>
+                            <div class="tvtheme-color-box">
+                              	<label for="themecolor1" class="tvtheme-label-wrapper">
+                                  <span class="tvtheme-label">Theme Color</span>
+                                </label>
+                                <div class="minicolors minicolors-theme-default minicolors-position-bottom minicolors-position-left">
+                                  <input type="text" id="themecolor1" class="tvtheme-color-box-1 minicolors-input" data-control="saturation" size="7">                       
+                                  <span class="minicolors-swatch minicolors-sprite minicolors-input-swatch">
+                                    <span class="minicolors-swatch-color"></span>
+                                  </span>
+                                    <div class="minicolors-panel minicolors-slider-hue">
+                                        <div class="minicolors-slider minicolors-sprite">
+                                            <div class="minicolors-picker" style="top: 0px;"></div>
+                                        </div>
+                                        <div class="minicolors-opacity-slider minicolors-sprite">
+                                            <div class="minicolors-picker"></div>
+                                        </div>
+                                        <div class="minicolors-grid minicolors-sprite" style="background-color: rgb(255, 0, 0);">
+                                            <div class="minicolors-grid-inner"></div>
+                                            <div class="minicolors-picker" style="top: 150px; left: 0px;">
+                                                <div></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr class="tvtheme-color-one tvall-theme-content" style="display: none;">
+                        <td>
+                            <div class="tvcolor-theme-name">{{ 'general.themelanguage.custome_color' | t }} 2</div>
+                            <div class="tvtheme-color-box">
+                                <label for="themecolor2" class="tvtheme-label-wrapper">
+                                    <span class="tvtheme-label">Theme Color</span>
+                                  </label>
+                                <div class="minicolors minicolors-theme-default minicolors-position-bottom minicolors-position-left">
+                                    <input type="text" id="themecolor2" class="tvtheme-color-box-2 minicolors-input" data-control="saturation" size="7">
+                                    <span class="minicolors-swatch minicolors-sprite minicolors-input-swatch">
+                                      <span class="minicolors-swatch-color"></span>
+                                    </span>
+                                    <div class="minicolors-panel minicolors-slider-hue">
+                                        <div class="minicolors-slider minicolors-sprite">
+                                            <div class="minicolors-picker" style="top: 0px;"></div>
+                                        </div>
+                                        <div class="minicolors-opacity-slider minicolors-sprite">
+                                            <div class="minicolors-picker"></div>
+                                        </div>
+                                        <div class="minicolors-grid minicolors-sprite" style="background-color: rgb(255, 0, 0);">
+                                            <div class="minicolors-grid-inner"></div>
+                                            <div class="minicolors-picker" style="top: 150px; left: 0px;">
+                                                <div></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                  
+                  	{% comment %}
+                  
+                    <tr class="tvtheme-box-layout tvall-theme-content">
+                        <td>
+                            <div class="tvtheme-layout-name">{{ 'general.themelanguage.box_layout' | t }}</div>
+                            <label class="checkbox-inline tvtheme-option tvtheme-box-layout-option" >
+                                <input type="checkbox" data-toggle="toggle">
+                            </label>
+                        </td>
+                    </tr>
+                  	{% endcomment %}
+	
+                    <tr class="tvtheme-box-layout tvall-theme-content">
+                        <td>
+                            <div class="tvtheme-layout-name">{{ 'general.themelanguage.box_layout' | t }}</div>
+                            <div class="box checkbox-inline tvtheme-option ">
+                                <input type="checkbox" id="box-layout-option" class="tvtheme-box-layout-option" >
+                                <label  for="box-layout-option" class="tvtheme-option" data-text="off" data-text-on="on">
+                                </label>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr class="tvtheme-background-patten tvall-theme-content" style="display: none;">
+                        <td>
+                            <div class="tvtheme-background-pattern-name">{{ 'general.themelanguage.background_pattern' | t }}</div>
+                            <div class="tvtheme-all-pattern-wrapper">
+                                <div class="tvtheme-all-pattern">
+                                    <div class="tvtheme-pattern-image tvtheme-pattern-image1"  data-img="pattern1.png"></div>
+                                    <div class="tvtheme-pattern-image tvtheme-pattern-image2"  data-img="pattern2.png"></div>
+                                    <div class="tvtheme-pattern-image tvtheme-pattern-image3"  data-img="pattern3.png"></div>
+                                    <div class="tvtheme-pattern-image tvtheme-pattern-image4"  data-img="pattern4.png"></div>
+                                </div>
+                            </div>
+                            <p class="notice">{{ 'general.themelanguage.customer_background' | t }}</p>
+                        </td>
+                    </tr>
+                    <tr class="tvtheme-background-color tvall-theme-content">
+                        <td>
+                            <div class="tvbgcolor-theme-name">
+                                {{ 'general.themelanguage.background_color' | t }}
+                            </div>
+                            <div class="tvtheme-bgcolor-box">
+                                <input type="text" id="themebgcolor2" data-control="saturation" class="tvtheme-bgcolor-box-2">
+                            </div>
+                        </td>
+                    </tr>
+                    {%- comment -%}
+                    <tr class="tvtheme-background-layout tvtall-theme-content">
+                        <td>
+                            <div class="tvtheme-layout-name">{{ 'general.themelanguage.body_background' | t }}</div>
+                            <label class="checkbox-inline tvtheme-option tvtheme-body-background">
+                                <input type="checkbox" data-toggle="toggle" class="tvtheme-body-background-option">
+                            </label>
+                        </td>
+                    </tr>
+                    {%- endcomment -%}
+                    <tr class="tvtheme-background-layout tvtall-theme-content">
+                        <td>
+                            <div class="tvtheme-layout-name">{{ 'general.themelanguage.body_background' | t }}</div>
+                            <div class="box checkbox-inline tvtheme-option">
+                                <input type="checkbox" id="body-background-option" class="tvtheme-body-background-option">
+                                <label for="body-background-option" class="tvtheme-option" data-text="off" data-text-on="on">
+                                </label>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr class="tvtheme-body-bgcolor tvtall-theme-content">
+                        <td>
+                            <div class="tvtbody-bgcolor-theme-name tvtheme-layout-name">{{ 'general.themelanguage.body_background_color' | t }}</div>
+                            <div class="tvtheme-color-box">
+                                <input type="text" id="themebodybgcolor" class="tvtheme-bgcolor" data-control="saturation">
+                            </div>
+                        </td>
+                    </tr>
+                    <tr class="tvtheme-body-background-patten tvtall-theme-content">
+                        <td>
+                            <div class="tvtheme-body-background-pattern-name">{{ 'general.themelanguage.body_background_pattern' | t }}</div>
+                            <div class="tvtheme-all-body-pattern-wrapper">
+                                <div class="tvtheme-all-body-pattern">
+                                    <div id="bodypattern1" class="tvtheme-body-pattern-image tvtheme-pattern-image1"  data-img="pattern1.png"></div>
+                                    <div id="bodypattern2" class="tvtheme-body-pattern-image tvtheme-pattern-image2"  data-img="pattern2.png"></div>
+                                    <div id="bodypattern3" class="tvtheme-body-pattern-image tvtheme-pattern-image3"  data-img="pattern3.png"></div>
+                                    <div id="bodypattern4" class="tvtheme-body-pattern-image tvtheme-pattern-image4"  data-img="pattern4.png"></div>
+                                    
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr class="tvselect-title-font-1 tvall-theme-content">
+                        <td>
+                            <div class="tvselect-title-font-1-name tvtheme-layout-name">
+                                {{ 'general.themelanguage.title_font_family' | t }}
+                            </div>
+                            <select class="tvselect-title-font-1-select" id="select_title_font_1">
+                                <option value="" data-font-link="">Default</option>
+                                <option value="Baloo Bhaijaan" data-font-link="https://fonts.googleapis.com/css?family=Baloo+Bhaijaan">Baloo Bhaijaan</option>
+                                <option value="Coda" data-font-link="https://fonts.googleapis.com/css?family=Coda:400,800">Coda</option>
+                                <option value="Corben" data-font-link="https://fonts.googleapis.com/css?family=Corben:400,700">Corben</option>
+                                <option value="Concert One" data-font-link="https://fonts.googleapis.com/css?family=Concert+One">Concert One</option>
+                                <option value="Contrail One" data-font-link="https://fonts.googleapis.com/css?family=Contrail+One">Contrail One</option>
+                                <option value="Fredericka The Great" data-font-link="https://fonts.googleapis.com/css?family=Fredericka+the+Great">Fredericka The Great</option>
+                                <option value="Gugi" data-font-link="https://fonts.googleapis.com/css?family=Gugi">Gugi</option>
+                                <option value="Galada" data-font-link="https://fonts.googleapis.com/css?family=Galada">Galada</option>
+                                <option value="IBM Plex Sans" data-font-link="https://fonts.googleapis.com/css?family=IBM+Plex+Sans:100,200,300,400,500,600,700">IBM Plex Sans</option>
+                                <option value="Lobster" data-font-link="https://fonts.googleapis.com/css?family=Lobster">Lobster</option>
+                                <option value="Lily Script One" data-font-link="https://fonts.googleapis.com/css?family=Lily+Script+One">Lily Script One</option>
+                                <option value="Merriweather" data-font-link="https://fonts.googleapis.com/css?family=Merriweather:300,400,700,900">Merriweather</option>
+                                <option value="Montserrat" data-font-link="https://fonts.googleapis.com/css?family=Montserrat:100,200,300,400,500,600,700,800,900">Montserrat</option>
+                                <option value="Merienda One" data-font-link="https://fonts.googleapis.com/css?family=Merienda+One">Merienda One</option>
+                                <option value="Oleo Script" data-font-link="https://fonts.googleapis.com/css?family=Oleo+Script:400,700">Oleo Script</option>
+                                <option value="PT Serif" data-font-link="https://fonts.googleapis.com/css?family=PT+Serif:400,700">PT Serif</option>
+                                <option value="Patua One" data-font-link="https://fonts.googleapis.com/css?family=Patua+One">Patua One</option>
+                                <option value="Playfair Display" data-font-link="https://fonts.googleapis.com/css?family=Playfair+Display:400,700,900">Playfair Display</option>
+                                <option value="Rye" data-font-link="https://fonts.googleapis.com/css?family=Rye">Rye</option>
+                                <option value="Rubik" data-font-link="https://fonts.googleapis.com/css?family=Rubik:300,400,500,700,900">Rubik</option>
+                                <option value="Righteous" data-font-link="https://fonts.googleapis.com/css?family=Righteous">Righteous</option>
+                                <option value="Ribeye Marrow" data-font-link="https://fonts.googleapis.com/css?family=Ribeye+Marrow">Ribeye Marrow</option>
+                                <option value="Sriracha" data-font-link="https://fonts.googleapis.com/css?family=Sriracha">Sriracha</option>
+                                <option value="Yeseva One" data-font-link="https://fonts.googleapis.com/css?family=Yeseva+One">Yeseva One</option>
+                                <option value="Zcool QingKe HuangYou" data-font-link="https://fonts.googleapis.com/css?family=ZCOOL+QingKe+HuangYou">Zcool QingKe HuangYou</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr class="tvtheme-title-color tvall-theme-content">
+                        <td>
+                            <div class="tvtheme-title-color tvtheme-layout-name">{{ 'general.themelanguage.title_color' | t }}</div>
+                            <div class="tvtheme-color-box">
+                                <input type="text" id="themeCustomTitleColor" class="tvtheme-custom-title-color" data-control="saturation">
+                              	<label for="themecolor1" class="tvtheme-label-wrapper">
+                                  <span class="tvtheme-label">Theme Color</span>
+                                </label>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr class="tvselect-title-font-2 tvall-theme-content">
+                        <td>
+                            <div class="tvselect-title-font-2-name tvtheme-layout-name">{{ 'general.themelanguage.theme' | t }}</div>
+                            <select class="tvselect-title-font-2-select" id="select_title_font_2">
+                                <option value="" data-font-link="">Default</option>
+                                <option value="Baloo Bhaijaan" data-font-link="https://fonts.googleapis.com/css?family=Baloo+Bhaijaan">Baloo Bhaijaan</option>
+                                <option value="Coda" data-font-link="https://fonts.googleapis.com/css?family=Coda:400,800">Coda</option>
+                                <option value="Corben" data-font-link="https://fonts.googleapis.com/css?family=Corben:400,700">Corben</option>
+                                <option value="Concert One" data-font-link="https://fonts.googleapis.com/css?family=Concert+One">Concert One</option>
+                                <option value="Contrail One" data-font-link="https://fonts.googleapis.com/css?family=Contrail+One">Contrail One</option>
+                                <option value="Fredericka The Great" data-font-link="https://fonts.googleapis.com/css?family=Fredericka+the+Great">Fredericka The Great</option>
+                                <option value="Gugi" data-font-link="https://fonts.googleapis.com/css?family=Gugi">Gugi</option>
+                                <option value="Galada" data-font-link="https://fonts.googleapis.com/css?family=Galada">Galada</option>
+                                <option value="IBM Plex Sans" data-font-link="https://fonts.googleapis.com/css?family=IBM+Plex+Sans:100,200,300,400,500,600,700">IBM Plex Sans</option>
+                                <option value="Lobster" data-font-link="https://fonts.googleapis.com/css?family=Lobster">Lobster</option>
+                                <option value="Lily Script One" data-font-link="https://fonts.googleapis.com/css?family=Lily+Script+One">Lily Script One</option>
+                                <option value="Merriweather" data-font-link="https://fonts.googleapis.com/css?family=Merriweather:300,400,700,900">Merriweather</option>
+                                <option value="Montserrat" data-font-link="https://fonts.googleapis.com/css?family=Montserrat:100,200,300,400,500,600,700,800,900">Montserrat</option>
+                                <option value="Merienda One" data-font-link="https://fonts.googleapis.com/css?family=Merienda+One">Merienda One</option>
+                                <option value="Oleo Script" data-font-link="https://fonts.googleapis.com/css?family=Oleo+Script:400,700">Oleo Script</option>
+                                <option value="PT Serif" data-font-link="https://fonts.googleapis.com/css?family=PT+Serif:400,700">PT Serif</option>
+                                <option value="Patua One" data-font-link="https://fonts.googleapis.com/css?family=Patua+One">Patua One</option>
+                                <option value="Playfair Display" data-font-link="https://fonts.googleapis.com/css?family=Playfair+Display:400,700,900">Playfair Display</option>
+                                <option value="Rye" data-font-link="https://fonts.googleapis.com/css?family=Rye">Rye</option>
+                                <option value="Rubik" data-font-link="https://fonts.googleapis.com/css?family=Rubik:300,400,500,700,900">Rubik</option>
+                                <option value="Righteous" data-font-link="https://fonts.googleapis.com/css?family=Righteous">Righteous</option>
+                                <option value="Ribeye Marrow" data-font-link="https://fonts.googleapis.com/css?family=Ribeye+Marrow">Ribeye Marrow</option>
+                                <option value="Sriracha" data-font-link="https://fonts.googleapis.com/css?family=Sriracha">Sriracha</option>
+                                <option value="Yeseva One" data-font-link="https://fonts.googleapis.com/css?family=Yeseva+One">Yeseva One</option>
+                                <option value="Zcool QingKe HuangYou" data-font-link="https://fonts.googleapis.com/css?family=ZCOOL+QingKe+HuangYou">Zcool QingKe HuangYou</option>
+                            </select>
+                        </td>
+                    </tr>
+                    {%- comment -%}
+                    <tr class="tvtheme-menu-sticky tvall-theme-content">
+                        <td>
+                            <div class="tvtheme-menu-sticky-name">{{ 'general.themelanguage.menu_sticky' | t }}</div>
+                            <label class="checkbox-inline tvtheme-option tvtheme-menu-sticky-option">
+                                <input for=""type="checkbox" data-toggle="toggle">
+                            </label>
+                        </td>
+                    </tr>
+                    {%- endcomment -%}
+                     <tr class="tvtheme-menu-sticky tvall-theme-content">
+                        <td>
+                            <div class="tvtheme-layout-name">{{ 'general.themelanguage.menu_sticky' | t }}</div>
+                            <div class="box checkbox-inline tvtheme-option">                             
+
+                                <input type="checkbox" id="tvtheme-menu-sticky-id" class="tvtheme-menu-sticky-option" checked>
+                                <label for="tvtheme-menu-sticky-id" class="tvtheme-option" data-text="off" data-text-on="on">
+                                </label>
+                                
+                            </div>
+                        </td>
+                    </tr>
+                   
+
+
+
+                </tbody>
+            </table>
+            <button class="tvtheme-btn tvtheme-control-reset">
+              <span> {{ 'general.themelanguage.reset' | t }} </span>
+            </button>
+        </div>
+    </div>
+</div>

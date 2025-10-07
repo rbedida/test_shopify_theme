@@ -1,0 +1,555 @@
+{% assign color_skin_2 = settings.color_skin_2 %}
+{% assign color_menu_bg = settings.color_menu_bg %}
+
+/** ver megamenu **/
+.common-home .vermagemenu {
+  margin-top: 30px;
+}
+.common-home .hd2 .vermagemenu, .common-home .hd4 .vermagemenu {
+  margin-top: 0px;
+}
+.vermagemenu{
+  position: relative;
+  z-index: 3;
+}
+.itemMenuName {
+  display: block;
+}
+.over-menu { display: none; }
+.close-wrap i,
+.more-wrap i{
+  margin-right:10px;
+  display: none;
+}
+.pt_vmegamenu   .close-wrap .parentMenu a,
+.pt_vmegamenu   .more-wrap .parentMenu a {
+  border: 0;
+}
+.pt_vmegamenu   .more-wrap .parentMenu a:before,.pt_vmegamenu   .close-wrap .parentMenu a:before {
+  content:"\f469";
+  font-family: "Ionicons";
+  font-size: 16px;
+  position: absolute;
+  left: 0;
+}
+.more-wrap{
+  border: none !important;
+}
+.close-wrap a:hover,
+.more-wrap a:hover{
+
+
+}
+.content-vermagemenu {
+}
+.content-vermagemenu > h2 i.ion-android-menu {
+  margin-right: 10px;
+  font-size: 21px;
+  line-height: 1;
+  vertical-align: middle;
+}
+.content-vermagemenu > h2 .icon {
+  font-size: 24px;
+  line-height: 1;
+  vertical-align: middle;
+  margin-right: 11px;
+  font-weight: 400;
+}
+.content-vermagemenu > h2 .icon.ion-ios-arrow-down {
+  float: right;
+  font-size: 12px;
+  line-height: 1;
+  vertical-align: middle;
+  margin: 9px 0 0 0;
+}
+.common-home .content-vermagemenu > h2 {
+  padding: 12px 20px;
+}
+.common-home .hd2 .content-vermagemenu > h2, .common-home .hd4 .content-vermagemenu > h2 {
+  padding: 15px 20px;
+}
+.content-vermagemenu h2{
+    text-align: left;
+    color: #333;
+    font-size: 18px;
+    line-height: normal;
+    font-weight: 600;
+    letter-spacing: .3px;
+    margin: 0;
+    position: relative;
+    font-family: titillium web,sans-serif;
+    text-transform: capitalize;
+}
+.content-vermagemenu h2:before {
+  content: '';
+    position: absolute;
+    background-color: #28a745;
+    height: 35px;
+    width: 5px;
+    top: 0;
+    bottom: 0;
+    margin: auto;
+    left: -15px;
+}
+.tvcategory-title-wrapper {
+	background-color: #4285f4 ;
+    text-align: left;
+    padding: 14px 20px;
+    border-bottom: 1px solid #e5e5e5;
+    position: relative;
+  	display: flex;
+  	align-items: center;
+  	line-height: normal;
+}
+.hd2 .content-vermagemenu > h2, .hd4 .content-vermagemenu > h2{
+  background: none;
+  box-shadow: inset 0px 0px 54px 60px rgba(0, 0, 0, 0.1);
+}
+.common-home .navleft-container{
+  display: block;
+}
+.common-home .hd2 .navleft-container, .common-home .hd4 .navleft-container{
+  display: none;
+}
+.navleft-container{
+  font-size:14px;
+  width: 100%;
+  top: 100%;
+  left: 0;
+/*   display: none; */
+  background: #fff;
+/*   position: absolute; */
+/*   border: 1px solid #ededed; */
+  border-top: 1px solid #eee;
+}
+#pt_vmegamenu .pt_ver_menu:hover .parentMenu a span,
+#pt_vmegamenu .pt_ver_menu:hover .parentMenu a:after {
+  color: #28a745;
+}
+
+.pt_vmegamenu{margin:0px}
+.pt_vmegamenu div.pt_ver_menu.active{background:none!important}
+.pt_vmegamenu .parentMenu .parentMenu a span{font-size:15px!important}
+#pt_vmegamenu{margin-bottom: 0;padding: 10px 20px;}
+.pt_vmegamenu .parentMenu a img{
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-right: 1px solid #dedede;
+  display: inline-block;
+}
+#pt_vmegamenu .pt_ver_menu .parentMenu {
+	line-height: normal;
+}
+.pt_vmegamenu .parentMenu a {
+/*   text-decoration: none;
+  display: block;
+  line-height: 28px;
+  text-transform: capitalize;
+  word-wrap: break-word;
+  color: #2c2c2c;
+  font-size: 14px;
+  padding: 6px 0px;
+  /*padding-left: 30px;*/
+/*   position: relative;
+  text-align: left;  */
+}
+.pt_vmegamenu .parentMenu a span {
+	font-size: 14px;
+    color: #666;
+    font-weight: 500;
+    text-align: left;
+}
+
+.pt_ver_menu.act .parentMenu a,
+.pt_vmegamenu .parentMenu a:hover{
+  color: {{ color_skin_2 }};
+}
+
+.pt_vmegamenu .pt_ver_menu:last-child .parentMenu a:last-child{border:none;}
+/*.pt_vmegamenu div.pt_ver_menu_no_child .parentMenu a{background: none!important;}*/
+.pt_vmegamenu div.had-child .parentMenu a::after{
+  content: "\f105";
+  font-family: FontAwesome;
+  display: inline-block;
+  vertical-align: top;
+  float: right;
+}
+.pt_vmegamenu div.had-child .parentMenu a:hover::before{
+  color: #fff;
+}
+.tvcategory-title-wrapper .tvvertical-icon {
+	 margin-right: 15px;
+}
+/*#pt_vmegamenu .pt_ver_menu{
+padding: 10px 0;
+}*/
+#pt_vmegamenu > .pt_ver_menu:last-child{
+/*   border: none; */
+}
+#pt_vmegamenu > .pt_ver_menu{
+}
+#pt_vmegamenu .pt_ver_menu {
+    border-bottom: 1px solid #f5f5f5;
+    padding: 10px 0;
+  	cursor: pointer;
+}
+#pt_vmegamenu .pt_ver_menu > img {
+  position: absolute;
+  left: 28px;
+  top: 50%;
+  -moz-transform:  translateY(-50%);
+  -webkit-transform: translateY(-50%);
+  -o-transform: translateY(-50%);
+  -ms-transform: translateY(-50%);
+  transform: translateY(-50%);
+} 
+.pt_vmegamenu .pt_ver_menu .popup{
+  padding: 0px;
+  position: absolute;
+  left: 100%;
+  text-align: left;
+  z-index: 3000 !important;
+  top: auto;
+  bottom: 27%;
+}
+.pt_vmegamenu div.column {
+  width: 180px;
+}
+.pt_vmegamenu .pt_ver_menu .popup .content-popup{
+  -webkit-box-shadow: 0 0 10px 1px rgba(0,0,0,0.15);
+  box-shadow: 0 0 10px 1px rgba(0,0,0,0.15);
+  background: #fff;
+  border-radius: 0;
+  overflow: hidden;
+  display: inline-block;
+  vertical-align: top;
+  width: 100%;
+}
+.pt_vmegamenu div.popup a.act{color:#333;}
+.vermagemenu .block1 .column{padding-bottom:0!important; margin-bottom:0px!important}
+.vermagemenu .block1 .column .itemMenu a.level1:hover{
+  color: {{ color_skin_2 }};
+}
+
+.vermagemenu  .column .itemMenu > .itemMenuName{
+  font-size: 15px;
+  font-weight: 600;
+  text-transform: uppercase;
+/*   word-wrap: break-word; */
+  margin-bottom: 0;
+  display: block;
+}
+.vermagemenu  .block1 .column .itemMenu a.level1.actParent{
+  color: #2c2c2c;
+}
+.vermagemenu .block1 .column .itemMenu a.level1.actParent span{
+}
+.vermagemenu .block1 .column .itemSubMenu a.level2{background:none}
+.pt_vmegamenu div.column{
+  border: none!important;
+  margin: 0 15px 0 0;
+  padding: 0px;
+  float: left;
+}
+.pt_vmegamenu div.column.last{
+  margin-right:0px!important;
+}
+.pt_vmegamenu div.column.blockright{
+  width: 350px;
+  text-align: center;
+  margin-right: 0;
+}
+.vermagemenu .popup .block1{
+  float: left;
+  border-radius: 0;
+  color: #fff;
+  padding: 30px 20px;
+  background: #fff;
+}
+.vermagemenu .popup .block2 {
+  padding: 0 49px;
+  padding-bottom: 49px;
+  background: #fff;
+}
+.pt_vmegamenu div.itemSubMenu {
+/*   margin: 20px 0!important; */
+}
+.vermagemenu .block1 .itemSubMenu .itemMenu a.itemMenuName {
+  font-weight: normal;
+  line-height: 24px;
+  padding: 3px 0;
+  font-size: 14px;
+  text-transform: capitalize;
+  margin: 0;
+  color: #666;
+  display: block;
+}
+.vermagemenu .block1 .itemSubMenu .itemMenu a.itemMenuName:hover,.vermagemenu .block1 .column .itemMenu a.level2:hover{
+  color: {{ color_skin_2 }} !important;
+
+}
+.vermagemenu a.itemMenuName:hover{
+  color: {{ color_skin_2 }} !important;
+
+}
+.navleft-container .thumbnail_image{
+  background: #797979;
+  border-radius: 100%;
+  margin-right: 10px;
+}
+.title-vetical{
+  background: {{ color_skin_2 }};
+  position: relative;
+  padding: 18px 0px 13px 20px;
+}
+.title-vetical h2 span{
+  font-size: 20px;
+  text-transform: capitalize;
+  width: 100%;
+  display: block;
+  margin-top: 3px;
+}
+.title-vetical{
+  cursor: pointer;
+}
+.title-vetical h2{
+  font-size: 11px;
+  color: #fff;
+  margin: 0;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding-left: 45px; 
+}
+.title-vetical i:last-of-type{
+  right: 5px;
+  top: 22px;
+}
+.title-vetical i:first-of-type{
+  left: 25px;
+  top: 25px;
+}
+.title-vetical i{
+  color: #fff;
+  position: absolute;
+  font-size: 19px;
+  margin-right: 10px;
+}
+/** /ver megamenu **/
+/* responsive */
+
+@media(max-width: 1199px){
+  #pt_vmegamenu .pt_ver_menu {
+    padding: 0 15px;
+  }
+  #pt_vmegamenu .pt_ver_menu > img {
+    left: 15px;
+  }
+  .pt_vmegamenu .parentMenu a {
+    padding: 3px 0;
+    padding-left: 25px;
+  }
+  .pt_vmegamenu div.column.blockright {
+    width: 250px;
+  }
+}
+@media(max-width: 991px){
+  .pt_vmegamenu .parentMenu a{
+    padding: 15px 0;
+  }
+}
+
+.visible-md, .visible-lg {
+    display: none !important;
+}
+
+@media (min-width: 1200px){
+  .visible-lg {
+      display: block !important;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  .visible-md {
+      display: block !important;
+  }
+}
+
+.ma-nav-mobile-container{
+  display: none;
+  position: relative;
+}
+
+@media(max-width: 1199px){
+  .ma-nav-mobile-container {
+    display: block;
+    margin-bottom: 30px;
+    background-color: #ffffff;
+    border: 1px solid #eee;
+  }
+}
+
+.mobilemenu>li.last a {
+  border-bottom: 0;
+}
+.mobilemenu {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+.mobilemenu ul {
+  padding: 0;
+  margin: 0;
+  display: block;
+  width: 100%;
+}
+.mobilemenu .level2{
+  padding: 0 15px;
+}
+.mobilemenu li {
+  background: #faf8f8;
+  cursor: pointer;
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  display: block;
+  width: 100%;
+  position: relative;
+  border-radius: 0 !important;
+}
+.mobilemenu li.level0.last {
+  margin-bottom: 20px;
+}
+.mobilemenu li.active>a {
+  /*background: url('../images/close.gif') no-repeat center right;*/
+}
+.mobilemenu li div {
+  padding: 20px;
+  background: #aef;
+  display: block;
+  clear: both;
+  float: left;
+  width: 360px;
+}
+.mobilemenu a {
+  border-bottom: 1px solid #E1E4EB;
+  cursor: pointer;
+  display: block;
+  font-size: 14px;
+  font-weight: normal;
+  line-height: 40px;
+  margin: 0 15px;
+  text-decoration: none;
+  text-transform: capitalize;
+}
+.mobilemenu li:last-child a{
+  border: none;
+}
+.mobilemenu ul ul a, .mobilemenu ul li.active ul a {
+  /* color: #666 !important; */
+}
+.mobilemenu ul ul ul a, .mobilemenu ul ul li.active ul a {
+  color: #666 !important;
+}
+
+.mobilemenu ul ul ul ul a, .mobilemenu ul ul ul li.active ul a {
+  color: #666 !important;
+}
+.mobilemenu li.active>ul {
+
+}
+.mobilemenu ul ul a {
+  padding-left: 15px;
+}
+.mobilemenu ul ul ul a {
+  padding-left: 30px;
+}
+.mobilemenu ul ul ul ul a {
+  padding-left: 45px;
+}
+.mobilemenu ul ul ul ul ul a {
+  padding-left: 60px;
+}
+/*----------- button mobilemenu -------------*/
+.mobilemenu span.ttclose,.mobilemenu span.ttopen {
+  position: absolute;
+  top: 0px;
+  right: 8px;
+  padding: 13px 0;
+}
+.mobilemenu span.ttclose a { 
+  background: url("{{ 'menu_down.png' | asset_url }}") no-repeat scroll 50% 50%;
+    border: 0 none;
+    color: #333333;
+    display: block;
+    height: 15px;
+    padding: 0;
+    width: 15px;
+    }
+.mobilemenu span.ttopen a { 
+  background: url("{{ 'menu_up.png' | asset_url }}") no-repeat scroll 50% 50%;
+    border: 0 none;
+    color: #333333;
+    display: block;
+    height: 15px;
+    padding: 0;
+    width: 15px;
+    }
+.mobilemenu span.no-close a,.mobilemenu ul li ul span.ttclose a { background:none; }
+.mobilemenu span.up a { 
+  background: url("{{ 'menu_up.png' | asset_url }}") no-repeat scroll 50% 50%;
+    }
+/*.mobilemenu span.head a:hover*/
+.mobilemenu li.active>span.ttclose a {
+  background: url({{ 'menu_up.png' | asset_url }}) no-repeat 50% 50%;
+}
+.mobilemenu li.selected span.ttclose a {
+  background: url({{ 'menu_up.png' | asset_url }}) no-repeat 50% 50%;
+}
+.menu-mobile {
+  display: inline-block;
+  width: 100%;
+  vertical-align: top;
+  border-radius: 0px;
+  padding: 10px 15px;
+  background: {{ color_skin_2 }};
+  box-shadow: inset 0px 0px 54px 60px rgba(0, 0, 0, 0.1);
+  border-radius: 3px;
+}
+.menu-mobile .btn-navbar {
+  padding: 0 10px;
+  border-radius:0;
+  margin:0;
+  line-height: 30px;
+  font-size: 18px;
+  font-weight: 400;
+  background: transparent;
+  color: #fff;
+}
+.menu-mobile .navbar-brand {
+/*   line-height: 30px; */
+  padding:0;
+  text-transform:uppercase;
+  height: auto;
+  font-size: 16px;
+  color: #fff;
+  position: relative;
+}
+.menu-mobile .btn-navbar .icon-bar {
+  display: none;
+}
+.menu-mobile .btn-navbar:before {
+  content: "\f0c9";
+  font-family:'FontAwesome';
+}
+.menu-mobile .navbar-brand:before{
+   content: "";
+    position: absolute;
+    background-color: #28a745;
+    height: 35px;
+    width: 5px;
+    top: 0;
+    bottom: 0;
+    margin: auto;
+    left: -15px;
+}

@@ -1,0 +1,22 @@
+<div class="tvproduct-wishlist-btn add-to-wishlist" data-toggle="tvtooltip"  data-original-title="{{ 'products.product.add_to_wishlist'}}">
+		<div class="jsdefault-wishbutton-{{ product.handle }} loading ">
+		 	<a class="jsadd-in-wishlist-js tvproduct-wishlist" href="{{ product.handle | handleize }}" aria-label="Wishlist">
+				{% include 'icon-wishlist' %}
+          	</a>
+		</div>
+		{% comment %}
+		<div class="jsloadding-wishbutton-{{ product.handle }} loading tvloadding-wish-button" style="display: none;">
+		 	<a class="add_to_wishlist" href="{{ product.handle | handleize }}" aria-label="Wishlist">
+				{% include 'icon-wishlist' %}
+		 	</a>
+		</div>
+		<div class="jsadded-wishbutton-{{ product.handle }} loading " style="display: none;">
+		 	<a class="added-wishlist add_to_wishlist tvproduct-wishlist" href="/pages/wishlist" aria-label="Wishlist">
+		 		<i class="material-icons">&#xe87e;</i>
+		 		<span class="tooltip-label">{{ 'products.wishlist.wishlist_name' | t }}</span>
+		 	</a>
+		</div>
+  	{% endcomment %}
+</div>
+
+

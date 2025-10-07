@@ -1,0 +1,67 @@
+<nav class="tvcms-main-menu-wrapper">
+  <ul>
+    {% for link in linklists[section.settings.main_linklist].links %}
+      {%- assign three_level_nav = false -%}
+      {% if link.links != blank %}
+        {% if link.levels == 2 %}
+          {%- assign three_level_nav = true -%}
+        {% endif %}
+      {% endif %}
+
+      {% if link.links != blank %}
+          {% if three_level_nav %}
+              <!-- third level -->
+                <li class="tvmain-menu">
+                  <a href="#"{% if link.active %} class="current"{% endif %} >{{ link.title }}</a> 
+                  <ul class="tvmain-sub-menu">
+                    {% if link.links != blank %}
+                      {% for childlink in link.links %}
+                        <li>
+                          <a href="{{ childlink.url }}">
+                            {{ childlink.title | escape }}
+                          </a>
+
+                          {% if childlink.links != blank %}
+                           <ul class="tvmain-sub-menu tvmenu-levels">
+                            {% for grandchildlink in childlink.links %}
+                              <li>
+                                <a href="{{ grandchildlink.url }}">
+                                  {{ grandchildlink.title | escape }}
+                                </a>
+                              </li>
+                            {% endfor %}
+                            </ul>
+                          {% endif %}
+
+                        </li>
+                      {% endfor %}
+                    {% endif %}
+                  </ul>
+                </li>
+              <!-- third level -->
+          {% else %}
+              <!-- second level -->
+              <li class="tvmain-menu">
+                  <a href="#"{% if link.active %} class="current"{% endif %} >{{ link.title }}</a> 
+                  <ul class="tvmain-sub-menu">
+                    {% for childlink in link.links %}
+                      <li >
+                        <a href="{{ childlink.url }}" {% if childlink.active %}class="current"{% endif %} >
+                          {{ childlink.title | escape }}
+                        </a>
+                      </li>
+                    {% endfor %}
+                  </ul>
+              </li>
+              <!-- second level -->
+          {% endif %}
+      {% else %}
+        <!-- first level -->
+        <li class="tvmain-menu">
+          <a href="{{ link.url }}" {% if link.active %} class="current"{% endif %} >{{ link.title }}</a> 
+        </li>
+        <!-- first level -->
+      {% endif %}
+    {% endfor %}
+    </ul>
+</nav>

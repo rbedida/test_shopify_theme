@@ -1,0 +1,367 @@
+<div class="vermagemenu visible-lg visible-md tvleft-title-dropdown-wrapper">
+  <div class="content-vermagemenu">
+    <div class="tv-category-title-wrapper">
+      	{% comment %}
+        <div class="tvvertical-icon">
+    	 	<i class='material-icons'>&#xe5d2;</i>
+      	</div>
+        {% endcomment %}
+        	<h2> Top Category </h2>
+    </div>
+    <div class="navleft-container">
+      <div id="pt_vmegamenu" class="pt_vmegamenu">
+        {% for link in linklists[section.settings.header_menu_2].links %}
+        {% assign child_list_handle = link.title | handleize %}
+        {% assign megamenu = false %}
+
+        {% for block in section.blocks %}
+        {% if block.type == 'megamenu' %}
+        {% if child_list_handle == block.settings.mega_menu %}
+        {% include 'tvver-mega-menu' %}
+        {% assign megamenu = true %}
+        {% endif %}
+        {% endif %}
+        {% endfor %}
+
+        {% if megamenu == false %}
+        {% if linklists[child_list_handle].links != blank %}
+        <div class="pt_ver_menu nav-{{ forloop.index }} had-child">
+          <div class="parentMenu">
+            <a href="{{link.url}}">
+              <span>{{link.title}}</span>
+            </a>
+          </div>
+          <div class="popup" style="display: none;">
+            <div class="content-popup">
+              <div class="arrow-left-menu"></div>
+              <div class="block1" >
+                <div class="column first">
+                  <div class="itemMenu level1">
+                    <div class="itemSubMenu level0">
+                      <div class="itemMenu level1">
+                        {% for childlink in linklists[child_list_handle].links %}
+                        <a class="itemMenuName level0 act" href="{{ childlink.url }}"><span>{{ childlink.title | escape }}</span></a>
+                        {% endfor %}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="clearBoth"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% else %}
+        <div id="pt_ver_menu{{ forloop.index }}" class="pt_ver_menu nav-{{ forloop.index }} pt_ver_menu_no_child">
+          <div class="parentMenu">
+            <a href="{{link.url}}">
+              <span>{{link.title}}</span>
+            </a>
+          </div>
+        </div>
+        {% endif %}
+        {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+  var body_class = $('body').attr('class'); 
+  if(body_class.search('common-home') != -1) {
+    $('#pt_ver_menu_home').addClass('act');
+  }
+  var CUSTOMMENU_POPUP_EFFECT = 2
+  var CUSTOMMENU_POPUP_TOP_OFFSET = 20
+  //]]>
+  // $('.vermagemenu h2').click(function () {
+  //   $( ".navleft-container" ).slideToggle("slow");
+  // });
+</script>
+
+{% schema %}
+  {
+  "name": "Vertical Menu",
+    "settings": [
+	  {
+        "type": "link_list",
+        "id": "header_menu_2",
+        "label": "Vertical Navigational Menu To Use",
+        "info": "Used"
+      }
+    ],
+    "blocks": [
+		{
+          "type": "megamenu",
+          "name": "Vertical Mega Menu",
+          "settings": [
+          {
+            "type": "link_list",
+            "id": "mega_menu",
+            "label": "Menu To Use",
+            "info": "The menu should have atleast one item and main menu should have an item with the same name"
+          },
+          {
+            "type": "header",
+            "content": "Column 1"
+          },
+          {
+            "type": "select",
+            "id": "mega_menu_col_1",
+            "label": "Select Type",
+            "options": [
+              {
+                "value": "menu",
+                "label": "Menu"
+              },
+              {
+                "value": "collection",
+                "label": "Collection items"
+              },
+              {
+                "value": "image",
+                "label": "Image"
+              },
+              {
+                "value": "none",
+                "label": "None"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": "In case of menu"
+          },
+          {
+            "type": "text",
+            "id": "mega_menu_title_col_1",
+            "label": "Title",
+            "info": "Used in case of menu of image type selected"
+          },
+          {
+            "type": "link_list",
+            "id": "mega_menu_ll_col_1",
+            "label": "Menu"
+          },
+          {
+            "type": "paragraph",
+            "content": "In case of Collection items"
+          },
+          {
+            "type": "collection",
+            "id": "mega_menu_collection_col_1",
+            "label": "collection"
+          },
+          {
+            "type": "paragraph",
+            "content": "In case of Image"
+          },
+          {
+            "type": "image_picker",
+            "id": "mega_menu_image_col_1",
+            "label": "Upload a Image"
+          },
+          {
+            "type": "text",
+            "id": "mega_menu_image_link_col_1",
+            "label": "Image Link"
+          },
+          {
+            "type": "header",
+            "content": "Column 2"
+          },
+          {
+            "type": "select",
+            "id": "mega_menu_col_2",
+            "label": "Select Type",
+            "options": [
+              {
+                "value": "menu",
+                "label": "Menu"
+              },
+              {
+                "value": "collection",
+                "label": "Collection items"
+              },
+              {
+                "value": "image",
+                "label": "Image"
+              },
+              {
+                "value": "none",
+                "label": "None"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": "In case of menu"
+          },
+          {
+            "type": "text",
+            "id": "mega_menu_title_col_2",
+            "label": "Title"
+          },
+          {
+            "type": "link_list",
+            "id": "mega_menu_ll_col_2",
+            "label": "Menu"
+          },
+          {
+            "type": "paragraph",
+            "content": "In case of Collection items"
+          },
+          {
+            "type": "collection",
+            "id": "mega_menu_collection_col_2",
+            "label": "collection"
+          },
+          {
+            "type": "paragraph",
+            "content": "In case of Image"
+          },
+          {
+            "type": "image_picker",
+            "id": "mega_menu_image_col_2",
+            "label": "Upload a Image"
+          },
+          {
+            "type": "text",
+            "id": "mega_menu_image_link_col_2",
+            "label": "Image Link"
+          },
+          {
+            "type": "header",
+            "content": "Column 3"
+          },
+          {
+            "type": "select",
+            "id": "mega_menu_col_3",
+            "label": "Select Type",
+            "options": [
+              {
+                "value": "menu",
+                "label": "Menu"
+              },
+              {
+                "value": "collection",
+                "label": "Collection items"
+              },
+              {
+                "value": "image",
+                "label": "Image"
+              },
+              {
+                "value": "none",
+                "label": "None"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": "In case of menu"
+          },
+          {
+            "type": "text",
+            "id": "mega_menu_title_col_3",
+            "label": "Title"
+          },
+          {
+            "type": "link_list",
+            "id": "mega_menu_ll_col_3",
+            "label": "Menu"
+          },
+          {
+            "type": "paragraph",
+            "content": "In case of Collection items"
+          },
+          {
+            "type": "collection",
+            "id": "mega_menu_collection_col_3",
+            "label": "collection"
+          },
+          {
+            "type": "paragraph",
+            "content": "In case of Image"
+          },
+          {
+            "type": "image_picker",
+            "id": "mega_menu_image_col_3",
+            "label": "Upload a Image"
+          },
+          {
+            "type": "text",
+            "id": "mega_menu_image_link_col_3",
+            "label": "Image Link"
+          },
+          {
+            "type": "header",
+            "content": "Column 4"
+          },
+          {
+            "type": "select",
+            "id": "mega_menu_col_4",
+            "label": "Select Type",
+            "options": [
+              {
+                "value": "menu",
+                "label": "Menu"
+              },
+              {
+                "value": "collection",
+                "label": "Collection items"
+              },
+              {
+                "value": "image",
+                "label": "Image"
+              },
+              {
+                "value": "none",
+                "label": "None"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": "In case of menu"
+          },
+          {
+            "type": "text",
+            "id": "mega_menu_title_col_4",
+            "label": "Title"
+          },
+          {
+            "type": "link_list",
+            "id": "mega_menu_ll_col_4",
+            "label": "Menu"
+          },
+          {
+            "type": "paragraph",
+            "content": "In case of Collection items"
+          },
+          {
+            "type": "collection",
+            "id": "mega_menu_collection_col_4",
+            "label": "collection"
+          },
+          {
+            "type": "paragraph",
+            "content": "In case of Image"
+          },
+          {
+            "type": "image_picker",
+            "id": "mega_menu_image_col_4",
+            "label": "Upload a Image"
+          },
+          {
+            "type": "text",
+            "id": "mega_menu_image_link_col_4",
+            "label": "Image Link"
+          }
+        ]
+        }
+	  ]
+  }
+{% endschema %}

@@ -1,0 +1,56 @@
+<div class="tvheader-add-to-cart">
+  <div class="tvheader-add-to-cart-wrapper" id="jsslidedown-cart">
+    <div class="tvaddto-cart-button">
+        {% comment %} <i class="material-icons" aria-hidden="true">&#xe54c;</i> {% endcomment %}
+      	{% include "icon-cart-header" %}
+        <div id="jscartCount" class="tvadd-to-cart-count">{{ cart.item_count }}
+          {% comment %} <span> Items</span> {% endcomment %}
+      </div>
+    </div>
+  </div>
+  <div class="jstvcart-no-items tvcart-no-items">
+    <p>{{ 'cart.general.empty' }}</p>    
+      <a class="tvall-inner-btn" href="javascript:void(0)">{{ 'cart.general.continue_shopping' }}</a>
+  </div>
+  <div class="jstvhas-items">
+    <div class="tvadd-to-cart-produt-main-wrapprer">
+    <a href="#" class="tvcart-close-btn">
+        <div class="tvcart-close">
+          <i class="material-icons">&#xe5cd;</i>
+        </div>
+        </a>
+        <ul class="jstvadd-to-cart-product-list">
+          {% for item in cart.items %}
+            <li class="tvadd-to-cart-product item" id="cart-item-{{item.id}}">
+              <div class="tvcart-image-wrap">
+                <a href="{{item.url}}" title="{{item.title}}" class="tvcmsproduct-cart-image">
+                   <img src="{{ item.image | product_img_url: 'small' }}" alt="{{item.title}}">
+                </a>
+              </div>
+              <div class="tvproduct-info-box">
+                <a class="tvcart-dropdawn-product-title" href="{{item.url}}">{{ item.product.title }}</a>
+                <span class="tvcart-product-quantity">{{item.quantity}}&nbsp;X&nbsp;</span>
+                <span class="tvproduct-amount-price">{{item.price | money}}</span>
+                <a href="javascript:void(0)" title="Remove This Item" class="remove jsbtn-remove">
+                <i class="fa fa-trash-o" aria-hidden="true"></i>
+                </a>
+              </div>
+            </li>
+           {% endfor %}
+        </ul>
+
+        <p class="jstvadd-to-cart-product-total tvadd-to-cart-product-total total">
+          <span class="label">CART TOTAL</span> 
+          <span class="jstv-product-price tv-product-price amount">
+            {{cart.total_price | money}}
+          </span>
+        </p>
+
+        <div class="tvcart-view-checkout-btn">
+          <a href="javascript:void(0)" class="tvaad-to-cart-view-btn" onclick="window.location='/checkout'">Check Out</a>
+          <a href="javascript:void(0)" class="tvaad-to-cart-Checkout-btn" onclick="window.location='/cart'">View Cart</a>
+        </div>
+    </div>
+  </div>
+  
+</div>
